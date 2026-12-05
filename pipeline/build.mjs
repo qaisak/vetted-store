@@ -1,6 +1,8 @@
 // Turns data.json (from fetch.mjs) into the compact DATA object embedded in the store page.
 // Usage: node build.mjs data.json template.html out.html
 import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
 import { otherNote } from './filekind.mjs';
 import { findingStatus, isSerious } from './findings.mjs';
 import { buildMarketplace, writeMarketplace, installName, commitsFrom, branchesFrom, MARKETPLACE, MARKETPLACE_REPO } from './marketplace.mjs';
@@ -474,7 +476,7 @@ const CONNECTOR_DIR = new URL('../connector/src/', import.meta.url);
 if (fs.existsSync(CONNECTOR_DIR)) {
   const lab = l => { const nt = l.nt || [], w = nt.filter(x => x.lv === 'warn').length, n = nt.filter(x => x.lv === 'note').length;
     return nt.some(x => x.lv === 'bad') ? 'Looks harmful' : MR[l.id]?.verdict === 'flag' ? 'Flagged' : MR[l.id]?.verdict === 'review' ? 'Does more than stated' : w ? `${w} risk${w > 1 ? 's' : ''} to know` : n ? `${n} thing${n > 1 ? 's' : ''} to know` : 'No issues found'; };
-  const cat = { generated: DATA.gen, site: 'https://claude.ai/artifact/FPBcjYdeXFHDF2zDMqhGCG', listings: L.map(l => {
+  const cat = { generated: DATA.gen, site: 'https://qaisak.github.io/getskillshelf/', listings: L.map(l => {
     const m = MR[l.id], r = R[l.r];
     return { id: l.id, name: l.n, kind: l.k, by: r.on, company: !!l.tr, repo: l.r, path: l.p || '', slug: l.sl, plain: l.pl || l.t, about: String(l.d || '').slice(0, 300),
       jobs: l.jb || [], level: l.lv || null, check: lab(l), notes: (l.nt || []).map(x => ({ title: x.t, level: x.lv, note: x.n })),
@@ -498,12 +500,90 @@ const SECRET_SHAPES = [/\bapi_org_[A-Za-z0-9]{20,}/g, /\bhf_[A-Za-z0-9]{30,}/g, 
   /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{30,}/g, /\bxox[baprs]-[A-Za-z0-9-]{20,}/g, /\bAKIA[0-9A-Z]{16}\b/g, /\bAIza[0-9A-Za-z_-]{35}\b/g,
   /\bglpat-[A-Za-z0-9_-]{20,}/g, /\bnpm_[A-Za-z0-9]{36}\b/g, /\bsk_live_[A-Za-z0-9]{20,}/g, /-----BEGIN [A-Z ]*PRIVATE KEY-----/g];
 const redactSecrets = s => SECRET_SHAPES.reduce((t, re) => t.replace(re, '[redacted]'), s);
+// The pictures (organisations' avatars, projects' logos) were 1.4 MB of the page's 1.9 MB download, inlined as base64.
+// They go next to the page as small files instead (img/), which the browser fetches only when one scrolls into view.
+// Names are the key made safe plus a short hash, so two keys that differ only in case can't share a file on Windows.
+function writePictures(dir, maps) {
+  const imgDir = path.join(dir, 'img');
+  fs.mkdirSync(imgDir, { recursive: true });
+  const kept = new Set();
+  for (const map of maps) for (const [k, v] of Object.entries(map)) {
+    const m = /^data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,(.+)$/.exec(String(v || ''));
+    if (!m) continue;
+    const ext = { 'svg+xml': 'svg', jpeg: 'jpg' }[m[1]] || m[1];
+    const name = `${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'x'}-${crypto.createHash('sha1').update(k).digest('hex').slice(0, 6)}.${ext}`;
+    const file = path.join(imgDir, name), bytes = Buffer.from(m[2], 'base64');
+    if (!fs.existsSync(file) || !fs.readFileSync(file).equals(bytes)) fs.writeFileSync(file, bytes);
+    kept.add(name);
+    map[k] = `img/${name}`;
+  }
+  // A picture no listing uses any more is removed, so the folder doesn't pile up
+  for (const f of fs.readdirSync(imgDir)) if (!kept.has(f) && /-[0-9a-f]{6}\.(png|jpg|webp|gif|svg)$/.test(f)) fs.unlinkSync(path.join(imgDir, f));
+  return kept.size;
+}
 // The store page, written once the marketplace install names are known
 {
+  const pics = writePictures(path.dirname(path.resolve(outPath)), [DATA.AV || {}, DATA.LG || {}]);
   const json = redactSecrets(JSON.stringify({ ...DATA, MK })).replace(/</g, '\\u003c');
-  const tpl = fs.readFileSync(tplPath, 'utf8');
+  let tpl = fs.readFileSync(tplPath, 'utf8');
+  // A real document: without a doctype browsers draw the page in quirks mode, and without a charset a host that sends
+  // none shows curly quotes as "â€œ". Claude artifacts add both when publishing; GitHub Pages and local copies don't.
+  if (!/^\s*<!doctype/i.test(tpl)) tpl = `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n${tpl}`;
   // A function replacement, so "$'" or "$&" inside scanned text is inserted literally
   fs.writeFileSync(outPath, tpl.replace('/*__DATA__*/null', () => json));
+  console.error('pictures:', pics, 'files in img/ beside the page');
+  console.error('listing pages:', writeListingPages(path.dirname(path.resolve(outPath)), DATA), 'in l/, plus sitemap.xml');
+}
+
+// One small page per listing (l/<id>.html). The site itself is one page that routes by #id, which link previews and
+// search engines can't see into: a shared link showed only "Skillshelf". This page carries the project's own name,
+// description and picture in its tags, so LinkedIn, WhatsApp or Slack preview the project, then sends people on to
+// the listing in the store (query string such as utm_source kept, so visit counts still see where they came from).
+function writeListingPages(dir, data) {
+  const SITE = 'https://qaisak.github.io/getskillshelf/';
+  const out = path.join(dir, 'l');
+  fs.mkdirSync(out, { recursive: true });
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const KIND = { skill: 'Skill for Claude', mcp: 'Connector for Claude', tool: 'Free app' };
+  const kept = new Set(), urls = [];
+  for (const l of data.L) {
+    if (l.rd || !/^[a-z0-9][a-z0-9-]*$/.test(l.id)) continue;
+    const r = data.R[l.r] || {};
+    const pic = (data.LG || {})[l.r] || (r.org ? (data.AV || {})[r.own] : null);
+    const plain = l.pl || l.t || '';
+    const alt = l.alt ? (l.alt.paid ? `Free alternative to ${l.alt.n}.` : `Alternative to ${l.alt.n}.`) : '';
+    const desc = [plain, alt].filter(Boolean).join(' ').slice(0, 300);
+    const url = `${SITE}l/${l.id}.html`;
+    const html = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(l.n)}: ${esc(KIND[l.k] || 'Listing')} | Skillshelf</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skillshelf">
+<meta property="og:title" content="${esc(l.n)} on Skillshelf">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${pic ? SITE + pic : SITE + 'og.png'}">
+<meta name="twitter:card" content="${pic ? 'summary' : 'summary_large_image'}">
+<script>location.replace('../' + location.search + '#${l.id}')</script>
+<style>body{font:17px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;max-width:620px;margin:48px auto;padding:0 16px;color:#16161A;background:#F3F2EF}a{color:#0062CC}small{color:#5B5B66}</style>
+<p><small>Skillshelf, the app store for open source</small></p>
+<h1>${esc(l.n)}</h1>
+<p><small>${esc(KIND[l.k] || '')}${r.on ? ` · by ${esc(r.on)}` : ''}</small></p>
+<p>${esc(desc)}</p>
+<p><a href="../#${l.id}">Open ${esc(l.n)} on Skillshelf</a></p>
+`;
+    const file = path.join(out, `${l.id}.html`);
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== html) fs.writeFileSync(file, html);
+    kept.add(`${l.id}.html`);
+    urls.push(`  <url><loc>${url}</loc>${r.pu ? `<lastmod>${String(r.pu).slice(0, 10)}</lastmod>` : ''}</url>`);
+  }
+  for (const f of fs.readdirSync(out)) if (f.endsWith('.html') && !kept.has(f)) fs.unlinkSync(path.join(out, f));
+  fs.writeFileSync(path.join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${data.gen}</lastmod></url>\n${urls.join('\n')}\n</urlset>\n`);
+  return kept.size;
 }
 const CHECKUP_DIR = new URL('../checkup/skills/skillshelf-checkup/', import.meta.url);
 if (fs.existsSync(CHECKUP_DIR)) {
@@ -517,7 +597,7 @@ if (fs.existsSync(CHECKUP_DIR)) {
   // The label a listing gets on the site (one scale: no issues, things to know, risks, flagged)
   const label = l => { const nt = l.nt || [], w = nt.filter(x => x.lv === 'warn').length, n = nt.filter(x => x.lv === 'note').length, bad = nt.some(x => x.lv === 'bad');
     return bad ? 'Looks harmful' : MR[l.id]?.verdict === 'flag' ? 'Flagged' : MR[l.id]?.verdict === 'review' ? 'Does more than stated' : w ? `${w} risk${w > 1 ? 's' : ''} to know` : n ? `${n} thing${n > 1 ? 's' : ''} to know` : 'No issues found'; };
-  const data = { generated: DATA.gen, site: 'https://claude.ai/artifact/FPBcjYdeXFHDF2zDMqhGCG',
+  const data = { generated: DATA.gen, site: 'https://qaisak.github.io/getskillshelf/',
     listings: L.filter(l => l.k === 'skill').map(l => { const g = groupOf(l.id);
       return { id: l.id, slug: l.sl, name: l.n, description: String(l.d || '').slice(0, 400), repo: l.r, path: l.p, label: label(l),
         notes: (l.nt || []).map(x => ({ title: x.t, level: x.lv })), ...(g ? { group: g[0], groupLabel: g[1][0] } : {}) }; }) };

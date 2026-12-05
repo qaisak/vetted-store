@@ -331,6 +331,10 @@ a.story { color: #FFFFFF; }
 .tested-line .ic { flex: none; color: var(--green); margin-top: 3px; }
 /* My list, compare, install all */
 .list-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.send-pc { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; padding: 14px 16px; border-radius: 16px; background: var(--band-blue, #E8F1FF); border: 1px solid var(--sep); }
+.send-pc .send-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--card, #fff); color: var(--blue, #0062CC); }
+.send-pc b { display: block; font-size: 15px; }
+.send-pc p { margin: 2px 0 10px; font-size: 14px; color: var(--label2, #555); line-height: 1.4; }
 .pill-link.save[aria-pressed="true"] { color: var(--red); }
 .copybox.multi { align-items: flex-start; }
 .audit-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 14px; color: var(--label); line-height: 1.4; }
@@ -1221,10 +1225,14 @@ const oddText = l => { const o = oddStars(l), r = repoOf(l); if (!o) return '';
 const byLine = l => { const r = repoOf(l); return `<i class="by">${l.tr ? ic('building', 2) : ''}${esc(r.on)}${l.lv === 3 ? '<span class="tech">· Technical setup</span>' : ''}${oddStars(l) ? '<span class="odd">· Unusual star growth</span>' : ''}</i>`; };
 // Every listing's picture is its maker's real GitHub picture (inlined at build time)
 // The app icon: the project's own logo, or its organisation's avatar. A person's profile photo is never used as an icon; those projects get a drawn one.
+// A picture that didn't load (offline, or the page opened without its img folder) becomes the gradient tile instead of a broken image
+function iconFail(img) { const s = img.parentNode; if (!s) return; s.style.background = `linear-gradient(160deg,${s.dataset.c0},${s.dataset.c1})`; img.remove(); }
+window.iconFail = iconFail;
 function icon(l, size) {
   const av = (D.LG || {})[l.r] || (repoOf(l).org ? D.AV[owner(l)] : null);
   const st = size ? `width:${size}px;height:${size}px;` : '';
-  return av ? `<span class="icon" style="${st}"><img src="${av}" alt=""></span>`
+  // Pictures are files beside the page (img/), fetched when they scroll into view; one that fails falls back to the drawn icon
+  return av ? `<span class="icon" style="${st}" data-c0="${l.c[0]}" data-c1="${l.c[1]}"><img src="${av}" alt="" loading="lazy" decoding="async" onerror="iconFail(this)"></span>`
     : `<span class="icon" style="${st}background:linear-gradient(160deg,${l.c[0]},${l.c[1]})">${ic(l.g, 1.9)}</span>`;
 }
 // App, Skill or Connector, in one word
@@ -2019,6 +2027,7 @@ function pageProduct(id) {
       ${l.alt.note ? `<p class="note">${esc(l.alt.note)}</p>` : ''}</section>` : ''}
 
     <section class="block" id="get"><h2>How to get it</h2><p class="lede">Claude sets it up for you.</p>
+      ${sendBox(l.k === 'tool' ? 'Apps' : 'Claude add-ons', `data-sendpc="${l.id}"`)}
       ${getHTML(l)}</section>
 
     <section class="block before" id="before"><h2>Before you install</h2>
@@ -2189,8 +2198,14 @@ const saveBtn = l => `<button class="pill-link save" data-save="${l.id}" aria-pr
 function copyText(text, msg) {
   try { navigator.clipboard.writeText(text).then(() => toast(msg || 'Copied'), () => prompt('Copy this:', text)); } catch (e) { prompt('Copy this:', text); }
 }
-function share(title, text, hash) {
-  const url = `${SITE}#${hash}`;
+// Each listing has its own small page (l/<id>.html, written by the build) that carries the project's name, description
+// and picture for link previews in LinkedIn, WhatsApp or Slack, then opens the listing here. Shared links use it.
+const listingUrl = l => /^[a-z0-9][a-z0-9-]*$/.test(l.id) ? `${SITE}l/${l.id}.html` : `${SITE}#${l.id}`;
+// A phone can't install a desktop app or a Claude add-on, so phones get a way to send the listing to their computer
+const isPhone = () => { try { return matchMedia('(pointer: coarse) and (max-width: 820px)').matches; } catch (e) { return false; } };
+const sendBox = (what, attr) => !isPhone() ? '' : `<div class="send-pc"><span class="send-ic">${ic('share', 2)}</span><div><b>On your phone?</b><p>${what} install on a computer. Send ${what === 'These' ? 'this list' : 'it'} to yourself, by message or email, and open it there.</p><button class="get primary" ${attr}>Send to my computer</button></div></div>`;
+function share(title, text, hash, full) {
+  const url = full || `${SITE}#${hash}`;
   if (navigator.share) navigator.share({ title, text, url }).catch(err => { if (err?.name !== 'AbortError') copyText(url, 'Link copied'); });
   else copyText(url, 'Link copied');
 }
@@ -2248,6 +2263,7 @@ function pageList() {
   if (!list.length) return `<div class="page"><div class="large-title"><h1>My list</h1></div><p class="empty">Your list is empty.<br>Tap <b>Save</b> on any listing, then check out: one paste installs everything and runs the security double-check.<br><a href="#browse">Browse</a></p></div>`;
   return `<div class="page"><div class="large-title"><h1>${shared ? 'A shared list' : 'My list'}</h1><p>${list.length} listing${list.length === 1 ? '' : 's'}. ${shared ? 'Someone shared this list with you.' : 'Saved in this browser only.'}</p>
     <div class="list-acts"><button class="get primary" data-jump="install-all">Install them all</button>${shared ? `<button class="pill-link" data-savelist>Save all to my list</button>` : `<button class="pill-link" data-sharelist>${ic('share', 2)} Share list</button>`}<button class="pill-link" data-mdlist>Copy as Markdown</button>${shared ? '' : '<button class="text-btn" data-clearlist>Clear</button>'}</div></div>
+    ${shared ? '' : sendBox('These', 'data-sendlist')}
     <div class="rowlist">${list.map(l => row(l)).join('')}</div>
     ${checkout(list)}${compareTable(list)}${dataNote()}</div>`;
 }
@@ -2623,7 +2639,7 @@ if (COUNTING) {
 }
 document.addEventListener('click', e => { const a = e.target.closest('a.dl-file'); if (a) track('click/download/' + a.dataset.dl, 1); }, true);
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-more],[data-focus],[data-fset],[data-focusreset],[data-closepanel],[data-showall],[data-tab],[data-get],[data-story],[data-closestory],[data-closesheet],[data-copy],[data-agent],[data-suggest],[data-seeall],[data-easy],[data-jump],[data-unclamp],[data-save],[data-audit],[data-share],[data-sharelist],[data-sharekit],[data-savekit],[data-savelist],[data-mdlist],[data-clearlist],[data-copysetup],[data-kind],[data-propose],[data-closepropose],[data-tobar],[data-easyoff],.story-ov .row-txt');
+  const t = e.target.closest('[data-more],[data-focus],[data-fset],[data-focusreset],[data-closepanel],[data-showall],[data-tab],[data-get],[data-story],[data-closestory],[data-closesheet],[data-copy],[data-agent],[data-suggest],[data-seeall],[data-easy],[data-jump],[data-unclamp],[data-save],[data-audit],[data-share],[data-sharelist],[data-sendpc],[data-sendlist],[data-sharekit],[data-savekit],[data-savelist],[data-mdlist],[data-clearlist],[data-copysetup],[data-kind],[data-propose],[data-closepropose],[data-tobar],[data-easyoff],.story-ov .row-txt');
   if (!t) return;
   const d = t.dataset;
   if (d.copy) track(d.copy.startsWith('/plugin') ? 'click/bar-command' : d.copy.startsWith('Set up') ? 'click/copy-for-claude' : 'click/copy', 1);
@@ -2633,9 +2649,11 @@ document.addEventListener('click', e => {
   if (d.more) { S.more = Number(d.more); refocus(); return; }
   if ('focus' in d) { drawPanel(); if (!panel.open) { panel.showModal(); pushModal(panel); } return; }
   if (d.fset) { setFocus(d.fset, d.fval); return; }
-  if (d.save) { const on = !inList(d.save); LIST = on ? [...LIST, d.save] : LIST.filter(x => x !== d.save); saveList(); if (sheet.open) drawSheet(); refocus(); toast(on ? 'Saved to your list' : 'Removed from your list'); return; }
+  if (d.save) { const on = !inList(d.save); LIST = on ? [...LIST, d.save] : LIST.filter(x => x !== d.save); saveList(); if (sheet.open) drawSheet(); refocus(); toast(on ? (LIST.length <= 2 ? 'Saved. My list installs everything on it in one go.' : 'Saved to your list') : 'Removed from your list'); return; }
   if ('audit' in d) { S.audit = !!t.checked; const y = scrollY; render(); scrollTo(0, y); return; }
-  if (d.share) { const l = BY[d.share]; share(`${l.n} on Skillshelf`, `${l.n}: ${plainOf(l)}${l.alt?.paid ? ` A free alternative to ${l.alt.n}.` : ''} Found on Skillshelf, the app store for open source.`, l.id); return; }
+  if (d.share) { const l = BY[d.share]; share(`${l.n} on Skillshelf`, `${l.n}: ${plainOf(l)}${l.alt?.paid ? ` A free alternative to ${l.alt.n}.` : ''} Found on Skillshelf, the app store for open source.`, l.id, listingUrl(l)); return; }
+  if (d.sendpc) { const l = BY[d.sendpc]; track('click/send-to-computer/' + l.id, 1); share(`Install ${l.n}`, `To install on my computer: ${l.n}. ${plainOf(l)}`, l.id, listingUrl(l)); return; }
+  if ('sendlist' in d) { track('click/send-list-to-computer', 1); share('My Skillshelf list', `To install on my computer: ${LIST.length} picks from Skillshelf.`, 'list=' + LIST.join(',')); return; }
   if ('sharelist' in d) { share('My Skillshelf list', `${LIST.length} open-source picks from Skillshelf, the app store for open source.`, 'list=' + LIST.join(',')); return; }
   if (d.sharekit) { share(KIT[d.sharekit][1], KIT[d.sharekit][2], 'kit-' + d.sharekit); return; }
   if (d.savekit || 'savelist' in d) { const ids = d.savekit ? KIT[d.savekit][5].map(x => x[0]).filter(id => BY[id]) : S.shared, add = ids.filter(id => !inList(id));

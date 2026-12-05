@@ -130,6 +130,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   const cb = await p.evaluate(() => { const box = document.querySelector('#in-claude'); const codes = [...(box?.querySelectorAll('.copybox code') || [])].map(c => c.textContent); return { codes, copies: [...(box?.querySelectorAll('[data-copy]') || [])].map(b => b.dataset.copy), bar: !!box?.querySelector('.bar-card .bar-drawing') }; });
   ok(cb.bar && cb.codes[0] === '/plugin install skillshelf --marketplace qaisak/vetted-store' && cb.codes.length === 3, 'the home page has the Skillshelf bar: a drawing of it and one line that installs it');
   ok(/claude plugin marketplace update skillshelf, then claude plugin update skillshelf@skillshelf/.test(cb.codes[1] || ''), 'people who already have the bar get one paste that updates it');
+  const doc = await p.evaluate(() => ({ mode: document.compatMode, charset: document.characterSet, pics: [...document.querySelectorAll('.icon img')].map(i => i.getAttribute('src')), inline: document.documentElement.outerHTML.length }));
+  ok(doc.mode === 'CSS1Compat' && /utf-8/i.test(doc.charset), `the page is a real document: standards mode and UTF-8 (${doc.mode}, ${doc.charset})`);
+  ok(doc.pics.length > 0 && doc.pics.every(s => /^img\/[a-z0-9-]+-[0-9a-f]{6}\.(png|jpg|webp|gif|svg)$/.test(s)), `pictures are files beside the page that load as they scroll into view, not inlined (${doc.pics.length} on Home)`);
+  const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+  const lp = fs.existsSync(path.join(root, 'l/handy.html')) ? fs.readFileSync(path.join(root, 'l/handy.html'), 'utf8') : '';
+  ok(/<meta property="og:title" content="Handy on Skillshelf">/.test(lp) && /location\.replace\('\.\.\/' \+ location\.search \+ '#handy'\)/.test(lp) && /<loc>https:\/\/qaisak\.github\.io\/getskillshelf\/l\/handy\.html<\/loc>/.test(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8')), 'each listing has its own page for link previews, which opens the listing, and is in the sitemap');
   ok(cb.codes[2] === 'https://skillshelf.skillshelf.workers.dev/mcp' && cb.codes.every((c, i) => cb.copies[i] === c), 'Claude chat users still get a copyable connector address');
   // Three tabs, and the old type pages are Browse with a filter
   await p.goto(url + '#today'); await p.waitForTimeout(300);

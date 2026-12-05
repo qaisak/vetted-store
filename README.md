@@ -70,7 +70,7 @@ Before a build, `node pipeline/releases.mjs` refreshes `data/releases.json` (the
 
 ## Publish the site
 
-The public site is **https://qaisak.github.io/getskillshelf/** (GitHub Pages, repository `qaisak/getskillshelf`: `index.html` and `og.png` on `main`). It moved there on November 23, 2026 because LinkedIn warns that every `pages.dev` address may hold malicious content. https://getskillshelf.pages.dev/ (Cloudflare Pages, project `getskillshelf`) and the Render address now only redirect to it, keeping the page a link points to.
+The public site is **https://qaisak.github.io/getskillshelf/** (GitHub Pages, repository `qaisak/getskillshelf`, branch `main`). Copy the build into a clone of it with `node pipeline/publish-site.mjs <clone>`: the page as `index.html`, `og.png`, the pictures (`img/`, which the page loads only as they scroll into view; inlined they were 1.4 MB of a 1.9 MB download), one small page per listing (`l/<id>.html`, which gives shared links the project's own name and picture, then opens the listing) and `sitemap.xml`. It moved there on November 23, 2026 because LinkedIn warns that every `pages.dev` address may hold malicious content. https://getskillshelf.pages.dev/ (Cloudflare Pages, project `getskillshelf`) and the Render address now only redirect to it, keeping the page a link points to.
 
 To publish to Cloudflare Pages, for the redirect page or if the site ever moves back: Put the build in a folder as `index.html` with `assets/og.png` beside it as `og.png`, then, from a folder with no `wrangler.toml` in it (the one in `connector/` would turn this into a Worker deploy):
 
