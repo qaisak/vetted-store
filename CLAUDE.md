@@ -27,6 +27,8 @@ Edit `pipeline/template.html`, never `vetted-store.html` by hand.
 3. Publish the site: copy `vetted-store.html` to `index.html` in a clone of https://github.com/qaisak/getskillshelf, commit and push `main`. GitHub Pages serves it about 30 seconds later.
 4. If the connector changed, run `npx wrangler deploy` from `connector/`.
 
+Everything is owned by the owner's personal GitHub account (`qaisak`) and personal Cloudflare account. Other people work on it as invited GitHub collaborators and Cloudflare members. `connector/wrangler.toml` names the Cloudflare account, so `wrangler` deploys there whichever member is logged in.
+
 The old addresses, getskillshelf.pages.dev and skillshelf-dgcx.onrender.com, only redirect to the site. README says how to redeploy them. Run any `wrangler pages` command from a folder with no `wrangler.toml` in it, never from `connector/`. Share the github.io address, not a pages.dev one: LinkedIn warns on every pages.dev link.
 
 ## Rules the owner set
