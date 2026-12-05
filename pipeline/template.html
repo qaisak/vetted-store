@@ -2200,7 +2200,7 @@ function copyText(text, msg) {
 }
 // Each listing has its own small page (l/<id>.html, written by the build) that carries the project's name, description
 // and picture for link previews in LinkedIn, WhatsApp or Slack, then opens the listing here. Shared links use it.
-const listingUrl = l => /^[a-z0-9][a-z0-9-]*$/.test(l.id) ? `${SITE}l/${l.id}.html` : `${SITE}#${l.id}`;
+const listingUrl = l => !l.rd && /^[a-z0-9][a-z0-9-]*$/.test(l.id) ? `${SITE}l/${l.id}.html` : `${SITE}#${l.id}`;
 // A phone can't install a desktop app or a Claude add-on, so phones get a way to send the listing to their computer
 const isPhone = () => { try { return matchMedia('(pointer: coarse) and (max-width: 820px)').matches; } catch (e) { return false; } };
 const sendBox = (what, attr) => !isPhone() ? '' : `<div class="send-pc"><span class="send-ic">${ic('share', 2)}</span><div><b>On your phone?</b><p>${what} install on a computer. Send ${what === 'These' ? 'this list' : 'it'} to yourself, by message or email, and open it there.</p><button class="get primary" ${attr}>Send to my computer</button></div></div>`;
@@ -2611,7 +2611,7 @@ document.addEventListener('submit', async e => {
   const listed = L.find(l => l.r.toLowerCase() === repo.toLowerCase() && !l.rd);
   if (listed) return drawPropose(proposeDone(`${esc(listed.n)} is already on Skillshelf.`, 'Thanks for thinking of it.', `<a class="get primary" href="#${listed.id}" data-closepropose>Open its page</a>`));
   // Only the public site sends (a Claude artifact or a local copy can't reach the Worker)
-  if (!COUNTING && !window.SUGGEST_ANYWHERE) return drawPropose(proposeDone('Send it from the public site.', 'This copy of Skillshelf can\'t send suggestions.', `<a class="get primary" href="${SITE}#suggest" target="_blank" rel="noopener">Open getskillshelf.pages.dev</a>`));
+  if (!COUNTING && !window.SUGGEST_ANYWHERE) return drawPropose(proposeDone('Send it from the public site.', 'This copy of Skillshelf can\'t send suggestions.', `<a class="get primary" href="${SITE}#suggest" target="_blank" rel="noopener">Open the public site</a>`));
   const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Sending…';
   try {
     const r = await fetch(SUGGEST, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ repo, note }) });
