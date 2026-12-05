@@ -113,6 +113,9 @@ const SKILL_REPOS = [
   { repo: 'vercel-labs/agent-browser', pick: ['skills/agent-browser'] },
   // GitHub's trending lists, December 5, 2026: one listing stands for the pack (data/curation.json)
   { repo: 'mattpocock/skills', pick: ['skills/productivity/grilling'] },
+  // Suggested by the owner, December 5, 2026: one listing stands for Meng To's pack (data/curation.json); Higgsfield's thumbnail skill on its own
+  { repo: 'MengTo/Skills', pick: ['agent-skills/3d/3d-sky-background'] },
+  { repo: 'higgsfield-ai/skills', pick: ['higgsfield-youtube-thumbnail'] },
 ];
 const MCP = [
   { repo: 'modelcontextprotocol/servers', sub: ['everything', 'fetch', 'filesystem', 'git', 'memory', 'sequentialthinking', 'time'] },

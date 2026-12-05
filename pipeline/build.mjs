@@ -225,6 +225,7 @@ for (const l of d.listings) {
     if (repo === 'mattpocock/skills') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['claude plugin install mattpocock-skills@claude-plugins-official'], note: 'From the README. Run in your terminal. Installs the whole pack from the official Claude plugin directory, and it updates itself.' });
     if (owner === 'obra') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin install superpowers@claude-plugins-official'], note: 'Run inside Claude Code. Installs the whole Superpowers pack.' });
     if (owner === 'huggingface') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add huggingface/skills'], note: 'Run inside Claude Code, then choose plugins from /plugin.' });
+    if (repo === 'higgsfield-ai/skills') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add higgsfield-ai/skills', '/plugin install higgsfield@higgsfield'], note: "From the README. Run inside Claude Code. Installs Higgsfield's whole plugin, which has this skill and eight more for images, video and brand kits." });
     // Cooklang's skills need its Cook server, which only the plugin installs (README, read November 7, 2026)
     if (repo === 'cooklang/cooklang-skills') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add cooklang/cooklang-skills', '/plugin install cooklang@cooklang-skills'],
       note: 'Run inside Claude Code. Adds all its skills and the Cook server that reads your recipe folder. Needs Node.js; there are no Windows builds yet, its README says.' });
@@ -375,7 +376,8 @@ for (const l of d.listings) {
     'kajisho5/ffmpeg-skill:ffmpeg-skill': 'FFmpeg Skill', 'typesafe-ai/skills:typesafe-ai': 'TypeSafe Jev Skill', 'mvanhorn/last30days-skill:last30days': 'last30days',
     'career-ops-hq/career-ops:career-ops': 'Career-Ops', 'MemPalace/mempalace:mempalace': 'MemPalace', 'GoogleChrome/modern-web-guidance:modern-web-guidance': 'Modern Web Guidance',
     'alibaba/open-code-review:open-code-review': 'Open Code Review', 'vercel-labs/agent-browser:agent-browser': 'agent-browser', 'anthropics/knowledge-work-plugins:triage-nda': 'NDA Triage',
-    'huggingface/skills:hf-cli': 'Hugging Face CLI', 'huggingface/skills:huggingface-datasets': 'Hugging Face Datasets', 'huggingface/skills:huggingface-gradio': 'Gradio Apps', 'huggingface/skills:huggingface-papers': 'Hugging Face Papers' };
+    'huggingface/skills:hf-cli': 'Hugging Face CLI', 'huggingface/skills:huggingface-datasets': 'Hugging Face Datasets', 'huggingface/skills:huggingface-gradio': 'Gradio Apps', 'huggingface/skills:huggingface-papers': 'Hugging Face Papers',
+    'MengTo/Skills:3d-sky-background': '3D Sky Background', 'higgsfield-ai/skills:higgsfield-youtube-thumbnail': 'YouTube Thumbnails' };
   const name = CUR.keep[id]?.n || SKILL_NAME[`${repo}:${l.slug}`] || niceName(l.kind === 'skill' ? l.name : l.kind === 'mcp' && l.path ? (SUB[l.slug] || l.name) : (NAME[repo] || l.name));
   L.push({ id, k: l.kind, n: name, sl: l.slug, t: tagline(desc), d: desc, r: repo, u: l.url, p: l.path, nv: !!l.nvidia, tr: TRUSTED.has(owner), g: glyphFor(l.slug + ' ' + desc + ' ' + repo), c: colorFor(id),
     lines: l.lines || null, lic: l.license || null, inst, pl: CUR.keep[id]?.pl || PLAIN[id]?.[0] || null, jb: PLAIN[id]?.[1] || [], lv: PLAIN[id]?.[2] || null,
