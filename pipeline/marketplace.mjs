@@ -54,13 +54,19 @@ export const BAR = {
   source: `./${BAR_DIR}`,
 };
 
-export function buildMarketplace({ listings, site, generated }, commits, branches = {}) {
+// previous: the marketplace as last written. A project can move its skill folders after the check (Jeffallan/claude-skills moved
+// skills/ to plugin/skills/ in November 2026), and the checked commit doesn't have the new folder. So while the checked commit
+// stays the same, a skill keeps the folder it had when it was checked.
+export function buildMarketplace({ listings, site, generated }, commits, branches = {}, previous = null) {
   const plugins = [], skipped = {};
+  const was = new Map((previous?.plugins || []).filter(p => p.source?.sha).map(p => [p.name, p.source]));
   for (const l of listings) {
     if (l.id === BAR.name) { skipped['name taken by the Skillshelf bar'] = (skipped['name taken by the Skillshelf bar'] || 0) + 1; continue; }
     const full = commits[l.repo], why = leftOut(l, full);
     if (why) { skipped[why] = (skipped[why] || 0) + 1; continue; }
     const { source } = sourceOf(l, full, branches[l.repo]);
+    const old = was.get(l.id);
+    if (old && old.sha === full && old.url === source.url && old.path && old.path !== source.path) source.path = old.path;
     plugins.push({
       name: l.id,
       description: `${l.plain} Skillshelf check: ${l.check}, at commit ${full.slice(0, 7)}.`,
@@ -100,6 +106,7 @@ export function writeMarketplace(marketplace, root = new URL('../', import.meta.
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const read = p => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
-  const { marketplace, skipped } = buildMarketplace(read('../connector/src/catalog.json'), commitsFrom(read('../data/sources.json')), branchesFrom(read('../data/data.json')));
+  const prev = fs.existsSync(new URL(`../${MARKETPLACE_FILE}`, import.meta.url)) ? read(`../${MARKETPLACE_FILE}`) : null;
+  const { marketplace, skipped } = buildMarketplace(read('../connector/src/catalog.json'), commitsFrom(read('../data/sources.json')), branchesFrom(read('../data/data.json')), prev);
   console.error('marketplace:', marketplace.plugins.length, 'skills, written to', writeMarketplace(marketplace), 'left out:', JSON.stringify(skipped));
 }

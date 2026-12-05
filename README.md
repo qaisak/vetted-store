@@ -1,7 +1,8 @@
 # Skillshelf
 
 **Fewer, better AI skills.** Most skills don't help, and every one installed takes up room in each session.
-Skillshelf tests the popular ones head to head against plain Claude (`tests/`), reads their code, and offers a
+Skillshelf reads their code, explains each in plain English, once tested the popular design skills head to head against plain
+Claude (`tests/`), and offers a
 Checkup that tells Claude Code users which of their skills to keep (`checkup/`, private for now).
 
 Underneath is a catalog of real open-source projects: CLI apps, agent skills and MCP servers.
@@ -36,22 +37,20 @@ The site is a single self-contained page: [`vetted-store.html`](vetted-store.htm
 | `pipeline/plain.json` | Hand-written plain-language line, job tags and setup level for every listing |
 | `pipeline/videos.mjs` | Collects demo videos each project links in its own README (`data/videos.json`) |
 | `pipeline/smoke.mjs` | Headless smoke test: every tab, job page, listing, install sheet and story, desktop and phone |
-| `pipeline/flows.cjs` | Headless checks of navigation, search, the Digest, Make it yours, install sheets per computer, My list, shared lists and setup links |
-| `pipeline/build.mjs` | Builds the data and writes `vetted-store.html` |
+| `pipeline/flows.cjs` | Headless checks of navigation, search, Make it yours, install sheets per computer, My list, shared lists, setup links and the scan details loading from `checks.js` |
+| `pipeline/build.mjs` | Builds the data and writes `vetted-store.html`, plus `checks.js` beside it: the full scan findings and Purpose Check details, which a listing page loads when it opens (two thirds of the data, kept out of the page so it loads fast) |
 | `pipeline/marketplace.mjs` | Writes `.claude-plugin/marketplace.json`, the Skillshelf plugin marketplace (see below); `pipeline/marketplace.test.mjs` tests it |
 | `.claude-plugin/marketplace.json` | The Skillshelf plugin marketplace, written by the build: checked skills with no serious risk, each pinned to the commit Skillshelf checked |
-| `data/data.json` | Fetched listings and repo data (October 31, 2026) |
+| `data/data.json` | Fetched listings and repo data (refreshed December 5, 2026: `node pipeline/fetch.mjs data/data.json --fresh`) |
 | `data/purpose.json` | Purpose Check results |
 | `data/scan-reports/` | SkillSpector JSON reports, one per listing (`*.scope.txt` marks scoped scans, `*.exclude.txt` lists skipped folders) |
 | `data/sources.json` | Exact commits scanned for listings added or rescanned after October 31, 2026 |
-| `pipeline/digest.mjs` | Writes the weekly, monthly and yearly Digest issues from the trending lists, launch dates and additions |
-| `data/digests/` | One JSON file per Digest issue; past issues are never rewritten, so the archive keeps what was true then |
 | `data/trending.json` | GitHub's own trending lists (today, this week, this month) with stars gained, read on the date it states |
 | `pipeline/trending.mjs` | Reads GitHub's trending lists into `data/trending.json`; the home page's Rising on GitHub shelf shows the listed ones |
 | `data/curation.json` | What the site leaves out and why: skills Claude already has (Anthropic's own), Codex-only skills, test and reference servers, and the extra pieces of packs (each pack is listed once). The build skips them |
 | `pipeline/logos.cjs` | Finds each project's own logo where a person owns the repository, so no icon is a developer's photo (`data/logos.json`, checked by eye; `_rejected` lists screenshots and other companies' logos it must skip). Needs Playwright |
 | `pipeline/og.cjs` | Draws the 1200×627 link preview (`assets/og.png`) from the site's own data |
-| `tests/<id>/` | A head-to-head test: `results.json` (runs, blind scores, verdict), screenshots, the pages each session made, the scripts, and a README with the method and caveats. The build shows every test on the Tested page |
+| `tests/<id>/` | A head-to-head test: `results.json` (runs, blind scores, verdict), screenshots, the pages each session made, the scripts, and a README with the method and caveats. The site's Tested page was removed on December 5, 2026 (no visits in a month); the results stay here |
 | `checkup/skills/vetted-checkup/` | The Checkup skill: `SKILL.md`, `checkup.mjs` (reads installed skills, plugins and the user's own session logs; changes nothing) and `vetted-data.json`, written by the build |
 | `checkup/test/checkup.test.mjs` | Builds a made-up Claude Code setup and checks the Checkup's report |
 | `checkup/skills/skillshelf-checkup/toggle.mjs` | Switches a Claude Code skill on or off with Claude Code's own `skillOverrides` setting; `checkup/test/toggle.test.mjs` tests it |
@@ -159,10 +158,7 @@ read scanner flags by hand. Listings with no scan show "Not scanned by Skillshel
    Never mark something a warning or concern without reading the code. Rerun the Purpose Check afterwards.
 4c. **Trending**: refresh `data/trending.json` from github.com/trending (`?since=daily`, `weekly`, `monthly`): repo, total stars,
    stars gained, rank. The build keeps only repositories listed in Skillshelf, so a trending project appears only after it's scanned.
-4d. **Digest**: after refreshing `data/trending.json`, run `node pipeline/digest.mjs`. It writes this week's issue, the month's and
-   the year's so far; earlier issues stay as they were and appear under Past issues. Headlines and intros are computed from the
-   numbers (the leading job among the week's top gainers, the month's biggest gainer), so nothing is written by hand.
-   A weekly routine: refresh the trending lists, run the digest, rebuild, smoke test, publish.
+   A weekly routine: refresh the data (`fetch.mjs --fresh`), the trending lists and releases, rebuild, smoke test, publish.
 5. **Plain words**: add a line to `pipeline/plain.json` for every new listing (the build warns when one is missing).
    **Videos**: `node pipeline/videos.mjs data/data.json data/videos.json`, then check each new link is a demo of the project.
 6. **Build** as above, pointing the scan-reports argument at `<scan-root>/out` or `data/scan-reports`.
@@ -174,8 +170,8 @@ read scanner flags by hand. Listings with no scan show "Not scanned by Skillshel
 Each test gives the same request to several skills and to plain Claude, in clean headless Claude Code sessions (no other
 skills, file tools only), then has fresh Claude sessions score anonymised screenshots on a fixed rubric over several rounds,
 rotating the order. See `tests/design-2026-11/README.md` for the first one: Impeccable won 11 of 12 blind rounds; plain
-Claude scored 3 to 4 out of 10 for looking designed. A test page appears on the site once `tests/<id>/results.json` exists;
-its screenshots are published with the artifact as files at the same relative paths.
+Claude scored 3 to 4 out of 10 for looking designed. The site no longer shows tests: the Tested page was removed on December 5,
+2026, after a month with no visits.
 
 ## How the Purpose Check decides
 
@@ -184,7 +180,7 @@ its screenshots are published with the artifact as files at the same relative pa
 - Each is compared with the project's purpose profile (hand-written for apps and MCP servers, inferred from the description for skills).
 - Every mismatch, and every serious SkillSpector finding that isn't explained by the purpose, must have a written review in `reviews.json`. Otherwise the listing shows "Does more than stated".
 - Things a user should know even when nothing is wrong (telemetry that's on by default, an agent that skips permission prompts) go in
-  `_notices` in `reviews.json` and show as "Worth knowing" on the listing, and on the "What we caught" page.
+  `_notices` in `reviews.json` and show as "Worth knowing" on the listing.
 - Who does what, as the site says: SkillSpector scans; scripts sort each flag by where it sits (tests and docs don't run, install
   hooks do) and by what the project is for; Claude, an AI model, reads the rest line by line and writes the reason down.
   Generic notes for prompt-text rules apply only to app and connector code; a skill's findings are always read.
@@ -219,8 +215,8 @@ Things that couldn't be done from the build machine on November 1, 2026, or need
   table, which only community projects have so far.
 - **Pinned installs.** Installs get the newest version, and each install sheet says which commit was checked. Pinning installs to that
   commit, with checksums, would close the gap.
-- **Social signals on the Trending page.** Hacker News search (`hn.algolia.com`) and Reddit (`www.reddit.com`) were blocked by
-  the build environment's network policy on November 1, so Trending uses GitHub's trending lists, star growth and the Hacker News
-  threads collected earlier. Allow those hosts in the environment's network settings to add live discussion counts.
+- **Social signals.** Hacker News search (`hn.algolia.com`) and Reddit (`www.reddit.com`) were blocked by
+  the build environment's network policy on November 1, so the home page's Rising on GitHub shelf uses GitHub's trending lists, and
+  listing pages the Hacker News threads collected earlier. Allow those hosts in the environment's network settings to add live discussion counts.
 - **Short videos.** Listings show demo videos their developers link in their READMEs (`pipeline/videos.mjs`). Curating third-party
   reels or TikToks would need a source and permission policy first.

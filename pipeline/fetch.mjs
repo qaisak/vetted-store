@@ -10,6 +10,9 @@ const OUT = process.argv[2];
 const onlyArg = process.argv.indexOf('--only');
 const ONLY = onlyArg > 0 ? new Set(process.argv[onlyArg + 1].split(',').map(s => s.trim().toLowerCase())) : null;
 const want = repo => !ONLY || ONLY.has(repo.toLowerCase());
+// --fresh: ignore responses saved before this run, so stars, descriptions and skill files are today's. Without it a
+// re-run reads the saved copies and only the "fetched" date would change.
+const FRESH = process.argv.includes('--fresh'), STARTED = Date.now();
 const CACHE = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), 'cache');
 fs.mkdirSync(CACHE, { recursive: true });
 const UA = { 'User-Agent': 'vetted-prototype-builder', Accept: 'application/vnd.github+json' };
@@ -18,7 +21,7 @@ const headersFor = url => process.env.GITHUB_TOKEN && url.startsWith('https://ap
 
 async function get(url, { json = true, binary = false } = {}) {
   const key = path.join(CACHE, url.replace(/[^a-z0-9]+/gi, '_').slice(0, 180) + (binary ? '.bin' : '.txt'));
-  if (fs.existsSync(key)) {
+  if (fs.existsSync(key) && !(FRESH && fs.statSync(key).mtimeMs < STARTED)) {
     const buf = fs.readFileSync(key);
     if (buf.length === 0) return null;
     return binary ? buf : json ? JSON.parse(buf.toString()) : buf.toString();
@@ -53,7 +56,9 @@ const SKILL_REPOS = [
   { repo: 'LukasNiessen/terrashark', max: 3 },
   { repo: 'thedotmack/claude-mem', max: 4 },
   // Added November 1, 2026: `pick` lists the skill folders to list, in order
-  { repo: 'kepano/obsidian-skills', pick: ['skills/obsidian-markdown', 'skills/obsidian-bases', 'skills/json-canvas', 'skills/obsidian-cli', 'skills/defuddle'] },
+  // Moved from kepano/obsidian-skills to Obsidian's own account, with new folders (December 5, 2026). build.mjs keeps the old listing ids.
+  { repo: 'obsidianmd/obsidian-skills', pick: ['plugins/obsidian/skills/obsidian-markdown', 'plugins/obsidian/skills/obsidian-bases', 'plugins/obsidian/skills/json-canvas',
+    'plugins/obsidian/skills/obsidian-cli', 'plugins/obsidian/skills/defuddle'] },
   { repo: 'zarazhangrui/frontend-slides', pick: ['plugins/frontend-slides/skills/frontend-slides'] },
   { repo: 'alirezarezvani/claude-skills', pick: ['productivity/meetings/skills/meetings', 'productivity/email/skills/inbox-triage', 'productivity/weekly-review/skills/weekly-review',
     'marketing-skill/skills/copywriting', 'marketing-skill/skills/seo-audit', 'marketing-skill/skills/social-media-manager', 'marketing-skill/skills/cold-email',
@@ -106,6 +111,8 @@ const SKILL_REPOS = [
   { repo: 'MemPalace/mempalace', pick: ['plugins/mempalace/skills/mempalace'] },
   { repo: 'career-ops-hq/career-ops', pick: ['.agents/skills/career-ops'] },
   { repo: 'vercel-labs/agent-browser', pick: ['skills/agent-browser'] },
+  // GitHub's trending lists, December 5, 2026: one listing stands for the pack (data/curation.json)
+  { repo: 'mattpocock/skills', pick: ['skills/productivity/grilling'] },
 ];
 const MCP = [
   { repo: 'modelcontextprotocol/servers', sub: ['everything', 'fetch', 'filesystem', 'git', 'memory', 'sequentialthinking', 'time'] },
@@ -173,7 +180,9 @@ const TOOLS = ['NVIDIA/SkillSpector', 'vercel-labs/skills', 'BurntSushi/ripgrep'
   'jellyfin/jellyfin', 'usebruno/bruno', 'hoppscotch/hoppscotch',
   'twentyhq/twenty', 'makeplane/plane', 'hcengineering/platform', 'Leantime/leantime', 'documenso/documenso', 'formbricks/formbricks',
   'chatwoot/chatwoot', 'activepieces/activepieces', 'docmost/docmost', 'bigcapitalhq/bigcapital', 'inovector/mixpost', 'HiEventsDev/Hi.Events',
-  'coollabsio/coolify', 'Dokploy/dokploy', 'TabbyML/tabby'];
+  'coollabsio/coolify', 'Dokploy/dokploy', 'TabbyML/tabby',
+  // GitHub's trending lists, December 5, 2026: apps that run your own Claude Code or Codex, a free OpusClip alternative, local AI on a Mac
+  'stablyai/orca', 'pingdotgg/t3code', 'zhouxiaoka/autoclip', 'jundot/omlx'];
 
 const meta = {}, scores = {}, hn = {}, avatars = {};
 async function repoMeta(repo) {

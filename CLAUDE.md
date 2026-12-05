@@ -24,7 +24,7 @@ Edit `pipeline/template.html`, never `vetted-store.html` by hand.
 
 1. Build and test.
 2. Commit, then push to `main` on https://github.com/qaisak/vetted-store.
-3. Publish the site: `node pipeline/publish-site.mjs <clone of https://github.com/qaisak/getskillshelf>`, then commit everything in that clone (`git add -A` is right there: it holds only the site) and push `main`. GitHub Pages serves it about 30 seconds later. The site is more than one file now: the page, `og.png`, the pictures in `img/` (loaded as they scroll into view), one small page per listing in `l/` (for link previews) and `sitemap.xml`. The script copies all of them and removes ones the build no longer makes.
+3. Publish the site: `node pipeline/publish-site.mjs <clone of https://github.com/qaisak/getskillshelf>`, then commit everything in that clone (`git add -A` is right there: it holds only the site) and push `main`. GitHub Pages serves it about 30 seconds later. The site is more than one file now: the page, `og.png`, the pictures in `img/` (loaded as they scroll into view), one small page per listing in `l/` (for link previews), `sitemap.xml`, and `checks.js` (the full scan findings and Purpose Check details, which a listing page loads when it opens, so the page itself stays under 1 MB). The script copies all of them and removes ones the build no longer makes.
 
 Show the owner a staging copy before anything goes live: the same script into an empty folder, published as a private Claude artifact.
 4. If the connector changed, run `npx wrangler deploy` from `connector/`.

@@ -94,13 +94,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .main { min-width: 0; }
 .page { max-width: 1120px; margin: 0 auto; padding-block: 28px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 761px) { .page { padding-left: 36px; padding-right: 36px; } }
-.date-eyebrow { font-size: 13px; font-weight: 600; color: var(--label2); text-transform: uppercase; letter-spacing: 0.02em; }
+
 .large-title { margin-bottom: 18px; }
 .large-title h1 { font-size: 34px; font-weight: 700; letter-spacing: 0.01em; }
 .large-title p { color: var(--label2); font-size: 15px; margin-top: 4px; max-width: 70ch; }
 .large-title .intro { font-size: 17px; line-height: 1.45; color: var(--label); max-width: 62ch; margin-top: 6px; }
-.intro-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
-.intro-links a, .intro-links button { color: var(--blue); font-size: 15px; font-weight: 600; }
+
 .data-note { margin-top: 40px; font-size: 12px; color: var(--label2); border-top: 1px solid var(--sep); padding-top: 14px; max-width: 80ch; line-height: 1.5; }
 
 /* Today */
@@ -113,16 +112,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .story .eyebrow { font-size: 13px; font-weight: 600; text-transform: uppercase; opacity: 0.8; letter-spacing: 0.02em; }
 .story .title { font-size: 28px; font-weight: 800; line-height: 1.08; letter-spacing: -0.01em; max-width: 16ch; }
 .story .bottom { position: relative; margin-top: auto; padding: 0 20px 20px; font-size: 15px; opacity: .9; }
-.story .bottom.frost { opacity: 1; padding: 12px 16px; background: rgba(255,255,255,.16); backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); display: flex; align-items: center; gap: 12px; }
-.story .bottom.frost .t { flex: 1; min-width: 0; }
-.story .bottom.frost b { display: block; font-size: 15px; }
-.story .bottom.frost .t span { font-size: 13px; opacity: .85; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .story.wide { grid-column: 1 / -1; aspect-ratio: 2.6 / 1; }
 .story.wide .title { font-size: 40px; max-width: 14ch; }
 .glyph-art { position: absolute; right: -6%; bottom: 12%; width: 62%; aspect-ratio: 1; opacity: 0.2; color: #FFFFFF; }
 .story.wide .glyph-art { width: 34%; right: 4%; bottom: -4%; }
 .orb { position: absolute; border-radius: 50%; }
-.stat-big { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
 
 /* Shelves */
 .shelf { margin-top: 34px; }
@@ -133,13 +128,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .scroller { display: grid; grid-auto-flow: column; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
 .scroller::-webkit-scrollbar { display: none; }
 .scroller > * { scroll-snap-align: start; }
-.banners { grid-auto-columns: minmax(0, calc((100% - 18px) / 2)); }
-.banner { display: flex; flex-direction: column; gap: 3px; text-align: left; min-width: 0; color: var(--label); }
-.banner .eb { font-size: 12px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.02em; }
-.banner .bt { font-size: 21px; font-weight: 600; }
-.banner .bs { font-size: 16px; color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.banner .bart { margin-top: 8px; border-radius: 12px; aspect-ratio: 16 / 9; max-width: 100%; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 16px; color: #FFFFFF; }
-.banner .bart .bline { position: relative; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+
 .ranked { grid-template-rows: repeat(3, auto); grid-auto-columns: minmax(300px, calc((100% - 36px) / 3)); column-gap: 18px; row-gap: 0; }
 .ranked.two { grid-template-rows: repeat(2, auto); }
 .ranked.one { grid-template-rows: auto; }
@@ -168,7 +157,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .row-txt b { display: block; font-size: 16px; font-weight: 500; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row-txt span { display: block; font-size: 13px; color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-col { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: none; }
-.iap { font-size: 10px; color: var(--label2); white-space: nowrap; display: inline-flex; align-items: center; gap: 2px; }
+
 .get { min-width: 76px; height: 30px; border-radius: 15px; background: var(--fill); color: var(--blue); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; padding: 0 16px; display: inline-grid; place-items: center; }
 .get.primary { background: var(--btn); color: #FFFFFF; }
 .get.light { background: #FFFFFF; color: #007AFF; }
@@ -218,10 +207,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .copybox code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
 .dev-scan { margin-top: 4px; }
 .inst-card.ask { background: var(--band-blue); }
-.claude-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.45; }
-.claude-steps .copybox { margin-top: 6px; }
-.claude-tries { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--label2); }
-.claude-desk { display: grid; gap: 6px; justify-items: start; border-top: 1px solid var(--sep); padding-top: 12px; line-height: 1.45; }
+
 .bar-card { justify-items: start; }
 .bar-card .pill-link { align-self: flex-start; }
 /* A drawing of the Skills bar above Claude Code's message box: fixed light colours, like a picture of the app */
@@ -242,11 +228,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .ask-q { flex-basis: 100%; }
 .ask-q > summary { cursor: pointer; color: var(--label2); font-size: 13px; padding: 2px 0; }
 .ask-q[open] > summary { margin-bottom: 6px; }
+
 /* Focus: a viewer's own setup */
-.side-tailor { display: flex; align-items: center; gap: 10px; margin: 0 4px 10px; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, var(--blue) 12%, var(--bg2)); color: var(--blue); font-weight: 600; font-size: 15px; text-align: left; }
-.side-tailor .ic { font-size: 18px; }
-.side-tailor small { display: block; font-weight: 400; font-size: 12px; color: var(--label2); }
-.fab { display: none; }
 .focusbar { max-width: 1120px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
 @media (min-width: 761px) { .focusbar { padding: 18px 36px 0; } }
 .focusbar .in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: color-mix(in srgb, var(--blue) 9%, var(--bg2)); border-radius: 12px; padding: 10px 14px; font-size: 14px; }
@@ -270,65 +253,26 @@ dialog.panel[open] { animation: panelIn .28s cubic-bezier(.2,.8,.2,1); }
 .panel-foot .text-btn { font-size: 15px; }
 .shelf:has(> .scroller.ranked:empty), .shelf:has(> .picks:empty), .shelf:has(> .rowlist:empty), .shelf:has(> .scroller.tiles:empty) { display: none; }
 @media (max-width: 760px) {
-  .fab { display: inline-flex; position: fixed; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 24; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: var(--shadow); transition: transform .25s ease, opacity .25s ease; }
-  .fab .ic { width: 18px; height: 18px; }
-  .fab.hide { transform: translateY(160%); opacity: 0; pointer-events: none; }
-  body[data-detail="1"] .fab { display: none; }
+
   dialog.panel { width: 100vw; height: auto; max-height: 92dvh; margin: auto 0 0; border-radius: 14px 14px 0 0; }
   dialog.panel[open] { animation: sheetUp .32s cubic-bezier(.2,.8,.2,1); }
 }
-/* Tested */
-.test-hero { background: #16120F; }
-.test-hero .shot { position: absolute; top: 0; bottom: 0; right: 0; left: 40%; background-size: cover; background-position: left top; }
-.test-hero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #16120F 0%, #16120F 40%, rgba(22,18,15,.55) 52%, rgba(22,18,15,0) 70%); }
-.test-hero .title { max-width: 18ch; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
-a.tested-box { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 12px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--sep); background: var(--card); color: var(--label); }
-.tested-box.pick { border-color: var(--green); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
-.tested-box.skip { border-color: var(--orange); }
-.tested-box span { font-size: 14px; color: var(--label2); } .tested-box b { font-size: 16px; }
-.tested-box .tb-link { color: var(--blue); font-weight: 600; }
-.verdict-box { margin: 6px 0 8px; padding: 18px; border-radius: 16px; background: color-mix(in srgb, var(--green) 7%, var(--bg2)); }
-.verdict-box h2 { font-size: 20px; margin: 0 0 6px; } .verdict-box > p { margin: 0 0 8px; line-height: 1.5; }
-.verdict-box .note { font-size: 13px; color: var(--label2); }
-.vb-pick .lbl { display: block; margin-top: 8px; }
-.score-table .sc-cell { white-space: nowrap; } .score-table tr.win td { background: color-mix(in srgb, var(--green) 8%, transparent); }
+
 .sbar { display: inline-block; width: 70px; height: 6px; border-radius: 3px; background: var(--fill); vertical-align: middle; margin-right: 6px; overflow: hidden; }
-.sbar i { display: block; height: 100%; background: var(--blue); } .snum { font-variant-numeric: tabular-nums; font-weight: 600; }
-.test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.test-card { margin: 0; border: 1px solid var(--sep); border-radius: 14px; overflow: hidden; background: var(--card); }
-.test-card.win { border: 2px solid var(--green); }
-.test-card .shots { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg2); }
-.test-card .shots img { width: 100%; display: block; }
-.test-card .shots .ph { position: absolute; right: 8px; bottom: 8px; width: 22%; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); border: 2px solid #FFFFFF; }
-.test-card figcaption { padding: 12px 14px; display: grid; gap: 6px; }
-.test-card .tc-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.test-card .sc { font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
-.test-card p { margin: 0; font-size: 13px; color: var(--label2); line-height: 1.45; } .test-card small { font-size: 12px; color: var(--label2); }
+.sbar i { display: block; height: 100%; background: var(--blue); }
+
 .method { padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
 .tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.test-tile { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--sep); background: var(--card); color: var(--label); }
-.test-tile .shot { display: block; aspect-ratio: 16 / 9; background-size: cover; background-position: top center; }
-.test-tile .tt-body { display: grid; gap: 4px; padding: 14px 16px; } .test-tile b { font-size: 18px; } .test-tile .tt-body > span:last-child { font-size: 14px; color: var(--label2); }
+
 /* What we caught */
 a.story { color: #FFFFFF; }
-.caught-hero .title { max-width: 22ch; }
-.story.wide.caught-hero .title { font-size: 34px; }
-.caught-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-.caught-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--sep); min-width: 0; color: var(--label); }
-.caught-row .ct { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.caught-row .ct b { font-size: 15px; font-weight: 600; line-height: 1.25; }
-.caught-row .ct span { font-size: 13px; color: var(--label2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.caught-row .chip { flex: none; }
-.caught-item p { margin: 6px 0 14px 60px; font-size: 14px; color: var(--label2); line-height: 1.45; }
+
 .hidden-note { font-size: 14px; color: var(--label2); margin: 0 0 14px; }
 .job-card.none { opacity: .62; }
 .job-card.none .s { color: var(--orange); }
 #install-all .note { display: block; font-size: 13px; color: var(--label2); margin: 8px 0 0; line-height: 1.45; }
 .hidden-note .text-btn { font-size: 14px; }
-.home-search { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--fill); color: var(--label2); font-size: 16px; font-weight: 500; }
-.home-search .ic { flex: none; }
-.tested-line { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--sep); color: var(--label); font-size: 14px; line-height: 1.5; }
-.tested-line .ic { flex: none; color: var(--green); margin-top: 3px; }
+
 /* My list, compare, install all */
 .list-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .send-pc { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; padding: 14px 16px; border-radius: 16px; background: var(--band-blue, #E8F1FF); border: 1px solid var(--sep); }
@@ -337,8 +281,7 @@ a.story { color: #FFFFFF; }
 .send-pc p { margin: 2px 0 10px; font-size: 14px; color: var(--label2, #555); line-height: 1.4; }
 .pill-link.save[aria-pressed="true"] { color: var(--red); }
 .copybox.multi { align-items: flex-start; }
-.audit-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 14px; color: var(--label); line-height: 1.4; }
-.audit-opt input { margin-top: 2px; accent-color: var(--blue); }
+
 .copybox.multi code { max-height: 220px; overflow: auto; }
 .cmp-wrap { overflow-x: auto; border: 1px solid var(--sep); border-radius: 12px; }
 .cmp { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13px; }
@@ -354,38 +297,18 @@ a.story { color: #FFFFFF; }
 .odd-btn { font-size: 12px; color: var(--orange); }
 .tabbar button { position: relative; }
 .tabbar .badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--red); color: #FFFFFF; font-size: 10px; font-style: normal; font-weight: 700; line-height: 16px; }
-@media (max-width: 760px) {
-  .test-hero .shot { left: 0; top: 46%; }
-  .test-hero .shade { background: linear-gradient(180deg, #16120F 0%, #16120F 46%, rgba(22,18,15,.4) 60%, rgba(22,18,15,0) 80%); }
-  .caught-grid { grid-template-columns: 1fr; }
-  .story.wide.caught-hero { aspect-ratio: auto; min-height: 300px; }
-  .story.wide.caught-hero .title { font-size: 26px; }
-  .caught-item p { margin-left: 0; }
-}
+
 /* Digest */
 .issues { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .scroller.issues { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(260px, calc((100% - 32px) / 3)); }
-.issue-card { position: relative; border-radius: 16px; overflow: hidden; color: #FFFFFF; padding: 18px; min-height: 196px; display: flex; flex-direction: column; gap: 4px; text-align: left; box-shadow: var(--shadow); }
-.issue-card .art, .issue-hero .art { position: absolute; inset: 0; }
-.issue-card .ey, .issue-hero .ey { position: relative; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; opacity: .85; }
-.issue-card .tt { position: relative; font-size: 22px; font-weight: 800; line-height: 1.12; }
-.issue-card .ft { position: relative; margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.issue-card .ft .icon { width: 30px; height: 30px; }
-.issue-card .ft span { margin-left: 4px; opacity: .9; }
-.issue-hero { position: relative; overflow: hidden; border-radius: 18px; color: #FFFFFF; padding: 26px 22px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
-.issue-hero h1 { position: relative; font-size: 32px; font-weight: 800; line-height: 1.08; color: #FFFFFF; max-width: 18ch; }
-.issue-intro { font-size: 17px; line-height: 1.5; max-width: 64ch; }
+
 .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; }
 .pick { display: grid; grid-template-columns: 22px auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--sep); min-width: 0; }
-.pk-n { font-size: 17px; font-weight: 700; text-align: center; color: var(--label2); }
-.pk-t { display: flex; flex-direction: column; min-width: 0; text-align: left; color: var(--label); gap: 1px; }
-.pk-t b { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pk-m { font-size: 13px; font-weight: 700; color: var(--green); }
-.pk-d { font-size: 13px; color: var(--label2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
 .past { list-style: none; margin: 0; padding: 0; }
 .past li a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--sep); color: var(--label); }
 .past li span { color: var(--label2); font-size: 14px; }
-@media (max-width: 760px) { .issues { grid-template-columns: minmax(0, 1fr); } .scroller.issues { grid-auto-columns: 82%; } .picks { grid-template-columns: minmax(0, 1fr); } .issue-hero h1 { font-size: 28px; } }
+@media (max-width: 760px) { .issues { grid-template-columns: minmax(0, 1fr); } .scroller.issues { grid-auto-columns: 82%; } .picks { grid-template-columns: minmax(0, 1fr); } }
 details.full { margin-top: 30px; border-top: 1px solid var(--sep); }
 details.full > summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 16px 0 4px; }
 details.full > summary::-webkit-details-marker { display: none; }
@@ -424,15 +347,15 @@ details.full > summary span { font-size: 14px; color: var(--label2); }
 /* SkillSpector report */
 .rep { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
 .rep > * { background: var(--bg2); border-radius: 14px; padding: 16px; min-width: 0; }
-.rep-score { display: flex; align-items: center; gap: 16px; }
+
 .dial { --p: 0; width: 92px; height: 92px; border-radius: 50%; flex: none; display: grid; place-items: center;
   background: conic-gradient(currentColor calc(var(--p) * 1%), var(--fill) 0); }
 .dial span { width: 74px; height: 74px; border-radius: 50%; background: var(--bg2); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
 .dial b { font-size: 28px; font-weight: 800; color: var(--label); font-variant-numeric: tabular-nums; }
 .dial small { font-size: 11px; color: var(--label2); margin-top: 2px; }
-.sevword { font-size: 20px; font-weight: 700; }
+
 .rec { font-size: 13.5px; color: var(--label2); margin-top: 2px; }
-.rep-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: center; }
+
 .cnt { display: flex; flex-direction: column; font-size: 12px; color: var(--label2); }
 .cnt b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .caveat { font-size: 13px; color: var(--label2); margin-top: 10px; max-width: 80ch; line-height: 1.5; }
@@ -483,9 +406,6 @@ details.full > summary span { font-size: 14px; color: var(--label2); }
 .trusted-note > .ic { font-size: 30px; color: var(--blue); flex: none; }
 .trusted-note b { font-size: 18px; display: block; }
 .trusted-note p { color: var(--label2); font-size: 14px; margin-top: 2px; max-width: 75ch; }
-.scan-anyway { margin-top: 14px; }
-.scan-anyway > summary { cursor: pointer; color: var(--blue); font-size: 15px; font-weight: 600; padding: 6px 0; }
-.scan-anyway[open] > summary { margin-bottom: 4px; }
 
 .worth { margin-top: 12px; background: color-mix(in srgb, var(--orange) 10%, var(--bg2)); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
 .worth.lv-note { background: var(--band-blue); }
@@ -557,14 +477,13 @@ details.full > summary span { font-size: 14px; color: var(--label2); }
 .plain .check .ic { margin-top: 3px; }
 .plain .check button { justify-self: start; }
 .plain .check b { font-weight: 700; }
-.plain .check .vsub { grid-column: 2; font-size: 14px; color: var(--label2); line-height: 1.45; }
-.plain .check .vbtns { grid-column: 2; display: flex; column-gap: 14px; row-gap: 2px; flex-wrap: wrap; margin-top: 2px; }
+
 .plain .check button { color: var(--blue); font-size: 14px; font-weight: 600; }
 .plain .lbl { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--label2); }
 .plain p { font-size: 17px; line-height: 1.4; margin-top: 2px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chips a, .chips span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); color: var(--label); border: 1px solid var(--sep); }
-.chips .lv1 { color: var(--green); } .chips .lv2 { color: var(--blue); } .chips .lv3 { color: var(--orange); }
+
 .job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .job-card { display: flex; gap: 12px; align-items: center; background: var(--bg2); border-radius: 14px; padding: 14px; color: var(--label); min-width: 0; text-align: left; }
 .job-card .jg { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #FFFFFF; flex: none; font-size: 22px; }
@@ -580,18 +499,15 @@ details.full > summary span { font-size: 14px; color: var(--label2); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
 .filters button { padding: 6px 12px; border-radius: 999px; background: var(--fill); font-size: 14px; font-weight: 600; color: var(--label2); }
 .filters button[aria-pressed="true"] { background: var(--label); color: var(--bg); }
-.promise { display: flex; gap: 12px; align-items: center; background: color-mix(in srgb, var(--green) 10%, var(--bg2)); border-radius: 14px; padding: 14px 16px; margin-top: 18px; }
-.promise > .ic { font-size: 28px; color: var(--green); }
-.promise b { display: block; font-size: 16px; }
-.promise span { font-size: 14px; color: var(--label2); }
+
 @media (max-width: 760px) { .start { grid-template-columns: minmax(0, 1fr); } .job-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Kits */
 .kit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; }
 .kit li { min-width: 0; padding-bottom: 6px; }
 .kit .row-txt span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.why-kit { font-size: 14px; color: var(--label); margin: -2px 0 10px 94px; }
-@media (max-width: 760px) { .kit { grid-template-columns: minmax(0, 1fr); } .why-kit { margin-left: 76px; } }
+
+@media (max-width: 760px) { .kit { grid-template-columns: minmax(0, 1fr); } }
 
 /* Videos */
 #checks, #videos { scroll-margin-top: 64px; }
@@ -637,7 +553,6 @@ dialog.sheet[open] { animation: sheetUp .32s cubic-bezier(.2,.8,.2,1); }
 .sheet-help b { color: var(--label); }
 .steps { margin: 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
 .steps li { overflow-wrap: anywhere; }
-.group-label { font-size: 13px; color: var(--label2); text-transform: uppercase; padding: 4px 4px 0; }
 
 dialog.story-ov { width: min(720px, 100vw); height: 100dvh; border-radius: 0; background: var(--bg); overflow-y: auto; margin: 0 auto; }
 @media (min-width: 761px) { dialog.story-ov { height: calc(100dvh - 48px); margin: 24px auto; border-radius: 18px; } }
@@ -670,7 +585,7 @@ dialog.story-ov[open] { animation: grow .38s cubic-bezier(.2,.8,.2,1); }
   .story.wide { aspect-ratio: 1 / 1; }
   .story.wide .title { font-size: 28px; }
   .story.wide .glyph-art { width: 62%; right: -6%; bottom: 12%; }
-  .banners { grid-auto-columns: 86%; }
+
   .ranked { grid-auto-columns: 88%; }
   .tiles { grid-auto-columns: 96px; }
   .tile .icon { width: 96px; height: 96px; }
@@ -705,15 +620,17 @@ mark.hl { color: inherit; background: linear-gradient(180deg, transparent 56%, v
 .bar-feats .fi { grid-row: span 2; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 19px; background: color-mix(in oklab, var(--c) calc(var(--tint) + 4%), var(--card)); color: color-mix(in oklab, var(--c), #FFFFFF var(--lift)); }
 .bar-feats b { font-size: 16px; }
 .bar-feats .t { font-size: 14.5px; line-height: 1.45; color: var(--band-blue-2); }
-.bar-steps { grid-column: 1 / -1; justify-self: stretch; border-top: 1px solid color-mix(in srgb, var(--band-blue-2) 22%, transparent); padding-top: 18px; }
+.bar-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.bar-steps { justify-self: stretch; border-top: 1px solid color-mix(in srgb, var(--band-blue-2) 22%, transparent); padding-top: 14px; }
+.nobr { white-space: nowrap; }
+.bar-how { margin: 0; font-size: 14px; line-height: 1.45; color: var(--band-blue-2); }
+.bar-how b { color: var(--label); }
+.chat-way .bar-update, .chat-way .claude-note { margin: 0 0 12px; }
 .bar-cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
 .bar-cmds .copybox { margin-top: 0; }
 .bar-cmds.one { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
 .bd-hl { color: #C2255C; font-weight: 600; }
-.bd-flag { gap: 8px; }
-.bd-input { border: 1px solid #D6D6D6; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; color: #1F1F1F; line-height: 1.45; }
-.bd-btn { background: #1F1F1F; color: #FFFFFF; font-weight: 700; border-radius: 6px; padding: 4px 10px; flex: none; }
-.bd-hint { color: #6B6B6B; font-size: 12.5px; }
+
 .bar-card .claude-note { color: var(--band-blue-2); }
 .bar-update { margin-top: 12px; font-size: 13px; line-height: 1.45; color: var(--band-blue-2); max-width: 640px; }
 .bar-update b { color: var(--label); }
@@ -756,6 +673,11 @@ mark.hl { color: inherit; background: linear-gradient(180deg, transparent 56%, v
 .kd { display: inline-flex; align-items: center; gap: 6px; }
 .kd::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--kc); flex: none; }
 .card-name .kd { color: var(--kc); font-weight: 600; }
+.kd-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card-name .new-tag, .new-tag { font-size: 11px; font-weight: 700; letter-spacing: .02em; line-height: 1; padding: 3px 7px; border-radius: 999px; color: var(--blue); background: color-mix(in oklab, var(--blue) 12%, var(--card)); }
+.hero .fresh { display: flex; align-items: center; gap: 7px; margin: 10px 0 0; font-size: 14px; color: var(--label2); }
+.hero .fresh .ic { color: var(--green); font-size: 15px; }
+.hero .fresh .text-btn { font-size: 14px; font-weight: 600; }
 .card-top { display: flex; gap: 12px; align-items: center; min-width: 0; }
 .card-name { display: flex; flex-direction: column; min-width: 0; }
 .card-name b { font-size: 17px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
@@ -773,16 +695,13 @@ mark.hl { color: inherit; background: linear-gradient(180deg, transparent 56%, v
 .see-everything { margin-top: 30px; font-size: 17px; font-weight: 600; }
 .see-everything a { display: inline-flex; align-items: center; gap: 4px; }
 .row-txt > span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
-.job-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.job-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--bg2); color: var(--label); font-weight: 600; font-size: 15px; }
-.job-chips a span { font-size: 12.5px; font-weight: 500; color: var(--label2); font-variant-numeric: tabular-nums; }
-.job-chips a:hover { background: var(--fill); }
+
 /* Browse */
 .kind-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; background: var(--fill); border-radius: 10px; padding: 3px; }
 .kind-seg a { padding: 6px 14px; border-radius: 8px; color: var(--label); font-weight: 600; font-size: 14.5px; display: inline-flex; gap: 6px; align-items: baseline; }
 .kind-seg a span { font-size: 12px; color: var(--label2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .kind-seg a[aria-current="page"] { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
-.kind-help { color: var(--label2); font-size: 15px; margin: 10px 0 0; max-width: 70ch; }
+
 .sort { font-size: 13px; color: var(--label2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .sort select { font: inherit; font-size: 14px; color: var(--label); background: var(--fill); border: 0; border-radius: 8px; padding: 5px 8px; }
 .more-row { text-align: center; margin-top: 18px; }
@@ -817,7 +736,7 @@ button.kind.kd[aria-pressed="true"] { color: var(--kc); }
 .row-txt .alt-tag { margin-top: 5px; font-size: 11.5px; white-space: normal; overflow: visible; display: inline-block; }
 .row-txt .by span { display: inline; font-size: inherit; color: inherit; overflow: visible; }
 .row-txt .by .ic { width: 10px; height: 10px; }
-.iap { font-size: 11px; }
+
 /* Listing page blocks */
 .product .strip .c-orange { color: var(--orange); }
 .block { margin-top: 28px; border-top: 1px solid var(--sep); padding-top: 18px; }
@@ -886,6 +805,8 @@ blockquote.said a { display: block; margin-top: 6px; font-size: 13.5px; font-wei
 }
 /* Sidebar: topics scroll in the middle; Suggest, the bar card and the footer stay at the bottom */
 .side-topics { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1px; margin: 12px -6px 0; padding: 0 6px 6px; scrollbar-width: thin; }
+/* When the topics don't all fit, the last one fades out instead of being cut mid-word, so the list reads as scrollable */
+.side-topics { padding-bottom: 22px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent); }
 .side-label { font-size: 12px; font-weight: 600; color: var(--label2); padding: 4px 10px; }
 .nav-item.topic { font-size: 14px; font-weight: 500; padding: 6px 10px; }
 .nav-item.topic .ic { font-size: 16px; }
@@ -916,8 +837,7 @@ blockquote.said a { display: block; margin-top: 6px; font-size: 13.5px; font-wei
 .suggest-line .text-btn { font-size: 15px; font-weight: 600; }
 /* ---------- Glass (2026-11): translucent surfaces with a lit top edge on a soft glow. Only what floats blurs. ---------- */
 .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--glow); }
-.card, .alt-card, .how3 li, .way, .inst-card, .job-card, .t-card, .pc-card, .pc-verdict, .hn, .rv, .rep > *, .findings, .worth, .rd-note,
-blockquote.said, .plain, .trusted-note, .empty-note, .tested-box, .test-tile, .test-card, .bar-card, .shelf.band, .sheet-app, .sheet-warn, .verdict-box {
+.card,.alt-card,.how3 li,.way,.inst-card,.job-card,.t-card,.pc-card,.pc-verdict,.hn,.rv,.rep > *,.findings,.worth,.rd-note,blockquote.said,.plain,.trusted-note,.empty-note,.bar-card,.shelf.band,.sheet-app,.sheet-warn {
   border: 1px solid var(--line); box-shadow: var(--glass-hl), var(--glass-shadow); }
 .card:hover, .alt-card:hover { box-shadow: var(--lift-shadow); }
 .ideas button, .topics a, .kind-seg, .sort select, .copybox { border: 1px solid var(--line); box-shadow: var(--glass-hl); }
@@ -937,10 +857,10 @@ dialog::backdrop { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px
 .bd-bar { background: var(--bd-bar); }
 .bd-chip { background: var(--bd-on); color: var(--bd-on-ink); }
 .bd-chip.off, .bd-chip.all { background: var(--bd-off); color: var(--bd-ink); }
-.bd-links, .bd-composer, .bd-hint { color: var(--bd-dim); }
-.bd-composer, .bd-input { border-color: var(--bd-line); }
-.bd-composer span:first-child, .bd-composer span:last-child, .bd-input { color: var(--bd-ink); }
-.bd-btn { background: var(--bd-on); color: var(--bd-on-ink); }
+.bd-links,.bd-composer { color: var(--bd-dim); }
+.bd-composer { border-color: var(--bd-line); }
+.bd-composer span:first-child,.bd-composer span:last-child { color: var(--bd-ink); }
+
 .bd-hl { color: var(--bd-hl); }
 @media (prefers-reduced-transparency: reduce) { :root { --card: color-mix(in srgb, var(--bg) 40%, #FFFFFF); --chrome: var(--bg); } .side, .tabbar, .navbar, dialog.sheet, dialog.panel { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -1044,78 +964,8 @@ const JOBS = [
 ];
 const JOB = Object.fromEntries(JOBS.map(j => [j[0], j]));
 for (const l of D.L) l.jb = (l.jb || []).filter(j => JOB[j]);   // a tag for a category the site no longer has
-// Hand-picked starter kits: [key, title, who it's for, glyph, colors, [[listing id, why it's in the kit]]]
-const KITS = [
-  ['vibe', 'Vibe coder\'s starter kit', 'Build an app with an AI assistant without it going off the rails', 'spark', ['#7C3AED', '#C026D3'], [
-    ['obra-using-superpowers', 'Shapes the idea with you, plans it, finds the real cause of bugs and checks its work before saying "done".'],
-    ['mcp-context7', 'Gives the assistant current docs, so it stops inventing APIs.'],
-    ['dietrichgebert-ponytail', 'Keeps the code small: it reuses what is already there instead of writing more.'],
-    ['plannotator', 'Lets you mark up its plan before it starts building.'],
-    ['gitleaks', 'Before you share your code, checks you didn\'t save any passwords or API keys in it.']]],
-  ['marketing', 'Marketer\'s kit', 'Copy, ads, SEO and social, with an assistant that knows the playbook', 'megaphone', ['#EA580C', '#F59E0B'], [
-    ['alirezarezvani-copywriting', 'Headlines and landing-page copy, with headline options scored.'],
-    ['coreyhaines31-ads', 'Over 50 marketing skills in one pack: ads, SEO, showing up in AI answers, analytics and more.'],
-    ['alirezarezvani-social-media-manager', 'A content calendar across platforms.'],
-    ['blader-humanizer', 'Makes AI drafts sound like you wrote them.'],
-    ['mcp-mcp-server-youtube-transcript', 'Pulls a YouTube video\'s transcript so you can summarize or quote it.']]],
-  ['research', 'Researcher\'s kit', 'Find, read and summarize papers and the web', 'search', ['#0369A1', '#38BDF8'], [
-    ['mcp-zotero-mcp', 'Talks to your Zotero library: papers, notes and highlights.'],
-    ['mcp-arxiv-mcp-server', 'Searches arXiv and reads papers with you.'],
-    ['weizhena-research-deep', 'Researches every item on your list in depth.'],
-    ['mcp-markdownify-mcp', 'Turns PDFs, slides and web pages into text your assistant can read.'],
-    ['mcp-duckduckgo-mcp-server', 'Web search with no API key.'],
-    ['mvanhorn-last30days', 'Sums up what people said about a topic in the last 30 days.']]],
-  ['office', 'Office & notes kit', 'Your calendar, inbox, meetings and notes, with an assistant', 'brief', ['#4F46E5', '#6366F1'], [
-    ['mcp-google-calendar-mcp', 'Checks and moves events in Google Calendar.'],
-    ['alirezarezvani-meetings', 'Agendas, and action items with owners from messy notes.'],
-    ['alirezarezvani-inbox-triage', 'Sorts your inbox and drafts replies it never sends on its own.'],
-    ['alirezarezvani-weekly-review', 'A weekly reset: open loops, stalled projects, next week.'],
-    ['kepano-obsidian-markdown', 'Writes notes in Obsidian\'s format, with links between them.'],
-    ['mcp-mcp-notion-server', 'Reads and updates your Notion pages.']]],
-  ['design', 'Designer\'s kit', 'From Figma to working pages, plus visuals and slides', 'pen', ['#DB2777', '#F97316'], [
-    ['mcp-figma-context-mcp', 'Lets a coding assistant read your Figma file and build it.'],
-    ['pbakaus-impeccable', 'Critiques and polishes an interface.'],
-    ['leonxlnx-design-taste-frontend', 'Gives it art direction for a page, then checks the result in a browser.'],
-    ['zarazhangrui-frontend-slides', 'Animated slide decks, or a PowerPoint turned into one.'],
-    ['cathrynlavery-diagram-design', 'Clean flowcharts, timelines and architecture diagrams.'],
-    ['mcp-mcp-for-blender', 'Build 3D scenes in Blender from a chat.']]],
-  ['founder', 'Founder\'s kit', 'From idea to launch: risks, payments and launch day', 'gauge', ['#0E7490', '#06B6D4'], [
-    ['wshobson-before-you-build', 'Checks the idea for risks before you spend weeks building it.'],
-    ['wshobson-stripe-integration', 'Take payments: checkout and subscriptions with Stripe.'],
-    ['alirezarezvani-launch-strategy', 'Plans launch day, including Product Hunt, and checks you\'re ready.']]],
-  ['smallbiz', 'Small business kit', 'Documents, money, meetings and remote help, with free apps', 'brief', ['#0F766E', '#14B8A6'], [
-    ['genoffice', 'Documents, spreadsheets and slides, free, with an AI helper built in.'],
-    ['actual-budget', 'A budget that keeps your numbers on your own computer.'],
-    ['yogurt', 'Meeting notes with no bot joining the call.'],
-    ['affine', 'Notes, plans and whiteboards for the whole team.'],
-    ['alirezarezvani-process-mapper', 'Maps how your business runs, step by step, so you can hand work off.'],
-    ['rustdesk', 'Help a colleague on their computer from yours.']]],
-  ['security', 'Security check kit', 'Check code, secrets and AI add-ons before they ship', 'shield', ['#B91C1C', '#EF4444'], [
-    ['skillspector', 'Scans a skill or connector for risky patterns before you install it.'],
-    ['gitleaks', 'Finds passwords and keys saved in code or Git history.'],
-    ['trivy', 'Scans containers and dependencies for known vulnerabilities.'],
-    ['semgrep', 'Finds bug and security patterns in source code.'],
-    ['cloudflare-security-audit', 'Runs a step-by-step security audit of your code, with each finding checked.'],
-    ['lukasniessen-terrashark', 'Stops AI-written Terraform from leaking secrets or breaking infrastructure.']]],
-];
-const KIT = Object.fromEntries(KITS.map(k => [k[0], k]));
-const kitCard = ([k, t, sub, g, c, items]) => `<a class="job-card" href="#kit-${k}"><span class="jg" style="background:linear-gradient(150deg,${c[0]},${c[1]})">${ic(g, 2)}</span>
-  <span style="min-width:0"><b>${esc(t)}</b><span class="s">${esc(sub)}</span></span><span class="n">${items.filter(([id]) => BY[id] && !BY[id].rd).length} picks</span></a>`;
-function pageKit(k) {
-  const [, title, sub, g, c, items] = KIT[k];
-  const list = items.filter(([id]) => BY[id] && !BY[id].rd);
-  return `<div class="navbar"><div class="in"><a class="back" href="#${S.back && !S.back.startsWith('kit-') ? S.back : 'browse'}">${ic('back', 2.4)}Back</a></div></div>
-  <div class="page" style="padding-top:12px">
-    <div class="large-title"><div class="job-card" style="background:none;padding:0;margin-bottom:6px"><span class="jg" style="background:linear-gradient(150deg,${c[0]},${c[1]})">${ic(g, 2)}</span><h1>${esc(title)}</h1></div>
-      <p>${esc(sub)}. ${list.length} picks, in the order we'd add them. Each one is checked like everything else in the store.</p></div>
-    <div class="list-acts" style="margin:-4px 0 14px"><button class="get primary" data-savekit="${k}">Save all ${list.length}</button><button class="pill-link" data-jump="install-all">Install all</button><button class="pill-link" data-sharekit="${k}">${ic('share', 2)} Share</button></div>
-    <ol class="kit">${list.map(([id, why], i) => `<li>${row(BY[id], i + 1).replace('<div class="row">', '<div class="row kit-row">')}<p class="why-kit">${esc(why)}</p></li>`).join('')}</ol>
-    ${checkout(list.map(([id]) => BY[id]), `Install all ${list.length} with one paste`)}
-    ${dataNote()}</div>`;
-}
-const LEVEL = { 1: ['One-step setup', 'lv1', 'Nothing to sign up for: an upload or one copy-paste command'], 2: ['Some setup', 'lv2', 'A terminal command, and sometimes an account, key or extra app'],
-  3: ['Technical', 'lv3', 'Needs developer tools, cloud accounts or specialist software'] };
 const plainOf = l => l.pl || l.t;
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 // Things a reviewer found worth knowing before installing: [{t: title, n: note, lv: note|warn|bad, w: [[file, line]]}]
 const NT = l => l.nt || [];
 // How the scanner's high-risk flags were explained, as one sentence
@@ -1160,23 +1010,17 @@ const SEVC = { LOW: 'c-green', MEDIUM: 'c-blue', HIGH: 'c-orange', CRITICAL: 'c-
 const SEVW = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical', INFO: 'Info' };
 const scanOf = l => (D.SC || {})[l.id];
 // What a listing's code can reach, in plain words (from the Purpose Check)
-const REACH = { network: 'the internet', files: 'your files', shell: 'other programs', credentials: 'keys and sign-ins', secretFiles: 'secret files like SSH keys', browser: 'your browser' };
 const REACH_UI = { network: 'Internet', files: 'Your files', shell: 'Other programs', credentials: 'Keys and sign-ins', secretFiles: 'Secret files', browser: 'Your browser' };
 const andList = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0] || '';
 // What a listing's code uses, each with the reason its purpose gives ([label, why]), and what a reviewer read and explained
 function usesOf(l) {
   const m = MRof(l);
   if (!m || m.codeFree) return null;
-  const found = m.caps.filter(c => c.found && REACH_UI[c.k]);
-  return { used: found.filter(c => c.expected).map(c => [c.k, REACH_UI[c.k], c.why]), checked: found.filter(c => !c.expected && c.reviewed).map(c => [c.k, REACH_UI[c.k], c.reviewed]) };
-}
-function reachLine(l) {
-  const u = usesOf(l);
-  if (!u) return null;
-  return u.used.length ? `Uses ${andList(u.used.map(([k, , why]) => `${REACH[k]} (${why.charAt(0).toLowerCase() + why.slice(1)})`))}.` : 'Uses nothing outside itself.';
+  const pick = a => (a || []).filter(([k]) => REACH_UI[k]).map(([k, why]) => [k, REACH_UI[k], why]);
+  return { used: pick(m.u), checked: pick(m.ck) };
 }
 const usesHTML = l => { const u = usesOf(l); if (!u || (!u.used.length && !u.checked.length)) return '';
-  return `<div class="uses"><span class="lbl">What it uses, and why</span><ul>${u.used.map(([k, t, why]) => `<li><b>${esc(t)}</b><span>${esc(why)}</span></li>`).join('')}</ul>
+  return `<div class="uses"><ul>${u.used.map(([k, t, why]) => `<li><b>${esc(t)}</b><span>${esc(why)}</span></li>`).join('')}</ul>
     ${u.checked.length ? `<p class="also-chk">Also checked: ${esc(andList(u.checked.map(c => c[1].toLowerCase())))}. <button class="text-btn" data-jump="checks">Why it's fine</button></p>` : ''}</div>`; };
 // The verdict in one short line for the top of a listing; the full reasoning sits in "See the full check"
 function verdictShort(l) {
@@ -1221,8 +1065,6 @@ function oddStars(l) {
 const ageText = d => d < 60 ? `${Math.round(d)} days` : d < 730 ? `${Math.round(d / 30.4)} months` : `${Math.round(d / 365)} years`;
 const oddText = l => { const o = oddStars(l), r = repoOf(l); if (!o) return '';
   return `Its GitHub numbers are unusual: ${fmtK(r.st)} stars in ${ageText(o.days)}, about ${fmtK(Math.round(o.pd))} a day${o.fr >= 0.2 ? `, and ${fmtK(r.fk)} forks, 1 for every ${Math.round(1 / o.fr)} stars (most projects here have 1 for every ${Math.round(1 / FORK_MEDIAN)})` : ''}. Stars and forks can be bought, so judge it on what it does, not how popular it looks.`; };
-// Who published it, for every row: the GitHub owner's display name, with a building for a company's own organization
-const byLine = l => { const r = repoOf(l); return `<i class="by">${l.tr ? ic('building', 2) : ''}${esc(r.on)}${l.lv === 3 ? '<span class="tech">· Technical setup</span>' : ''}${oddStars(l) ? '<span class="odd">· Unusual star growth</span>' : ''}</i>`; };
 // Every listing's picture is its maker's real GitHub picture (inlined at build time)
 // The app icon: the project's own logo, or its organisation's avatar. A person's profile photo is never used as an icon; those projects get a drawn one.
 // A picture that didn't load (offline, or the page opened without its img folder) becomes the gradient tile instead of a broken image
@@ -1244,7 +1086,6 @@ const altTag = (l, cls = '') => l.alt ? `<span class="alt-tag${l.alt.paid ? '' :
 // Short age for tight rows: today, 3d, 2w, 4mo, 1y
 const agoShort = (date, ref) => { if (!date) return '—'; const d = Math.round(((ref ? new Date(ref + 'T00:00:00Z') : GEN) - new Date(date + 'T00:00:00Z')) / 864e5); return d <= 0 ? 'today' : d < 14 ? d + 'd ago' : d < 60 ? Math.round(d / 7) + 'w ago' : d < 365 ? Math.round(d / 30) + 'mo ago' : Math.round(d / 365) + 'y ago'; };
 const aliveLine = l => { const r = repoOf(l); return `${KIND1[l.k]} · ${ic('star', 2)} ${fmtK(r.st)} · <span title="Last updated ${fmtDate(r.pu)}">${agoShort(r.pu, r.fd)}</span>`; };
-const caption = l => `<span class="iap">${KIND1[l.k]}</span>`;
 const getBtn = (l, v = '') => `<button class="get ${v}" data-get="${l.id}" aria-label="Get ${esc(l.n)}">Get</button>`;
 const row = (l, rank) => `<div class="row">${icon(l, 64)}${rank ? `<span class="rank">${rank}</span>` : ''}
   <div class="row-body"><a class="row-txt" href="#${l.id}"><b>${esc(l.n)}</b><span>${esc(plainOf(l))}</span><i class="by">${aliveLine(l)}</i>${altTag(l)}</a><div class="btn-col">${getBtn(l)}</div></div></div>`;
@@ -1332,7 +1173,6 @@ function stories() {
 
 // ---------- pages ----------
 const lastFetch = () => Object.values(R).map(r => r.fd).filter(Boolean).sort().pop() || D.gen;
-const fmtLong = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 // Ideas under the home search: each one finds listings (checked by the flows test), with an icon and a colour
 const HOME_IDEAS = [['Run AI offline', 'offline', 'chip', '#7A3BD6'], ['Take meeting notes', 'meeting notes', 'doc', '#0E7A6E'], ['Type with your voice', 'dictation', 'wave', '#C2185B'], ['Edit PDFs', 'pdf', 'file', '#2156D1']];
 // The top of a kind, by stars: one listing per repository, unusual star growth left out
@@ -1351,7 +1191,10 @@ const altCard = l => `<a class="alt-card" href="#${l.id}"><span class="was">Inst
   <span class="alt-app">${icon(l, 56)}<span class="t"><b>${esc(l.n)}</b><span>${esc(plainOf(l))}</span></span></span>
   <span class="alt-foot"><span class="alt-tag${l.sv ? ' host' : ''}">${esc(altFree(l))}</span><span>${KIND1[l.k]} · ${ic('star', 2)} ${fmtK(repoOf(l).st)}</span></span></a>`;
 // A calm card: the project, what it does in one full sentence, and one quiet line of facts. The listing page has Get.
-const card = (l, note) => `<a class="card" href="#${l.id}"><span class="card-top">${icon(l, 52)}<span class="card-name"><b>${esc(l.n)}</b><span class="kd k-${l.k}">${KIND1[l.k]}</span></span></span>
+// New on Skillshelf: added in the last 10 days by the viewer's own clock, so a page that hasn't been refreshed in a while never says New
+const isNew = l => !!l.ad && Date.now() - Date.parse(l.ad + 'T00:00:00Z') < 10 * 864e5;
+const newTag = l => isNew(l) ? '<span class="new-tag">New</span>' : '';
+const card = (l, note) => `<a class="card" href="#${l.id}"><span class="card-top">${icon(l, 52)}<span class="card-name"><b>${esc(l.n)}</b><span class="kd-row"><span class="kd k-${l.k}">${KIND1[l.k]}</span>${newTag(l)}</span></span></span>
   <span class="card-line">${esc(plainOf(l))}</span>
   <span class="card-foot">${note ? `<span class="up">${esc(note)}</span>` : ''}<span>${ic('star', 2)} ${fmtK(repoOf(l).st)}</span>${oddStars(l) ? '<span>Unusual star growth</span>' : ''}${l.alt?.paid ? `<span class="free">Free instead of ${esc(l.alt.n)}</span>` : ''}</span></a>`;
 const cards = (list, notes = [], cls = '') => `<div class="cards${cls ? ' ' + cls : ''}">${list.map((l, i) => card(l, notes[i])).join('')}</div>`;
@@ -1375,6 +1218,11 @@ function risers(max = 6) {
 }
 // One home for everyone: the Skillshelf bar first, then apps anyone can install, free swaps for paid tools, what's rising on GitHub,
 // free AI for your own computer, then skills and connectors for Claude. Nothing shows twice: each shelf skips projects an earlier one showed.
+// Home's freshness line: when the data was last read from GitHub, and how many listings are new, which opens Browse newest first
+function freshLine() {
+  const n = vis(L).filter(isNew).length;
+  return `<p class="fresh">${ic('pulse', 2)}<span>Updated ${fmtDate(D.gen)}${n ? ` · <button class="text-btn" data-newest>${n} new on Skillshelf</button>` : ''}</span></p>`;
+}
 function pageToday() {
   const seen = new Set();
   const take = (list, n = 6) => { const out = list.filter(l => !seen.has(l.r)).slice(0, n); out.forEach(l => seen.add(l.r)); return out; };
@@ -1387,6 +1235,7 @@ function pageToday() {
     <section class="hero">
       <h1>The app store for <mark class="hl">open source</mark></h1>
       <p class="intro">Free apps and AI add-ons from GitHub, explained in plain English, and set up for you by Claude.</p>
+      ${freshLine()}
       <label class="search-field hero-search" for="home-q">${ic('search')}<input id="home-q" type="search" placeholder="What do you want to do?" autocomplete="off" enterkeyhint="search"></label>
       <div class="ideas">${HOME_IDEAS.map(([t, q, g, c]) => `<button data-suggest="${esc(q)}" style="--c:${c}">${ic(g)}${esc(t)}</button>`).join('')}</div>
     </section>
@@ -1417,7 +1266,7 @@ const INST_HOW = { 'skills CLI': 'Terminal' };
 const MARKET_REPO = 'qaisak/vetted-store';
 const SETUP_PAGE = CONNECTOR.replace(/\/mcp$/, '/');
 
-// Drawings of the bar as it sits above the message box, and of its Flag slop box (wording from plugins/skillshelf/hooks/register.tsx)
+// A drawing of the bar as it sits above the message box (wording from plugins/skillshelf/hooks/register.tsx)
 function barDrawing() {
   const chip = (t, off) => `<span class="bd-chip${off ? ' off' : ''}">${t}: ${off ? 'OFF' : 'ON'}</span>`;
   return `<div class="bar-drawing" role="img" aria-label="The Skillshelf bar above the message box in Claude Code: a chip for each skill showing ON or OFF, All skills, Add skill, Flag slop and Banned (3).">
@@ -1425,9 +1274,6 @@ function barDrawing() {
       <div class="bd-links"><span>+ Add skill</span><span class="bd-hl">⚑ Flag slop</span><span>Banned (3)</span></div></div>
     <div class="bd-composer"><span>+</span><span class="ph">Ask Claude to do something…</span><span>↵</span></div></div>`;
 }
-const flagDrawing = () => `<div class="bar-drawing bd-flag" role="img" aria-label="Flag slop open in the bar: the words delve and game-changer typed in, a Ban it button, and the note: Claude won't write it again, in this session or any new one.">
-    <div class="bd-input"><span>delve<br>game-changer</span><span class="bd-btn">Ban it</span></div>
-    <span class="bd-hint">Claude won't write it again, in this session or any new one.</span></div>`;
 // What the bar does, one line each
 const BAR_FEATS = [['sliders', '#2156D1', 'Skills on a switch', 'Each skill is a chip. Turn one off and Claude won\'t use it for the rest of the session.'],
   ['shieldok', '#0E7A6E', 'Add skills without the worry', 'Paste a link or say what you need. Claude reads the code first and asks before it installs.'],
@@ -1441,40 +1287,23 @@ function claudeBox() {
       <div class="bar-copy"><h2>Our favourite feature: the Skillshelf bar</h2>
         <p>A bar above your message box in Claude Code. It's free, and it takes one line to add.</p>
         <ul class="bar-feats">${BAR_FEATS.map(([g, c, h, s]) => `<li style="--c:${c}"><span class="fi">${ic(g)}</span><b>${h}</b><span class="t">${s}</span></li>`).join('')}</ul></div>
-      <div class="bar-art">${barDrawing()}${flagDrawing()}</div>
-      <div class="bar-steps"><b>Add it with one line</b>
-        <ol class="claude-steps"><li>In Claude Code, in a terminal or your code editor, paste this and press Enter:<div class="bar-cmds one">${copyBox(`/plugin install skillshelf --marketplace ${MARKET_REPO}`)}</div></li>
-          <li>Press <b>y</b> to add the Skillshelf marketplace, then Enter to install. The bar appears above your message box.</li></ol>
-        <p class="claude-note">In the Claude desktop app, where that line doesn't run: click <b>+</b> next to the message box, then <b>Plugins</b>, <b>Add marketplace</b> with <span class="mono">${MARKET_REPO}</span>, then add Skillshelf. Claude Code only for now. <a href="${SETUP_PAGE}" target="_blank" rel="noopener">How it works ${ic('ext')}</a></p>
-        <div class="bar-update"><b>Already have the bar?</b> Claude Code doesn't update it by itself. Paste this into Claude Code to get the newest version, then start a new session:${copyBox(BAR_UPDATE)}</div>
-        <details class="chat-way"><summary>Use Claude chats instead?</summary>
-          <ol class="claude-steps"><li>In Claude, open <b>Plugins</b>, click <b>Add</b>, then <b>Add custom connector</b>.</li>
-            <li>Name it Skillshelf and paste this address:${copyBox(CONNECTOR)}</li>
-            <li>In a new chat, ask something like <i>“find me a skill for slide decks”</i>.</li></ol></details>
+      <div class="bar-side">
+        <div class="bar-art">${barDrawing()}</div>
+        ${isPhone() ? `<div class="send-pc"><span class="send-ic">${ic('share', 2)}</span><div><b>On your phone?</b><p>The bar works in Claude Code on a computer. Send it to yourself, by message or email, and add it there.</p><button class="get primary" data-sendbar>Send to my computer</button></div></div>` : ''}
+        <div class="bar-steps"><b>Add it with one line</b>
+          <p class="bar-how">Paste this into Claude Code and press Enter:</p>
+          <div class="bar-cmds one">${copyBox(`/plugin install skillshelf --marketplace ${MARKET_REPO}`).replace(`${MARKET_REPO}</code>`, `<span class="nobr">${MARKET_REPO}</span></code>`)}</div>
+          <p class="bar-how">Then press <b>y</b> to add the Skillshelf marketplace, and Enter to install. The bar appears above your message box.</p>
+          <details class="chat-way"><summary>Already have it, or not using Claude Code?</summary>
+            <div class="bar-update"><b>Update the bar.</b> Claude Code doesn't update it by itself. Paste this into Claude Code to get the newest version, then start a new session:${copyBox(BAR_UPDATE)}</div>
+            <p class="claude-note"><b>Claude desktop app:</b> click <b>+</b> next to the message box, then <b>Plugins</b>, <b>Add marketplace</b> with <span class="mono">${MARKET_REPO}</span>, then add Skillshelf. <a href="${SETUP_PAGE}" target="_blank" rel="noopener">How it works ${ic('ext')}</a></p>
+            <div class="bar-update"><b>Claude chats:</b> the bar needs Claude Code, but you can still ask Skillshelf for skills. Open <b>Plugins</b>, click <b>Add</b>, then <b>Add custom connector</b>, name it Skillshelf and paste this address:${copyBox(CONNECTOR)}Then ask something like <i>“find me a skill for slide decks”</i>.</div>
+          </details>
+        </div>
       </div>
     </div></section>`;
 }
 
-// What Skillshelf is, in one breath, with only claims the data backs
-function introText() {
-  const risks = L.filter(l => (l.nt || []).some(x => x.lv !== 'note')).length;
-  return `Find AI skills, connectors and apps worth installing. We read the code of all ${L.length}, explain each in plain English, ${risks ? `and flag the ${risks} with a serious security problem` : 'and flag anything serious we find'}.`;
-}
-// New projects gaining stars fastest: created in the 120 days before the latest fetch, ranked by stars per day since
-function risingShelf() {
-  const last = new Date((Object.values(R).map(r => r.fd).filter(Boolean).sort().pop() || D.gen) + 'T00:00:00Z');
-  const age = l => (last - new Date(repoOf(l).cr + 'T00:00:00Z')) / 864e5;
-  const fresh = L.filter(l => !l.tr && repoOf(l).cr && age(l) <= 120 && age(l) >= 1);
-  const rate = l => repoOf(l).st / age(l);
-  const list = uniqueRepos([...fresh].sort((a, b) => rate(b) - rate(a))).slice(0, 9);
-  return list.length >= 3 ? `<section class="shelf"><div class="shelf-head"><h2>Rising fast<span class="sub">Open-source projects from the last four months, ranked by GitHub stars per day since they launched</span></h2></div>${ranked(list)}</section>` : '';
-}
-// Says only what the data shows: how many listings really have a SkillSpector report
-function promiseText() {
-  const nSC = L.filter(l => scanOf(l)).length, comm = L.filter(l => !l.tr), commChecked = comm.filter(l => MRof(l)).length;
-  const ft = flagTotals();
-  return `${nSC === L.length ? `All ${L.length} listings get` : `${nSC} of ${L.length} listings have`} an automatic security scan (NVIDIA SkillSpector). The scanner can't tell ordinary code from harmful code, so ${ft.open ? `its high-risk flags get a written reason (${(ft.n - ft.open).toLocaleString('en-US')} of ${ft.n.toLocaleString('en-US')} so far)` : `every high-risk flag it raises gets a written reason (${ft.n.toLocaleString('en-US')} so far)`}: from rules for clear cases like test files, or from Claude, an AI model, reading the code line by line. ${commChecked === comm.length ? 'Projects from independent developers also get' : `${commChecked} projects from independent developers also have`} our Purpose Check: we list what the code can reach and compare it with what the project says it's for. Anything you'd want to know is at the top of its page.`;
-}
 // Store-wide count of high-risk scanner flags by how each was explained
 function flagTotals() {
   const t = { n: 0, read: 0, where: 0, purpose: 0, rule: 0, cov: 0, open: 0 };
@@ -1497,33 +1326,6 @@ function noneWhy(all) {
 const jobCard = ([k, t, sub, g, c]) => { const all = byJob(k), n = vis(all).length, none = filtering() && !n;
   return `<a class="job-card${none ? ' none' : ''}" href="#for-${k}"><span class="jg" style="background:linear-gradient(150deg,${c[0]},${c[1]})">${ic(g, 2)}</span>
   <span style="min-width:0"><b>${esc(t)}</b><span class="s">${esc(none ? noneWhy(all) : sub)}</span></span><span class="n">${none ? '' : n}</span></a>`; };
-function startHere() {
-  const n = k => L.filter(l => l.k === k).length;
-  return `<section class="shelf"><div class="shelf-head"><h2>What you'll find here</h2></div>
-    <div class="start">
-      <a href="#skills">${ic('skill', 1.8)}<b>Skills</b><span>Instructions that teach your AI assistant (Claude, OpenAI's Codex, Cursor) how to do a specific job well, like making slide decks or reviewing code. Most are just text.</span><em>${n('skill')} skills →</em></a>
-      <a href="#mcp">${ic('mcp', 1.8)}<b>Connectors</b><span>Also called MCP servers. They let your assistant use your apps and accounts: Slack, Figma, Google Calendar, your browser. Because they can reach real data, check what each one can access.</span><em>${n('mcp')} connectors →</em></a>
-      <a href="#tools">${ic('tool', 1.8)}<b>Apps</b><span>Open-source programs you run on your own computer, mostly in the terminal: fast file search, visual Git, system monitors, security scanners.</span><em>${n('tool')} apps →</em></a>
-    </div>
-    <div class="promise">${ic('shieldok', 1.8)}<div><b>What we check</b><span>${promiseText()}</span>
-      <button class="text-btn" style="font-size:14px;font-weight:600;margin-top:6px;display:block" data-story="labels">What our safety labels mean</button></div></div></section>`;
-}
-// Things an AI assistant can't do by itself, and the checked picks that add each one.
-// Instruction-only skills sharpen what it already does; these give it reach it simply lacks.
-const POWERS = [
-  ['memory', "Remember between sessions", "Your AI forgets everything when a chat ends. These keep what it learned.", 'clock', ['#7C3AED', '#A855F7'], ['mcp-context-mode', 'thedotmack-mem-search', 'mempalace-mempalace', 'mcp-codebase-memory-mcp']],
-  ['browser', "Use a real browser", "It can't open pages, click or sign in anywhere. These let it browse like you do.", 'globe', ['#2563EB', '#0EA5E9'], ['mcp-playwright-mcp', 'sawyerhood-dev-browser', 'mcp-chrome-devtools-mcp', 'mcp-mcp-chrome']],
-  ['accounts', "Use your apps and accounts", "It can't see your calendar, notes, designs or tickets. Connectors sign it in.", 'brief', ['#4F46E5', '#6366F1'], ['mcp-google-calendar-mcp', 'mcp-mcp-notion-server', 'mcp-figma-context-mcp', 'mcp-zotero-mcp', 'mcp-airtable-mcp-server', 'jeffallan-atlassian-mcp']],
-  ['web', "Read the live web", "Its knowledge has a cutoff date. These fetch pages, docs and transcripts as they are today.", 'pulse', ['#0369A1', '#38BDF8'], ['mcp-context7', 'mvanhorn-last30days', 'mcp-duckduckgo-mcp-server', 'mcp-mcp-server-youtube-transcript', 'mcp-markdownify-mcp', 'mcp-arxiv-mcp-server']],
-  ['computer', "Work on your computer", "In the chat app it can't touch your files or run programs. These open that door, with limits you set.", 'tool', ['#334155', '#64748B'], ['mcp-desktopcommandermcp', 'cli-anything']],
-  ['software', "Drive real software and devices", "It has no hands. These let it run Blender, CAD, your smart home and your TV.", 'chip', ['#047857', '#0D9488'], ['mcp-mcp-for-blender', 'earthtojake-cad', 'komal-skynet-home-assistant-manager', 'tonylofgren-home-assistant-yaml', 'cleanyourtv', 'mcp-pinky']],
-];
-function pagePowers() {
-  return `<div class="page"><div class="large-title"><h1>New powers</h1><p>Most skills make your AI better at things it can already do. These are different: each gives it an ability it doesn't have on its own. Every pick is checked like everything else, and anything risky says so in orange on its page.</p></div>
-    ${POWERS.map(([k, t, why, g, c, ids]) => { const list = vis(pick(ids)); return list.length ? `<section class="shelf"><div class="shelf-head"><h2>${esc(t)}<span class="sub">${esc(why)}</span></h2></div><div class="rowlist">${list.map(l => row(l)).join('')}</div></section>` : ''; }).join('')}
-    ${dataNote()}</div>`;
-}
-
 // Free alternatives: open-source apps that do the job of a well-known product, grouped by area and searchable by the product you use now.
 // Within an area, the product with the most-starred replacement comes first, and its replacements sit together.
 function insteadHTML() {
@@ -1550,11 +1352,12 @@ function pageInstead() {
 // Browse: one place for everything. Search, a kind filter (All, Apps, Skills, Connectors), jobs, then the list.
 // #browse, #all, #tools, #skills and #mcp all land here; #search lands here with the cursor in the search box.
 const KIND_HASH = { all: null, tools: 'tool', skills: 'skill', mcp: 'mcp' }, HASH_OF = { tool: 'tools', skill: 'skills', mcp: 'mcp' };
-const BROWSE_SORTS = [['stars', 'Most stars'], ['new', 'Recently updated'], ['az', 'A to Z']];
+const BROWSE_SORTS = [['stars', 'Most stars'], ['added', 'Newest on Skillshelf'], ['new', 'Recently updated'], ['az', 'A to Z']];
 const inJob = l => !S.job || (l.jb || []).includes(S.job);
 function browseList() {
   const list = vis(L.filter(l => (!S.kind || l.k === S.kind) && inJob(l) && (!S.easy || l.lv === 1)));
   if (S.sort === 'az') return [...list].sort((a, b) => a.n.localeCompare(b.n, 'en', { sensitivity: 'base' }));
+  if (S.sort === 'added') return [...list].sort((a, b) => String(b.ad || '').localeCompare(String(a.ad || '')) || repoOf(b).st - repoOf(a).st);
   if (S.sort === 'new') return [...list].sort((a, b) => String(repoOf(b).pu).localeCompare(String(repoOf(a).pu)) || repoOf(b).st - repoOf(a).st);
   // Most stars: projects with unusual star growth (stars can be bought) come after the rest, so they never lead the list
   return [...byStars(list.filter(l => !oddStars(l))), ...byStars(list.filter(l => oddStars(l)))];
@@ -1566,7 +1369,6 @@ function pageBrowse() {
   const n = k => vis(L.filter(l => (!k || l.k === k) && inJob(l))).length;
   const nj = k => vis(byJob(k).filter(l => !S.kind || l.k === S.kind)).length;
   const list = browseList(), shown = list.slice(0, S.more || 30);
-  const kits = S.job ? KITS.filter(x => KIT_JOB[x[0]] === S.job) : S.kind ? [] : kitsFirst();
   return `<div class="page browse">
     <div class="large-title"><h1>${S.job ? esc(JOB[S.job][1]) : 'Browse'}</h1></div>
     <label class="search-field" for="q">${ic('search')}<input id="q" type="search" placeholder="Search apps, skills and connectors" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search"></label>
@@ -1582,7 +1384,6 @@ function pageBrowse() {
     ${shown.length ? cards(shown, [], 'browse-cards') : `<p class="empty">Nothing here${S.easy ? ' with one-step setup' : ''} yet.${S.easy ? '<br><button class="text-btn" data-easyoff>Show everything</button>' : ''}</p>`}
     ${list.length > shown.length ? `<p class="more-row"><button class="pill-link" data-more="${shown.length + 30}">Show ${Math.min(30, list.length - shown.length)} more</button></p>` : ''}
     <p class="suggest-line">Missing a project? <button class="text-btn" data-propose>Suggest one from GitHub</button></p>
-    ${kits.length ? `<section class="shelf"><div class="shelf-head"><h2>Starter kits<span class="sub">A few picks for one goal, to save together</span></h2></div><div class="job-grid">${kits.map(kitCard).join('')}</div></section>` : ''}
     </div>
     ${dataNote()}</div>`;
 }
@@ -1593,36 +1394,6 @@ const NICE_REPO = { 'AgriciDaniel/claude-seo': 'Claude SEO', 'thedotmack/claude-
   'kepano/obsidian-skills': 'Obsidian Skills', 'czlonkowski/n8n-skills': 'n8n Skills', 'Weizhena/Deep-Research-skills': 'Deep Research Skills', 'thedotmack/claude-mem': 'claude-mem' };
 const niceRepo = repo => NICE_REPO[repo] || repoTitle(repo);
 function repoTitle(repo) { const n = repo.split('/')[1].replace(/[-_]+/g, ' '); return n.charAt(0).toUpperCase() + n.slice(1); }
-function trustedShelf(kind, title) {
-  const list = vis(byStars(L.filter(l => l.tr && (!kind || l.k === kind))));
-  if (!list.length) return '';
-  return `<section class="shelf"><div class="shelf-head"><h2>${title}<span class="sub">From companies' own GitHub organizations · scanned like everything else</span></h2><a class="see-all" href="#trusted">See all</a></div>
-    <div class="scroller tiles">${uniqueRepos(list, 2).slice(0, 16).map(tile).join('')}</div></section>`;
-}
-function ranked(list, numbered) {
-  list = vis(list);
-  const rows = list.length <= 2 ? 'one' : list.length <= 6 ? 'two' : '';
-  return `<div class="scroller ranked ${rows}">${list.map((l, i) => row(l, numbered ? i + 1 : 0)).join('')}</div>`;
-}
-function banners(items) {
-  return `<div class="scroller banners">${items.filter(x => x.l && (!filtering() || fits(x.l))).map(({ l, eb, line }) => `<a class="banner" href="#${l.id}">
-    <span class="eb">${eb}</span><span class="bt">${esc(l.n)}</span><span class="bs">${esc(line || plainOf(l))}</span>
-    <span class="bart" style="background:linear-gradient(155deg,${l.c[1]},${l.c[0]})">
-      <svg class="glyph-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.25;width:46%;right:4%;bottom:-6%">${G[l.g]}</svg>
-      <span class="bline">${icon(l, 40)}<span>★ ${fmtK(repoOf(l).st)} · ${trust(l).short}</span></span></span></a>`).join('')}</div>`;
-}
-const jobChips = kind => `<div class="chips" style="margin:-6px 0 14px">${JOBS.filter(([k]) => L.some(l => l.k === kind && (l.jb || []).includes(k))).map(([k, t]) => `<a href="#for-${k}">${esc(t)}</a>`).join('')}</div>`;
-function pageTrusted() {
-  const tr = L.filter(l => l.tr);
-  const pubs = {};
-  for (const l of tr) (pubs[repoOf(l).on] ??= []).push(l);
-  const order = Object.entries(pubs).sort((a, b) => Math.max(...b[1].map(l => repoOf(l).st)) - Math.max(...a[1].map(l => repoOf(l).st)));
-  return `<div class="page">
-    <div class="large-title"><h1>From companies</h1><p>${tr.length} listings from ${order.length} companies that publish from their own GitHub organizations, so you know who made them. That doesn't make them safe by itself, so Skillshelf checks them like everything else: each is scanned, and every high-risk flag has a written reason on its page.</p></div>
-    ${order.filter(([, list]) => list.length >= 3).map(([pub, list]) => `<section class="shelf"><div class="shelf-head"><h2>${esc(pub)}<span class="sub">${list.length} listings</span></h2></div><div class="scroller tiles">${byStars(list).map(tile).join('')}</div></section>`).join('')}
-    ${(small => small.length ? `<section class="shelf"><div class="shelf-head"><h2>More companies<span class="sub">${small.map(([pub]) => esc(pub)).join(', ')}</span></h2></div><div class="scroller tiles">${byStars(small.flatMap(([, list]) => list)).map(tile).join('')}</div></section>` : '')(order.filter(([, list]) => list.length < 3))}
-    ${dataNote()}</div>`;
-}
 // Search: every word must match (with simple plurals and synonyms people actually type); ranked by where it matched
 const SYN = [['iphone', 'ios', 'ipad'], ['dictation', 'dictate', 'speech-to-text', 'transcribe', 'transcription', 'transcribes'], ['video', 'videos', 'youtube', 'yt-dlp', 'transcript'], ['excel', 'xlsx', 'spreadsheet', 'spreadsheets', 'sheets', 'csv'], ['powerpoint', 'pptx', 'slides', 'slide', 'presentation', 'deck'],
   ['notes', 'note', 'obsidian', 'notion'], ['password', 'passwords', 'secret', 'secrets', 'credential'], ['photo', 'photos', 'image', 'images', 'picture'],
@@ -1744,16 +1515,6 @@ function instCards(l, show = 99) {
       ${scan.map(o => `<div class="inst-card scan"><div class="h"><span class="c-blue">${ic('shieldq', 2.2)}</span><b>Static scan</b><span class="how">SkillSpector</span></div>
       ${o.cmds.map(copyBox).join('')}<span class="note">NVIDIA's pattern scanner, the same one in our pipeline. It flags patterns without judging intent, so expect alarms on ordinary code.</span></div>`).join('')}</details>` : '');
 }
-// The install sheet's help line, from the cards it actually shows
-function sheetHelp(l) {
-  const to = [...new Set(l.inst.filter(o => !o.scan).map(o => o.to))], out = [];
-  out.push(to.length > 1 ? `Pick the card for where you'll use it: ${to.slice(0, -1).join(', ')} or ${to[to.length - 1]}.` : `Install it with the ${to[0]} card.`);
-  if (to.includes('Claude app')) out.push('<b>Claude app</b> needs no terminal.');
-  if (to.some(t => /Claude Code|Codex|Cursor|agent/i.test(t))) out.push('Claude Code, Codex and Cursor are AI coding assistants: paste the command into your terminal, or where the card says, into the assistant\'s chat.');
-  if (l.inst.some(o => !o.scan && o.cmds?.length && /macOS|Windows|Linux/.test(o.to))) out.push('Commands go in your computer\'s terminal (Terminal on Mac, PowerShell on Windows).');
-  return out.join(' ');
-}
-
 // ---------- Double-check with your own Claude ----------
 // A ready-made prompt the viewer pastes into Claude or Claude Code, so a second opinion runs on their own plan, at no cost to Skillshelf.
 // It tells Claude to treat the repository as data, so a file can't talk it into calling something safe.
@@ -1780,26 +1541,6 @@ function askTarget() {
   if (a.length && !claude) return [AI_TO[a.find(x => AI_TO[x])] || 'your assistant', null];
   return ['Claude', q => `https://claude.ai/new?q=${q}`];
 }
-// Apps: one paste that lets the user's coding agent install it for them, picking the right option for their computer
-function appPrompt(l) {
-  const lines = [`Install ${l.n} on this computer, then check it runs and report back.`, 'The options, from its Skillshelf page:'];
-  for (const o of l.inst.filter(o => !o.scan)) {
-    if (o.cmds?.length) lines.push(`- ${o.to}: ${o.cmds.join(' , or: ')}`);
-    else if (o.link || o.dl) lines.push(`- ${o.to}: download from ${o.link || o.dl}`);
-  }
-  lines.push(`Pick the one that fits this system, preferring its package manager. If none fits, follow the README: https://github.com/${l.r}`);
-  lines.push('After installing, check it works (a version check or a launch) and tell me what you did.');
-  return lines.join('\n');
-}
-const claudeInstallCard = l => {
-  if (FOCUS.ai.length === 1 && FOCUS.ai[0] === 'none') return '';
-  // Only when an agent can actually do it: a browser add-on, for example, needs the user's own clicks
-  if (!l.inst.some(o => !o.scan && (o.cmds?.length || o.how === 'Download' || o.how === 'Install script' || o.how === 'Docker'))) return '';
-  const pr = appPrompt(l);
-  return `<div class="inst-card ask"><div class="h"><span class="c-blue">${ic('spark', 2)}</span><b>Or let your AI install it</b><span class="how">One paste</span></div>
-    <span class="note">Paste into Claude Code, Codex or Cursor: it picks the right option for your computer, installs it and checks it works.</span>
-    <div class="ask-btns"><button class="get primary" data-copy="${esc(pr)}" data-copymsg="Copied. Paste it into Claude Code, Codex or Cursor.">Copy the paste</button><details class="ask-q"><summary>Show it</summary><code class="snip" style="white-space:pre-wrap">${esc(pr)}</code></details></div></div>`;
-};
 const askCard = (repo, l) => { const t = askTarget(); if (!t) return ''; const pr = claudePrompt(repo, l), who = t[0] === 'Claude' ? 'your Claude' : t[0];
   return `<div class="inst-card ask"><div class="h"><span class="c-blue">${ic('spark', 2)}</span><b>Ask ${esc(who)} to check it first</b></div>
     <span class="note">Without installing anything, ${esc(t[0])} reads the code and answers in a few lines: is it safe, and why. It runs on your own ${esc(t[0])} plan.</span>
@@ -1846,9 +1587,25 @@ function notesHTML(l) {
 const ST_CHIP = { note: ['c-blue', 'Worth knowing'], warn: ['c-orange', 'Risk'], bad: ['c-red', 'Looks harmful'], cov: ['c-gray', 'Scanner gap'], open: ['c-gray', 'Not reviewed yet'] };
 const BY_CHIP = { read: 'Read: routine', where: 'Doesn\'t run', purpose: 'Fits its purpose', rule: 'Scanner false alarm' };
 const stChip = f => !f[9] ? '' : (([c, t]) => `<span class="chip ${c}">${t}</span>`)(f[9] === 'ok' ? ['c-green', BY_CHIP[f[11]] || 'Routine'] : ST_CHIP[f[9]]);
+// The full scan findings and Purpose Check details live in checks.js beside the page (the build writes it), loaded the first
+// time a listing page opens. Until it arrives, Technical details says so; then only that part of the page is redrawn.
+let CHECKS = null, checksState = '';
+function loadChecks() {
+  if (CHECKS || checksState === 'loading') return;
+  checksState = 'loading';
+  const s = document.createElement('script');
+  s.src = 'checks.js?v=' + (D.CV || '');
+  s.onload = () => { CHECKS = window.SKILLSHELF_CHECKS || {}; checksState = 'done'; fillDeep(); };
+  s.onerror = () => { checksState = 'failed'; s.remove(); fillDeep(); };
+  document.head.appendChild(s);
+}
+const deepHTML = l => !MRof(l) && !scanOf(l) ? '' : CHECKS ? purposeHTML(l) + reportHTML(l)
+  : `<p class="empty-note">${checksState === 'failed' ? 'Couldn\'t load the full security check. <button class="text-btn" data-retrychecks>Try again</button>' : 'Loading the full security check…'}</p>`;
+function fillDeep() { const el = document.getElementById('deep'); if (el && BY[el.dataset.deep]) el.innerHTML = deepHTML(BY[el.dataset.deep]); }
 function reportHTML(l) {
-  const sc = scanOf(l);
-  if (!sc) return '';
+  const sc0 = scanOf(l);
+  if (!sc0) return '';
+  const sc = { ...sc0, top: CHECKS?.[l.id]?.top || [] };
   const rv = sc.rv, r = repoOf(l);
   const maxed = L.filter(x => scanOf(x)?.s >= 100).length, scanned = L.filter(x => scanOf(x)).length;
   const ex = ['ripgrep', 'jq'].map(id => BY[id]).filter(x => x && x.id !== l.id && scanOf(x)?.s >= 100);
@@ -1873,8 +1630,9 @@ function reportHTML(l) {
 
 // ---------- Purpose check (MCP servers) ----------
 function purposeHTML(l) {
-  const m = (D.MR || {})[l.id];
-  if (!m) return '';
+  const m0 = MRof(l);
+  if (!m0) return '';
+  const m = { ...m0, ...CHECKS?.[l.id]?.mr };
   const r = repoOf(l);
   if (m.codeFree) return `<section class="shelf"><div class="shelf-head"><h2>Purpose Check<span class="sub">Checked ${fmtDate(m.reviewDate)}</span></h2></div>
     <div class="pc-verdict c-green">${ic('shieldok', 1.8)}<div><b>Instructions only</b><p>This skill is plain instructions for your assistant. It ships no code that runs on your machine, so it can only do what your assistant is already allowed to do.</p>
@@ -1990,7 +1748,7 @@ const BACK_NAME = { today: 'Home', trending: 'Trending', digest: 'Digest', brows
 const ytThumb = v => v[0] === 'youtube' && v[3] ? `https://i.ytimg.com/vi/${encodeURIComponent(v[3])}/hqdefault.jpg` : null;
 function pageProduct(id) {
   const l = BY[id], r = repoOf(l);
-  const from = S.back?.startsWith('for-') ? JOB[S.back.slice(4)][1] : S.back?.startsWith('kit-') ? KIT[S.back.slice(4)][1] : S.back?.startsWith('digest-') ? 'Digest' : BACK_NAME[S.back || S.tab] || 'Home';
+  const from = S.back?.startsWith('for-') ? JOB[S.back.slice(4)][1] : BACK_NAME[S.back || S.tab] || 'Home';
   const siblings = byRepo(l.r).filter(x => x.id !== l.id);
   const q = encodeURIComponent(l.k === 'skill' ? `${l.sl} ${r.on} skill` : l.k === 'mcp' ? `${l.n} MCP` : `${l.n} ${l.r.split('/')[1] === l.n.toLowerCase() ? '' : l.r.split('/')[1]}`.trim());
   const checks = r.sc && r.sc !== 'u' ? CHECK_ORDER.map(n => r.sc.ch.find(c => c[0] === n)).filter(Boolean).slice(0, 6) : [];
@@ -2040,12 +1798,10 @@ function pageProduct(id) {
     ${oddStars(l) ? `<div class="worth lv-note" id="odd" style="margin-top:18px"><div class="cap-h"><b>Unusual GitHub numbers</b><span class="chip c-blue">Worth knowing</span></div><p>${esc(oddText(l))}</p></div>` : ''}
 
     <details class="full" id="checks"><summary><b>Technical details</b><span>${scanOf(l) ? 'Our earlier review of the code, the security scan, ' : ''}OpenSSF Scorecard, repository health and discussions</span></summary>
-    ${testedBox(l)}
     ${usesHTML(l) ? `<section class="shelf"><div class="shelf-head"><h2>What it uses, and why<span class="sub">From our own read of the code</span></h2></div>${usesHTML(l)}</section>` : ''}
     ${l.tr ? `<section class="shelf"><div class="trusted-note">${ic('building', 1.8)}<div><b>From a company</b><p>Published by ${esc(r.on)} from its own GitHub organization, so you know who made it. That doesn't make it safe by itself, so we check it like everything else.</p></div></div></section>` : ''}
     ${notesHTML(l)}
-    ${purposeHTML(l)}
-    ${reportHTML(l)}
+    <div id="deep" data-deep="${l.id}">${deepHTML(l)}</div>
     <section class="shelf"><div class="shelf-head"><h2>Trust &amp; Security</h2></div>
       <div class="trust-cards">
         <div class="t-card"><div class="top"><span class="${l.nv ? 'c-green' : 'c-gray'}">${ic(l.nv ? 'shieldok' : 'shieldq', 1.8)}</span><h3>${l.nv ? 'NVIDIA Verified' : 'Not NVIDIA verified'}</h3></div>
@@ -2089,99 +1845,6 @@ function pageProduct(id) {
   </div>`;
 }
 
-// ---------- Tested: one task, several skills and plain Claude, judged blind (tests/<id>/results.json) ----------
-const TESTS = D.TESTS || [], TEST = Object.fromEntries(TESTS.map(t => [t.id, t]));
-const testImg = (t, b, c, kind) => `tests/${t.id}/img/${b}-${c}-${kind}.jpg`;
-const cOf = (t, c) => t.contestants.find(x => x.id === c) || {};
-const cListing = (t, c) => BY[cOf(t, c).listing];
-const scoreOf = (t, b, c) => t.scores.find(s => s.brief === b && s.contestant === c);
-const avgOf = (t, c) => { const s = t.scores.filter(x => x.contestant === c); return s.length ? s.reduce((a, x) => a + x.total, 0) / s.length : 0; };
-const winsOf = (t, c) => Object.values(t.picks).reduce((a, p) => a + p.best.filter(x => x === c).length, 0);
-const roundsOf = t => Object.values(t.picks).reduce((a, p) => a + p.best.length, 0);
-const ranking = t => t.contestants.map(c => c.id).sort((a, b) => avgOf(t, b) - avgOf(t, a));
-const ordinal = n => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
-// "Build a landing page for Streakly, a habit-tracking app for busy parents. Save…" → "A landing page for Streakly, a habit-tracking app for busy parents"
-const briefTitle = (t, b) => capFirst(t.briefs[b].split('. ')[0].replace(/^Build /, ''));
-const testsFor = l => TESTS.filter(t => t.contestants.some(c => c.listing === l.id));
-// On a listing's page: where it placed, against plain Claude, with a link to the test
-function testedBox(l) {
-  return testsFor(l).map(t => {
-    const c = t.contestants.find(c => c.listing === l.id).id, rank = ranking(t).indexOf(c) + 1, w = winsOf(t, c), pick = t.verdict.pick === c, skip = (t.verdict.skip || []).includes(c);
-    return `<a class="tested-box${pick ? ' pick' : skip ? ' skip' : ''}" href="#test-${t.id}"><span class="lbl">Tested ${fmtDate(t.date)}</span>
-      <b>${pick ? `Our pick: best of ${t.contestants.length}` : `${ordinal(rank)} of ${t.contestants.length}`} in "${esc(t.title)}"</b>
-      <span>Scored ${avgOf(t, c).toFixed(1)} out of 10 in blind judging; plain Claude scored ${avgOf(t, 'none').toFixed(1)}.${w ? ` Picked best in ${w} of ${roundsOf(t)} rounds.` : ''}${skip ? ' Its page broke on phones in one of the two tasks.' : ''}</span>
-      <span class="tb-link">See the pages side by side</span></a>`; }).join('');
-}
-// Today's lead: the newest test, with the winner's page as the picture
-function testHero() {
-  const t = TESTS[0]; if (!t) return '';
-  const pick = t.verdict.pick, l = cListing(t, pick), b = Object.keys(t.briefs).slice(-1)[0];
-  return `<div class="today"><a class="story wide test-hero" href="#test-${t.id}"><span class="shot" style="background-image:url('${testImg(t, b, pick, 'desk')}')"></span><span class="shade"></span>
-    <div class="copy"><span class="eyebrow">Tested · ${fmtDate(t.date).replace(/, \d{4}$/, '')}</span><span class="title">We tested the top design skills against plain Claude</span></div>
-    <div class="bottom frost">${l ? icon(l, 48) : ''}<div class="t"><b>Winner: ${esc(cOf(t, pick).name)}</b><span>Picked best in ${winsOf(t, pick)} of ${roundsOf(t)} blind rounds. Plain Claude came last on looks.</span></div><span class="get light">SEE</span></div></a></div>`;
-}
-const scoreBar = v => `<span class="sbar"><i style="width:${v * 10}%"></i></span><span class="snum">${v.toFixed(1)}</span>`;
-function pageTest(id) {
-  const t = TEST[id], order = ranking(t), briefs = Object.keys(t.briefs), pick = t.verdict.pick, simple = t.verdict.simplest;
-  const card = (b, c) => { const s = scoreOf(t, b, c), run = t.runs.find(r => r.brief === b && r.contestant === c) || {}, l = cListing(t, c);
-    return `<figure class="test-card${c === pick ? ' win' : ''}"><a class="shots" href="${testImg(t, b, c, 'desk')}" target="_blank" rel="noopener"><img src="${testImg(t, b, c, 'desk')}" alt="${esc(cOf(t, c).name)}, desktop" loading="lazy"><img class="ph" src="${testImg(t, b, c, 'phone')}" alt="${esc(cOf(t, c).name)}, phone" loading="lazy"></a>
-      <figcaption><span class="tc-h"><b>${l ? `<a href="#${l.id}">${esc(cOf(t, c).name)}</a>` : esc(cOf(t, c).name)}</b><span class="sc">${s.total.toFixed(1)}</span></span>
-        <p>“${esc(s.why[0])}”</p><small>${run.seconds} seconds · $${(run.costUSD || 0).toFixed(2)}${run.phoneOverflowPx > 0 ? ' · <span class="c-orange">scrolls sideways on phones</span>' : ''}</small></figcaption></figure>`; };
-  return `<div class="navbar"><div class="in"><a class="back" href="#tested">${ic('back', 2.4)}Tested</a></div></div>
-  <div class="page" style="padding-top:12px">
-    <div class="large-title"><div class="date-eyebrow">Tested ${fmtLong(t.date)}</div><h1>${esc(t.title)}</h1><p>${esc(t.question)}</p></div>
-    <section class="verdict-box"><h2>The verdict</h2><p>${esc(t.verdict.note)}</p>
-      <div class="rowlist">${[[pick, 'Install this'], [simple, 'Simplest, built into the Claude app']].filter(([c]) => cListing(t, c)).map(([c, why]) => `<div class="vb-pick"><span class="lbl">${why}</span>${row(cListing(t, c))}</div>`).join('')}</div>
-      <p class="note">They all do the same job, so install one. Two design skills compete with each other and both take up room in every session.</p></section>
-    <section class="shelf"><div class="shelf-head"><h2>Scores<span class="sub">Blind judging, out of 10: looks designed, clarity, fit, polish and phone, averaged over ${t.judge.rounds} rounds</span></h2></div>
-      <div class="cmp-wrap"><table class="cmp score-table"><thead><tr><th>Skill</th>${briefs.map(b => `<th>${esc(briefTitle(t, b).split(',')[0].replace(/^A (landing page|homepage) for /, ''))}</th>`).join('')}<th>Picked best</th><th>Our safety check</th></tr></thead>
-      <tbody>${order.map(c => { const l = cListing(t, c);
-        return `<tr class="${c === pick ? 'win' : ''}"><td>${l ? `<a href="#${l.id}">${esc(cOf(t, c).name)}</a><small>${esc(repoOf(l).on)}</small>` : `<b>${esc(cOf(t, c).name)}</b><small>No skill installed</small>`}</td>
-          ${briefs.map(b => `<td class="sc-cell">${scoreBar(scoreOf(t, b, c).total)}</td>`).join('')}<td>${winsOf(t, c)} of ${roundsOf(t)}</td><td>${l ? `<span class="${trust(l).cls}">${trust(l).short}</span>` : '—'}</td></tr>`; }).join('')}</tbody></table></div></section>
-    ${briefs.map(b => `<section class="shelf"><div class="shelf-head"><h2>${esc(briefTitle(t, b))}<span class="sub">Everyone got the same request: “${esc(t.briefs[b])}”</span></h2></div>
-      <div class="test-grid">${order.map(c => card(b, c)).join('')}</div></section>`).join('')}
-    <details class="full"><summary><b>How we tested</b><span>Same request, clean sessions, blind judges</span></summary>
-      <ul class="method"><li><b>Same request for everyone.</b> Each page was made in its own fresh Claude Code session (${esc(t.model.replace('claude-', 'Claude ').replace(/-(\d)-(\d)$/, ' $1.$2').replace('sonnet', 'Sonnet'))}) with no other skills installed. The skill was copied into the project, as <code>npx skills add</code> does. Every skill switched on by itself; nobody named it.</li>
-        <li><b>Versions.</b> ${t.contestants.filter(c => c.repo).map(c => `${esc(c.name)}: <a class="mono" href="https://github.com/${c.repo}/tree/${c.commit}/${c.path}" target="_blank" rel="noopener">${esc(c.repo)} ${esc(c.commit)}</a>`).join(', ')}.</li>
-        <li><b>Blind judging.</b> ${esc(t.judge.how)}. The judge was ${esc(t.judge.model.replace('claude-', 'Claude ').replace(/-(\d)-(\d)$/, ' $1.$2').replace('opus', 'Opus'))}.</li>
-        <li><b>Cost.</b> $${t.cost.generationUSD.toFixed(2)} to make the pages and $${t.cost.judgingUSD.toFixed(2)} to judge them.</li></ul>
-      <h3 style="font-size:17px;margin:16px 0 6px">Caveats</h3><ul class="method">${t.caveats.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
-    ${dataNote()}</div>`;
-}
-function pageTested() {
-  return `<div class="page"><div class="large-title"><h1>Tested</h1><p>Most AI skills don't help, and every one you install takes up room in each session. So we give the popular ones the same job as plain Claude, judge the results blind, and tell you which one to keep.</p></div>
-    <div class="tests">${TESTS.map(t => { const pick = t.verdict.pick, b = Object.keys(t.briefs).slice(-1)[0];
-      return `<a class="test-tile" href="#test-${t.id}"><span class="shot" style="background-image:url('${testImg(t, b, pick, 'desk')}')"></span><span class="tt-body"><span class="lbl">${fmtDate(t.date)} · ${t.contestants.length} contestants</span><b>${esc(t.title)}</b><span>Winner: ${esc(cOf(t, pick).name)}, picked best in ${winsOf(t, pick)} of ${roundsOf(t)} blind rounds.</span></span></a>`; }).join('')}</div>
-    ${dataNote()}</div>`;
-}
-
-// ---------- What we caught ----------
-// Every note a review wrote on a listing: risks first, then by stars. Things the code does that a README doesn't lead with.
-const LV_RANK = { bad: 0, warn: 1, note: 2 };
-const caughtAll = () => vis(L).flatMap(l => NT(l).map(n => ({ l, n }))).sort((a, b) => LV_RANK[a.n.lv] - LV_RANK[b.n.lv] || repoOf(b.l).st - repoOf(a.l).st);
-const lowFirst = t => t.charAt(0).toLowerCase() + t.slice(1);
-const caughtRow = ({ l, n }) => `<a class="caught-row" href="#${l.id}">${icon(l, 48)}<span class="ct"><b>${esc(l.n)}: ${esc(lowFirst(n.t))}</b><span>${esc(plainOf(l))}</span></span><span class="chip ${NT_LV[n.lv][1]}">${NT_LV[n.lv][2]}</span></a>`;
-function caughtHero() {
-  const top = caughtAll()[0];
-  if (!top) return '';
-  const { l, n } = top;
-  return `<div class="today"><a class="story wide caught-hero" href="#${l.id}">${art(['#7C2D12', '#EA580C'], 'shieldq')}
-    <div class="copy"><span class="eyebrow">What we caught</span><span class="title">${esc(l.n)}: ${esc(lowFirst(n.t))}</span></div>
-    <div class="bottom frost">${icon(l, 48)}<div class="t"><b>${esc(l.n)}</b><span>${esc(n.n.length > 150 ? n.n.slice(0, 149).replace(/\s+\S*$/, '') + '…' : n.n)}</span></div><span class="get light">READ</span></div></a></div>`;
-}
-const testedLine = t => `<a class="tested-line" href="#test-${t.id}">${ic('check', 2)}<span><b>Tested:</b> ${esc(t.title)}. ${esc(cOf(t, t.verdict.pick).name)} won ${winsOf(t, t.verdict.pick)} of ${roundsOf(t)} blind rounds.</span></a>`;
-function pageCaught() {
-  const all = caughtAll(), risks = all.filter(x => x.n.lv !== 'note'), notes = all.filter(x => x.n.lv === 'note');
-  const block = x => `<div class="caught-item">${caughtRow(x)}<p>${esc(x.n.n)}</p></div>`;
-  return `<div class="page"><div class="large-title"><h1>Risks &amp; findings</h1><p>We read every listing's code. ${risks.length} of ${L.length} listings have a serious security problem; they come first, in plain words. The other findings are worth knowing but not dangerous, like usage data sent by default. Anything not on this page came up clean.</p></div>
-    ${risks.length ? `<section class="shelf"><div class="shelf-head"><h2>Serious risks<span class="sub">Real security problems. Read these before installing</span></h2></div>${risks.map(block).join('')}</section>` : ''}
-    ${notes.length ? `<section class="shelf"><div class="shelf-head"><h2>Worth knowing<span class="sub">Data it sends, keys it needs, things it changes</span></h2></div>${notes.map(block).join('')}</section>` : ''}
-    ${hiddenNote(L.flatMap(l => NT(l)), all)}${dataNote()}</div>`;
-}
-
-// ---------- Kits that fit the viewer's jobs first ----------
-const KIT_JOB = { vibe: 'vibe', marketing: 'marketing', research: 'research', office: 'office', design: 'design', founder: 'business', smallbiz: 'business', security: 'security' };
-const kitsFirst = () => [...KITS].sort((a, b) => FOCUS.jobs.includes(KIT_JOB[b[0]]) - FOCUS.jobs.includes(KIT_JOB[a[0]]));
 // "N more don't fit your settings", so a filtered page never hides things silently
 const hiddenNote = (all, shown) => { const n = all.length - shown.length;
   return filtering() && n > 0 ? `<p class="hidden-note">${n} more ${n === 1 ? 'doesn\'t' : 'don\'t'} fit your settings. <button class="text-btn" data-showall="1">Show everything</button></p>` : ''; };
@@ -2283,9 +1946,6 @@ const JOB_SUGGEST = { everyday: ['photos', 'video', 'send files', 'passwords'], 
   devops: ['deploy', 'docker', 'kubernetes'], ai: ['models', 'agents', 'write a skill'] };
 const suggestions = () => { const s = [...new Set(FOCUS.jobs.flatMap(j => JOB_SUGGEST[j] || []))]; return s.length >= 4 ? s.slice(0, 10) : ['email', 'slides', 'spreadsheet', 'notes', 'video', 'website', 'security', 'figma', 'research', 'deploy']; };
 
-// ---------- Focus: the viewer's own setup, kept only in their browser ----------
-// Pages leave out listings that don't fit (kind, setup level, computer) and lead with the viewer's jobs.
-// Nothing is sent anywhere; "Show everything" turns the filter off for this visit.
 const FOCUS0 = { jobs: [], kinds: [], ai: [], os: null, level: 3 };
 let FOCUS = { ...FOCUS0 }, SHOW_ALL = false;
 try { const f = JSON.parse(localStorage.getItem('vetted-focus') || 'null'); if (f && typeof f === 'object') FOCUS = { ...FOCUS0, ...f }; } catch (e) {}
@@ -2305,7 +1965,6 @@ function osFit(l) {
 }
 const fits = l => (!FOCUS.kinds.length || FOCUS.kinds.includes(l.k)) && (FOCUS.level >= 3 || (l.lv || 3) <= FOCUS.level) && osFit(l)
   && !(FOCUS.ai.length === 1 && FOCUS.ai[0] === 'none' && l.k !== 'tool');
-const jobScore = l => (l.jb || []).filter(j => FOCUS.jobs.includes(j)).length;
 // Off the shelves: skills that only ask Claude to do what it already does well (data/redundant.json, as `rd` on each listing)
 const vis = list => (filtering() ? list.filter(fits) : list).filter(l => !l.rd);
 // The viewer's jobs first, and jobs with nothing that fits their settings last
@@ -2321,11 +1980,6 @@ const focusBar = () => !focusOn() ? '' : `<div class="focusbar"><div class="in">
   : `<span class="fb-t"><b>For you:</b> ${esc(focusSummary())} <span>· ${fitLine()}</span></span><button data-focus>Edit</button><button data-showall="1">Show everything</button>`}</div></div>`;
 // Jobs only re-rank; kinds, setup, computer and "no assistant" filter. Say which is happening.
 const fitLine = () => { const n = L.filter(fits).length; return n === L.length ? (FOCUS.jobs.length ? 'your picks come first' : 'everything fits') : `${n} of ${L.length} fit your setup${FOCUS.jobs.length ? ', your picks first' : ''}`; };
-function pickedForYou() {
-  if (!filtering() || !FOCUS.jobs.length) return '';
-  const list = uniqueRepos(L.filter(l => fits(l) && jobScore(l)).map((l, i) => [l, i]).sort((a, b) => jobScore(b[0]) - jobScore(a[0]) || (a[0].tr - b[0].tr) || repoOf(b[0]).st - repoOf(a[0]).st).map(x => x[0])).slice(0, 12);
-  return list.length ? `<section class="shelf"><div class="shelf-head"><h2>Picked for you<span class="sub">For ${esc(FOCUS.jobs.map(j => JOB[j][1]).join(', '))}</span></h2><button class="see-all" data-focus>Edit</button></div>${ranked(list)}</section>` : '';
-}
 function drawPanel() {
   const chip = (set, val, label, sub) => { const on = Array.isArray(FOCUS[set]) ? FOCUS[set].includes(val) : FOCUS[set] === val;
     return `<button class="pchip" data-fset="${set}" data-fval="${val}" aria-pressed="${on}">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ''}</button>`; };
@@ -2350,141 +2004,6 @@ function setFocus(set, raw) {
 }
 function refocus() { const y = scrollY; render(); scrollTo(0, y); if (panel.open) drawPanel(); }
 
-// A page for a kind the viewer left out of their focus
-const outOfFocus = (kind, title) => filtering() && FOCUS.kinds.length && !FOCUS.kinds.includes(kind)
-  ? `<div class="page"><div class="large-title"><h1>${title}</h1></div><p class="empty">${title} aren't in your focus.<br><button class="text-btn" data-showall="1">Show everything</button> or <button class="text-btn" data-focus>edit your focus</button>.</p></div>` : '';
-
-// ---------- Trending ----------
-// GitHub's trending lists (read at build time) matched to listings here; one row per repository, ranked by stars gained
-function trendItems(rows) {
-  return (rows || []).map(([r, , gain]) => ({ r, gain, ls: vis(byStars(byRepo(r))) })).filter(x => x.ls.length).sort((a, b) => b.gain - a.gain);
-}
-const trendRow = (x, i, word) => {
-  const lead = x.ls[0], one = x.ls.length === 1, tag = one ? 'a' : 'button', attr = one ? `href="#${lead.id}"` : `data-seeall="${esc(x.r)}"`;
-  const line = one ? plainOf(lead) : `${x.ls.length} listings, like ${andList(x.ls.slice(0, 2).map(l => l.n))}`;
-  return `<div class="row">${icon(lead, 64)}<span class="rank">${i + 1}</span><div class="row-body"><${tag} class="row-txt" ${attr}><b>${esc(one ? lead.n : niceRepo(x.r))}</b><span>${esc(line)}</span><i class="by gain">${ic('star', 2)} +${fmtK(x.gain)} stars ${word}</i></${tag}>
-    <div class="btn-col">${one ? getBtn(lead) + caption(lead) : `<button class="get" data-seeall="${esc(x.r)}" aria-label="See ${esc(niceRepo(x.r))}">SEE</button><span class="iap">${x.ls.length} listings</span>`}</div></div></div>`;
-};
-const trendShelf = (title, sub, items, word, max = 9) => items.length ? `<section class="shelf"><div class="shelf-head"><h2>${title}<span class="sub">${sub}</span></h2></div>
-  <div class="scroller ranked ${items.length <= 2 ? 'one' : items.length <= 6 ? 'two' : ''}">${items.slice(0, max).map((x, i) => trendRow(x, i, word)).join('')}</div></section>` : '';
-// Listings with a Hacker News thread in the year before the data was fetched, by the thread's points
-function hnShelf() {
-  const last = new Date((D.gen) + 'T00:00:00Z');
-  const recent = h => (last - new Date(h[4] + 'T00:00:00Z')) / 864e5 <= 365 && h[2] >= 20;   // a real discussion, not a 5-point post
-  const hot = uniqueRepos(vis(L).filter(l => (repoOf(l).hn || []).some(recent)))
-    .map(l => ({ l, h: [...repoOf(l).hn].filter(recent).sort((a, b) => b[2] - a[2])[0] }))
-    .sort((a, b) => b.h[2] - a.h[2]).slice(0, 9);
-  if (hot.length < 3) return '';
-  return `<section class="shelf"><div class="shelf-head"><h2>Talked about on Hacker News<span class="sub">The biggest thread about each project in the past year, by points</span></h2></div>
-    <div class="scroller ranked">${hot.map(({ l, h }, i) => `<div class="row">${icon(l, 64)}<span class="rank">${i + 1}</span><div class="row-body"><a class="row-txt" href="#${l.id}"><b>${esc(l.n)}</b><span>${h[2].toLocaleString('en-US')} points, ${h[3].toLocaleString('en-US')} comments · ${fmtDate(h[4])}</span></a>
-      <div class="btn-col">${getBtn(l)}${caption(l)}</div></div></div>`).join('')}</div></section>`;
-}
-function pageTrending() {
-  const T = D.TR || {}, read = T.read ? fmtDate(T.read) : null;
-  const w = trendItems(T.weekly), m = trendItems(T.monthly), d = trendItems(T.daily);
-  return `<div class="page">
-    <div class="large-title"><h1>Trending</h1><p>What's catching on right now, from real numbers: GitHub's own trending lists, how fast projects gain stars, and Hacker News discussions. Everything here is in Skillshelf, so it's scanned and explained like the rest.</p></div>
-    ${trendShelf('This week on GitHub', `Stars gained in the last 7 days, from GitHub's trending list${read ? ` on ${read}` : ''}`, w, 'this week')}
-    ${trendShelf('This month on GitHub', `Stars gained in the last 30 days, from GitHub's trending list${read ? ` on ${read}` : ''}`, m, 'this month')}
-    ${d.length >= 3 ? trendShelf('Today on GitHub', `Stars gained in the last 24 hours${read ? `, ${read}` : ''}`, d, 'today') : ''}
-    ${risingShelf()}
-    ${hnShelf()}
-    <p class="data-note">Trending lists come from github.com/trending${read ? `, read ${read}` : ''}. Star counts come from GitHub, and Hacker News threads from its search. Projects trending on GitHub that aren't in Skillshelf yet appear here only after we've scanned and checked them. Stars and points show attention, not safety.</p>
-  </div>`;
-}
-// A short Trending shelf for Today
-function trendingToday() {
-  const T = D.TR || {}, items = trendItems(T.weekly).length >= 3 ? [trendItems(T.weekly), 'this week'] : [trendItems(T.monthly), 'this month'];
-  // With jobs chosen, projects for those jobs come first; the rest keep their order by stars gained
-  if (filtering() && FOCUS.jobs.length) items[0] = items[0].map((x, i) => [x, i]).sort((a, b) => (jobScore(b[0].ls[0]) > 0) - (jobScore(a[0].ls[0]) > 0) || a[1] - b[1]).map(x => x[0]);
-  return items[0].length ? `<section class="shelf"><div class="shelf-head"><h2>Trending now<span class="sub">Gaining the most GitHub stars ${items[1]}${filtering() && FOCUS.jobs.length ? ', your field first' : ''}</span></h2><a class="see-all" href="#trending">See all</a></div>
-    <div class="scroller ranked ${items[0].length <= 2 ? 'one' : items[0].length <= 6 ? 'two' : ''}">${items[0].slice(0, 6).map((x, i) => trendRow(x, i, items[1])).join('')}</div></section>` : '';
-}
-
-// ---------- Digest ----------
-// Weekly, monthly and yearly issues written by pipeline/digest.mjs from GitHub's trending lists and launch dates.
-// Every headline and sentence below is computed from those numbers; only listings in Skillshelf appear.
-const JOB_PHRASE = { everyday: 'everyday apps', vibe: 'AI building tools', dev: 'developer tools', design: 'design tools', marketing: 'marketing tools', business: 'business tools',
-  writing: 'writing tools', office: 'office tools', data: 'data tools', research: 'research tools', security: 'security tools', devops: 'cloud tools', ai: 'AI tools' };
-const ISSUE_LOOK = { weekly: [['#7C2D12', '#F97316'], 'pulse', 'Weekly'], monthly: [['#312E81', '#6366F1'], 'clock', 'Monthly'], yearly: [['#064E3B', '#10B981'], 'star', 'Yearly'] };
-const repoLs = repo => vis(byStars(byRepo(repo)));
-const listedOf = arr => (arr || []).filter(x => repoLs(x.repo).length);
-const leadOf = repo => repoLs(repo)[0];
-const repoName = repo => repoLs(repo).length === 1 ? repoLs(repo)[0].n : niceRepo(repo);
-const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
-function pickCard(x, i, metric) {
-  const ls = repoLs(x.repo), lead = ls[0], one = ls.length === 1, tag = one ? 'a' : 'button', attr = one ? `href="#${lead.id}"` : `data-seeall="${esc(x.repo)}"`;
-  return `<div class="pick"><span class="pk-n">${i + 1}</span>${icon(lead, 56)}<${tag} class="pk-t" ${attr}><b>${esc(repoName(x.repo))}</b><span class="pk-m">${esc(metric)}</span><span class="pk-d">${esc(one ? plainOf(lead) : `${ls.length} listings in Skillshelf, such as ${lead.n}`)}</span></${tag}>
-    <div class="btn-col">${one ? getBtn(lead) + caption(lead) : `<button class="get" data-seeall="${esc(x.repo)}" aria-label="See ${esc(niceRepo(x.repo))}">SEE</button>`}</div></div>`;
-}
-const picksSection = (title, sub, items, metric, max = 10) => items.length ? `<section class="shelf"><div class="shelf-head"><h2>${title}${sub ? `<span class="sub">${sub}</span>` : ''}</h2></div>
-  <div class="picks">${items.slice(0, max).map((x, i) => pickCard(x, i, metric(x))).join('')}</div></section>` : '';
-const launchedOn = x => `Launched ${fmtDate(x.created).replace(/, \d{4}$/, '')} · ★ ${fmtK(x.stars)}`;
-// Headline, title and intro for an issue, from its numbers
-function issueInfo(is) {
-  const [g, glyph, kind] = ISSUE_LOOK[is.type];
-  if (is.type === 'weekly') {
-    const gain = listedOf(is.gainers).sort((a, b) => b.gain - a.gain), added = listedOf(is.added);
-    const jobs = {}; for (const x of gain.slice(0, 6)) { const j = (leadOf(x.repo).jb || [])[0]; if (j) jobs[j] = (jobs[j] || 0) + 1; }
-    const top = Object.entries(jobs).sort((a, b) => b[1] - a[1])[0];
-    const title = top && top[1] >= 3 ? `${capFirst(JOB_PHRASE[top[0]])} lead the week` : gain[0] ? `${repoName(gain[0].repo)} leads the week` : 'The week in Skillshelf';
-    const intro = `${gain.length ? `The ${gain.length} projects in Skillshelf that gained the most GitHub stars in the 7 days to ${fmtDate(is.to)}${gain[0] ? `, led by ${repoName(gain[0].repo)} with ${fmtK(gain[0].gain)} new stars` : ''}.` : ''}${added.length ? ` Plus ${added.length} projects added to Skillshelf this week.` : ''}`;
-    return { g, glyph, kind, title, eyebrow: `Weekly · ${fmtDate(is.from).replace(/, \d{4}$/, '')} to ${fmtDate(is.to)}`, intro, lead: gain[0] || added[0], count: [gain.length && `${gain.length} rising`, added.length && `${added.length} new`].filter(Boolean).join(' · ') };
-  }
-  if (is.type === 'monthly') {
-    const gain = listedOf(is.gainers).sort((a, b) => b.gain - a.gain), launched = listedOf(is.launched), month = is.title.split(' ')[0];
-    const title = gain[0] ? `${repoName(gain[0].repo)} tops ${month}` : `${is.title} in Skillshelf`;
-    const intro = `${gain.length ? `The projects in Skillshelf that gained the most GitHub stars in the 30 days to ${fmtDate(is.to)}.` : ''}${launched.length ? ` ${launched.length === 1 ? 'One project' : launched.length + ' projects'} in Skillshelf launched in ${month}.` : ''}`;
-    return { g, glyph, kind, title, eyebrow: `Monthly · ${is.title}`, intro, lead: gain[0] || launched[0], count: [gain.length && `${gain.length} rising`, launched.length && `${launched.length} launched`].filter(Boolean).join(' · ') };
-  }
-  const launched = listedOf(is.launched);
-  return { g, glyph, kind, title: `${is.title}'s breakout projects`, eyebrow: `Yearly · ${is.title} so far`, lead: launched[0], count: `${launched.length} launched`,
-    intro: `${launched.length} projects in Skillshelf launched in ${is.title}, ranked by GitHub stars as of ${fmtDate(is.to)}${launched[0] ? `. The biggest, ${repoName(launched[0].repo)}, has ${fmtK(launched[0].stars)}` : ''}.` };
-}
-const issueCard = is => { const f = issueInfo(is), tops = [...new Set([...(is.gainers ? listedOf(is.gainers).sort((a, b) => b.gain - a.gain) : []), ...listedOf(is.launched || is.added)].map(x => x.repo))].slice(0, 4);
-  return `<a class="issue-card" href="#digest-${is.id}">${art(f.g, f.glyph)}<span class="ey">${esc(f.eyebrow)}</span><span class="tt">${esc(f.title)}</span>
-    <span class="ft">${tops.map(r => icon(leadOf(r), 30)).join('')}<span>${f.count}</span></span></a>`; };
-const latestIssues = () => ['weekly', 'monthly', 'yearly'].map(t => (D.DG || []).find(i => i.type === t)).filter(Boolean);
-function digestShelf() {
-  const latest = latestIssues();
-  return latest.length ? `<section class="shelf"><div class="shelf-head"><h2>Digest<span class="sub">What's new and rising this week, month and year</span></h2><a class="see-all" href="#digest">See all</a></div>
-    <div class="scroller issues">${latest.map(issueCard).join('')}</div></section>` : '';
-}
-function pageDigest() {
-  const latest = latestIssues(), past = (D.DG || []).filter(i => !latest.includes(i));
-  return `<div class="page"><div class="large-title"><h1>Digest</h1><p>What's new and rising, every week, month and year. Picks come from GitHub's trending lists and launch dates, and only checked listings appear.</p></div>
-    <div class="issues">${latest.map(issueCard).join('')}</div>
-    ${past.length ? `<section class="shelf"><div class="shelf-head"><h2>Past issues</h2></div><ul class="past">${past.map(is => { const f = issueInfo(is); return `<li><a href="#digest-${is.id}"><b>${esc(f.title)}</b><span>${esc(f.eyebrow)}</span></a></li>`; }).join('')}</ul></section>` : ''}
-    ${dataNote()}</div>`;
-}
-function pageIssue(id) {
-  const is = (D.DG || []).find(i => i.id === id), f = issueInfo(is);
-  let body = '';
-  if (is.type === 'weekly') {
-    const gain = listedOf(is.gainers).sort((a, b) => b.gain - a.gain);
-    body = picksSection('Biggest gainers', 'Most new GitHub stars this week', gain, x => `+${x.gain.toLocaleString('en-US')} stars this week`)
-      + picksSection('Today on GitHub', 'Most new stars in the last 24 hours', listedOf(is.today).sort((a, b) => b.gain - a.gain), x => `+${x.gain.toLocaleString('en-US')} stars today`, 6)
-      + picksSection('Just added to Skillshelf', 'Projects we started listing this week, most-starred first. Some are years old', listedOf(is.added).sort((a, b) => b.stars - a.stars), x => `★ ${fmtK(x.stars)} · on GitHub since ${(R[x.repo]?.cr || '').slice(0, 4) || '—'}`, 10);
-  } else if (is.type === 'monthly') {
-    const month = is.title.split(' ')[0];
-    body = picksSection(`Biggest gainers in ${month}`, 'Most new GitHub stars in 30 days', listedOf(is.gainers).sort((a, b) => b.gain - a.gain), x => `+${x.gain.toLocaleString('en-US')} stars this month`)
-      + picksSection(`Launched in ${month}`, 'New projects, most-starred first', listedOf(is.launched), launchedOn)
-      + (listedOf(is.hn).length >= 2 ? `<section class="shelf"><div class="shelf-head"><h2>On Hacker News in ${month}</h2></div><div class="hn-list">${listedOf(is.hn).slice(0, 6).map(h => `<a class="hn" href="https://news.ycombinator.com/item?id=${h.hnid}" target="_blank" rel="noopener"><span class="src"><span class="dotsrc" style="background:#FF6600"></span>Hacker News<span class="when">${fmtDate(h.date)}</span></span><b>${esc(h.title)}</b><span class="foot"><span>${h.points} points</span><span>${h.comments} comments</span></span></a>`).join('')}</div></section>` : '');
-  } else {
-    const launched = listedOf(is.launched);
-    const byJobBest = JOBS.map(([k, t]) => [t, launched.find(x => (leadOf(x.repo).jb || []).includes(k))]).filter(([, x]) => x);
-    body = picksSection(`Launched in ${is.title}`, 'Most-starred first', launched, launchedOn, 12)
-      + (byJobBest.length ? `<section class="shelf"><div class="shelf-head"><h2>The biggest new project for each job</h2></div><div class="picks">${byJobBest.map(([t, x], i) => pickCard(x, i, t)).join('')}</div></section>` : '');
-  }
-  return `<div class="navbar"><div class="in"><a class="back" href="#digest">${ic('back', 2.4)}Digest</a></div></div>
-  <div class="page" style="padding-top:12px">
-    <div class="issue-hero">${art(f.g, f.glyph)}<span class="ey">${esc(f.eyebrow)}</span><h1>${esc(f.title)}</h1></div>
-    <p class="issue-intro">${esc(f.intro)}</p>
-    ${body}
-    <p class="data-note">Stars gained come from GitHub's trending lists, read ${fmtDate(is.read)}. Launch dates and star counts come from GitHub. Stars show attention, not safety: each listing's check is on its page. <button class="text-btn" style="font-size:12px" data-story="labels">How we check</button></p>
-  </div>`;
-}
-
 // ---------- routing ----------
 const S = { tab: 'today', detail: null, job: null, easy: false, q: '', kind: null, sort: 'stars', more: 0, audit: true, agent: FOCUS.ai.find(a => AGENTS.some(x => x[0] === a)) || 'claude-code' };
 try { const a = localStorage.getItem('vetted-agent'); if (AGENTS.some(x => x[0] === a)) S.agent = a; } catch (e) {}
@@ -2492,9 +2011,8 @@ try { const a = localStorage.getItem('vetted-agent'); if (AGENTS.some(x => x[0] 
 const TABS = [['today', 'Home', 'today'], ['browse', 'Browse', 'grid'], ['instead', 'Free alternatives', 'tag', 'Alternatives'], ['list', 'My list', 'heart']];
 const TAB_C = { today: '#2156D1', browse: '#7A3BD6', instead: '#1E8A43', list: '#D2335C' };
 // Pages without a tab of their own (Browse's kind filters and search included, so old links keep working)
-const PAGES = ['all', 'tools', 'skills', 'mcp', 'search', 'trusted', 'caught', 'tested', 'trending', 'digest', 'powers'];
+const PAGES = ['all', 'tools', 'skills', 'mcp', 'search'];
 const BROWSE_HASHES = ['all', 'tools', 'skills', 'mcp', 'search'];
-const count = k => L.filter(l => l.k === k && !l.tr).length;
 function chrome() {
   const n = { list: LIST.length || '' };
   // Listing pages, job pages and kits light up the tab they belong to
@@ -2506,32 +2024,31 @@ function chrome() {
   document.getElementById('tabbar').innerHTML = TABS.map(([k, l, g, short]) => `<button data-tab="${k}" style="--c:${TAB_C[k]}" aria-current="${cur(k) ? 'page' : 'false'}">${ic(g, 1.8)}${short || l}${k === 'list' && LIST.length ? `<i class="badge">${LIST.length}</i>` : ''}</button>`).join('');
 }
 function render() {
-  document.getElementById('main').innerHTML = (S.detail ? '' : focusBar()) + (S.detail ? pageProduct(S.detail) : S.kit ? pageKit(S.kit)
-    : S.issue ? pageIssue(S.issue) : S.test ? pageTest(S.test) : { tested: pageTested, powers: pagePowers, today: pageToday, instead: pageInstead, trending: pageTrending, digest: pageDigest, browse: pageBrowse, trusted: pageTrusted, caught: pageCaught, list: pageList }[S.tab]());
+  document.getElementById('main').innerHTML = (S.detail ? '' : focusBar()) + (S.detail ? pageProduct(S.detail) : { today: pageToday, instead: pageInstead, browse: pageBrowse, list: pageList }[S.tab]());
   document.body.dataset.detail = S.detail ? '1' : '';
   // On a phone the topic row scrolls sideways: bring the chosen topic into view (sideways only, so the page doesn't move)
   { const tp = document.querySelector('#main .topics'), on = tp?.querySelector('[aria-current="page"]'); if (tp && on && tp.scrollWidth > tp.clientWidth) tp.scrollLeft += on.getBoundingClientRect().left - tp.getBoundingClientRect().left - 16; }
   if (S.focusSearch && !S.detail && S.tab === 'browse') { S.focusSearch = false; const q = document.getElementById('q'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
   // A title per page, for the browser tab, history and bookmarks
-  const t = S.detail ? BY[S.detail].n : S.job ? JOB[S.job][1] : S.kit ? KIT[S.kit][1] : S.test ? TEST[S.test].title : S.issue ? issueInfo(D.DG.find(i => i.id === S.issue)).title
-    : ({ trusted: 'From companies', caught: 'Risks & findings', tested: 'Tested', trending: 'Trending', digest: 'Digest', powers: 'New powers', list: S.shared ? 'A shared list' : 'My list', instead: 'Free alternatives', browse: S.kind ? KINDS[S.kind] : 'Browse' }[S.tab] || (TABS.find(x => x[0] === S.tab) || [])[1]);
+  const t = S.detail ? BY[S.detail].n : S.job ? JOB[S.job][1]
+    : ({ list: S.shared ? 'A shared list' : 'My list', instead: 'Free alternatives', browse: S.kind ? KINDS[S.kind] : 'Browse' }[S.tab] || (TABS.find(x => x[0] === S.tab) || [])[1]);
   document.title = t && S.tab !== 'today' || S.detail ? `${t} · Skillshelf` : 'Skillshelf: the app store for open source';
+  if (S.detail) loadChecks();
   chrome();
 }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const wasJob = S.job;
-  S.job = null; S.kit = null; S.issue = null; S.shared = null; S.test = null;
+  S.job = null; S.shared = null;
   // A shared setup applies Make it yours, then shows Today; a shared list opens read-only
   if (h.startsWith('setup?')) { applySetup(h.slice(6)); history.replaceState(history.state, '', '#today'); toast('Set up from the link. Edit it any time in Make it yours.'); return route(); }
+  // The Skillshelf bar's link (Send to my computer on a phone) opens Home at the bar
+  if (h === 'bar') { history.replaceState(history.state, '', '#today'); setTimeout(() => document.getElementById('in-claude')?.scrollIntoView({ block: 'start' }), 0); return route(); }
   if (h === 'suggest') { history.replaceState(history.state, '', '#browse'); setTimeout(() => openPropose(''), 0); return route(); }
   if (h.startsWith('list=')) { S.shared = h.slice(5).split(',').filter(id => BY[id]); S.detail = null; S.tab = 'list'; S.back = 'list'; render(); return; }
   if (!BY[h]) S.back = h || 'today';
   if (BY[h]) { S.detail = h; if (!S.tab) S.tab = 'today'; }
-  else if (h.startsWith('kit-') && KIT[h.slice(4)]) { S.detail = null; S.kit = h.slice(4); S.tab = 'browse'; }
   else if (h.startsWith('for-') && JOB[h.slice(4)]) { S.detail = null; S.job = h.slice(4); S.tab = 'browse'; setQuery(''); if (S.job !== wasJob) S.more = 0; }
-  else if (h.startsWith('test-') && TEST[h.slice(5)]) { S.detail = null; S.test = h.slice(5); S.tab = 'tested'; }
-  else if (h.startsWith('digest-') && (D.DG || []).some(i => i.id === h.slice(7))) { S.detail = null; S.issue = h.slice(7); S.tab = 'digest'; }
   else {
     S.detail = null; S.tab = TABS.some(t => t[0] === h) || PAGES.includes(h) ? h : 'today';
     if (h && S.tab !== h) { S.back = 'today'; setTimeout(() => toast('That page isn\'t in Skillshelf. Here\'s Home.'), 0); }
@@ -2639,7 +2156,7 @@ if (COUNTING) {
 }
 document.addEventListener('click', e => { const a = e.target.closest('a.dl-file'); if (a) track('click/download/' + a.dataset.dl, 1); }, true);
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-more],[data-focus],[data-fset],[data-focusreset],[data-closepanel],[data-showall],[data-tab],[data-get],[data-story],[data-closestory],[data-closesheet],[data-copy],[data-agent],[data-suggest],[data-seeall],[data-easy],[data-jump],[data-unclamp],[data-save],[data-audit],[data-share],[data-sharelist],[data-sendpc],[data-sendlist],[data-sharekit],[data-savekit],[data-savelist],[data-mdlist],[data-clearlist],[data-copysetup],[data-kind],[data-propose],[data-closepropose],[data-tobar],[data-easyoff],.story-ov .row-txt');
+  const t = e.target.closest('[data-more],[data-focus],[data-fset],[data-focusreset],[data-closepanel],[data-showall],[data-tab],[data-get],[data-story],[data-closestory],[data-closesheet],[data-copy],[data-agent],[data-suggest],[data-seeall],[data-easy],[data-jump],[data-unclamp],[data-save],[data-audit],[data-share],[data-sharelist],[data-sendpc],[data-sendlist],[data-savelist],[data-mdlist],[data-clearlist],[data-copysetup],[data-kind],[data-propose],[data-closepropose],[data-tobar],[data-easyoff],[data-retrychecks],[data-sendbar],[data-newest],.story-ov .row-txt');
   if (!t) return;
   const d = t.dataset;
   if (d.copy) track(d.copy.startsWith('/plugin') ? 'click/bar-command' : d.copy.startsWith('Set up') ? 'click/copy-for-claude' : 'click/copy', 1);
@@ -2652,11 +2169,12 @@ document.addEventListener('click', e => {
   if (d.save) { const on = !inList(d.save); LIST = on ? [...LIST, d.save] : LIST.filter(x => x !== d.save); saveList(); if (sheet.open) drawSheet(); refocus(); toast(on ? (LIST.length <= 2 ? 'Saved. My list installs everything on it in one go.' : 'Saved to your list') : 'Removed from your list'); return; }
   if ('audit' in d) { S.audit = !!t.checked; const y = scrollY; render(); scrollTo(0, y); return; }
   if (d.share) { const l = BY[d.share]; share(`${l.n} on Skillshelf`, `${l.n}: ${plainOf(l)}${l.alt?.paid ? ` A free alternative to ${l.alt.n}.` : ''} Found on Skillshelf, the app store for open source.`, l.id, listingUrl(l)); return; }
+  if ('newest' in d) { S.sort = 'added'; S.kind = null; S.easy = false; S.more = 0; setQuery(''); go('browse'); return; }
+  if ('sendbar' in d) { track('click/send-to-computer/bar', 1); share('The Skillshelf bar', 'To add on my computer: the Skillshelf bar for Claude Code, which switches skills on and off and bans the phrases I flag.', 'bar'); return; }
   if (d.sendpc) { const l = BY[d.sendpc]; track('click/send-to-computer/' + l.id, 1); share(`Install ${l.n}`, `To install on my computer: ${l.n}. ${plainOf(l)}`, l.id, listingUrl(l)); return; }
   if ('sendlist' in d) { track('click/send-list-to-computer', 1); share('My Skillshelf list', `To install on my computer: ${LIST.length} picks from Skillshelf.`, 'list=' + LIST.join(',')); return; }
   if ('sharelist' in d) { share('My Skillshelf list', `${LIST.length} open-source picks from Skillshelf, the app store for open source.`, 'list=' + LIST.join(',')); return; }
-  if (d.sharekit) { share(KIT[d.sharekit][1], KIT[d.sharekit][2], 'kit-' + d.sharekit); return; }
-  if (d.savekit || 'savelist' in d) { const ids = d.savekit ? KIT[d.savekit][5].map(x => x[0]).filter(id => BY[id]) : S.shared, add = ids.filter(id => !inList(id));
+  if ('savelist' in d) { const ids = S.shared, add = ids.filter(id => !inList(id));
     LIST = [...LIST, ...add]; saveList(); refocus(); toast(add.length ? `${add.length} saved to your list` : 'Already in your list'); return; }
   if ('mdlist' in d) { copyText(listMarkdown((S.shared || LIST).map(id => BY[id]).filter(Boolean)), 'Copied as Markdown'); return; }
   if ('clearlist' in d) { if (confirm(`Remove all ${LIST.length} from your list?`)) { LIST = []; saveList(); refocus(); } return; }
@@ -2688,6 +2206,7 @@ document.addEventListener('click', e => {
   }
   else if (d.suggest) { setQuery(d.suggest); if (S.tab !== 'browse' || S.detail) go('search'); else { render(); const q = document.getElementById('q'); if (q) q.focus(); } }
   else if ('unclamp' in d) { t.previousElementSibling.classList.remove('clamp'); t.remove(); }
+  else if ('retrychecks' in d) { checksState = ''; loadChecks(); fillDeep(); }
   else if (d.jump) { e.preventDefault(); const el = document.getElementById(d.jump); if (el?.tagName === 'DETAILS') el.open = true; el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (d.easy) { S.easy = d.easy === '1'; const y = scrollY; render(); scrollTo(0, y); }
   else if (d.seeall) { S.q = d.seeall; document.getElementById("side-q").value = S.q; go("search"); }

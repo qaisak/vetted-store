@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { otherNote } from './filekind.mjs';
 import { findingStatus, isSerious } from './findings.mjs';
-import { buildMarketplace, writeMarketplace, installName, commitsFrom, branchesFrom, MARKETPLACE, MARKETPLACE_REPO } from './marketplace.mjs';
+import { buildMarketplace, writeMarketplace, installName, commitsFrom, branchesFrom, MARKETPLACE, MARKETPLACE_REPO, MARKETPLACE_FILE } from './marketplace.mjs';
 
 const [, , dataPath, tplPath, outPath] = process.argv;
 const d = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
@@ -17,7 +17,7 @@ for (const p of marketplace?.plugins || []) for (const s of p.skills || []) anth
 
 const OWNER = { anthropics: 'Anthropic', openai: 'OpenAI', NVIDIA: 'NVIDIA', huggingface: 'Hugging Face', 'vercel-labs': 'Vercel Labs', modelcontextprotocol: 'Model Context Protocol',
   github: 'GitHub', microsoft: 'Microsoft', upstash: 'Upstash', ChromeDevTools: 'Chrome DevTools', jqlang: 'jq', cli: 'GitHub', 'astral-sh': 'Astral', ollama: 'Ollama',
-  aquasecurity: 'Aqua Security', semgrep: 'Semgrep', gitleaks: 'Gitleaks', cloudflare: 'Cloudflare', 'heygen-com': 'HeyGen', trailofbits: 'Trail of Bits', trufflesecurity: 'Truffle Security' };
+  aquasecurity: 'Aqua Security', semgrep: 'Semgrep', gitleaks: 'Gitleaks', cloudflare: 'Cloudflare', 'heygen-com': 'HeyGen', trailofbits: 'Trail of Bits', trufflesecurity: 'Truffle Security', obsidianmd: 'Obsidian' };
 const NAME = { 'cli/cli': 'GitHub CLI', 'vercel-labs/skills': 'skills CLI', 'astral-sh/uv': 'uv', 'jqlang/jq': 'jq', 'sharkdp/fd': 'fd', 'sharkdp/bat': 'bat', 'junegunn/fzf': 'fzf',
   'BurntSushi/ripgrep': 'ripgrep', 'jesseduffield/lazygit': 'lazygit', 'ollama/ollama': 'Ollama', 'aquasecurity/trivy': 'Trivy', 'semgrep/semgrep': 'Semgrep', 'gitleaks/gitleaks': 'Gitleaks',
   'NVIDIA/SkillSpector': 'SkillSpector', 'github/github-mcp-server': 'GitHub MCP Server', 'microsoft/playwright-mcp': 'Playwright MCP', 'upstash/context7': 'Context7',
@@ -50,6 +50,7 @@ const NAME = { 'cli/cli': 'GitHub CLI', 'vercel-labs/skills': 'skills CLI', 'ast
   'makeplane/plane': 'Plane', 'hcengineering/platform': 'Huly', 'Leantime/leantime': 'Leantime', 'documenso/documenso': 'Documenso', 'formbricks/formbricks': 'Formbricks',
   'chatwoot/chatwoot': 'Chatwoot', 'activepieces/activepieces': 'Activepieces', 'docmost/docmost': 'Docmost', 'bigcapitalhq/bigcapital': 'Bigcapital', 'inovector/mixpost': 'Mixpost',
   'HiEventsDev/Hi.Events': 'Hi.Events', 'coollabsio/coolify': 'Coolify', 'Dokploy/dokploy': 'Dokploy', 'TabbyML/tabby': 'Tabby',
+  'stablyai/orca': 'Orca', 'pingdotgg/t3code': 'T3 Code', 'zhouxiaoka/autoclip': 'AutoClip', 'jundot/omlx': 'oMLX',
   'yt-dlp/yt-dlp': 'yt-dlp', 'Wilfred/difftastic': 'difftastic', 'muesli/duf': 'duf', 'ClementTsang/bottom': 'bottom', 'ducaale/xh': 'xh', 'chmln/sd': 'sd' };
 // Hand-written plain-language lines, job tags and setup level (pipeline/plain.json)
 const SOURCES = JSON.parse(fs.readFileSync(new URL('../data/sources.json', import.meta.url), 'utf8'));
@@ -62,6 +63,9 @@ const PLAIN = JSON.parse(fs.readFileSync(new URL('./plain.json', import.meta.url
 const REDUNDANT = fs.existsSync(new URL('../data/redundant.json', import.meta.url)) ? JSON.parse(fs.readFileSync(new URL('../data/redundant.json', import.meta.url), 'utf8')) : {};
 // What Skillshelf leaves off the site and why (data/curation.json): Claude's own built-ins, Codex-only skills, test servers, the extra pieces of packs
 const CUR = JSON.parse(fs.readFileSync(new URL('../data/curation.json', import.meta.url), 'utf8'));
+// When each listing first appeared on Skillshelf (data/added.json). A listing that isn't there yet is added with this data's date.
+const ADDED_F = new URL('../data/added.json', import.meta.url);
+const ADDED = fs.existsSync(ADDED_F) ? JSON.parse(fs.readFileSync(ADDED_F, 'utf8')) : {};
 // Each project's own logo where a person owns the repository (pipeline/logos.cjs, checked by eye), so no listing shows a developer's photo as its icon
 const LOGOS = fs.existsSync(new URL('../data/logos.json', import.meta.url)) ? JSON.parse(fs.readFileSync(new URL('../data/logos.json', import.meta.url), 'utf8')) : {};
 // One installer per kind of computer from each app's latest GitHub release (pipeline/releases.mjs)
@@ -186,13 +190,15 @@ for (const [repo, m] of Object.entries(d.repos)) {
     hn: d.hn[repo] === 'unchecked' ? null : (d.hn[repo] || []).filter(h => urlRe.test(h.url || '')).map(h => [h.title, h.url, h.points, h.comments, h.date, h.id]), fd: m.fetched || d.generated.slice(0, 10), cm: SOURCES[m.full]?.commit?.slice(0, 7) || null };
 }
 
+// Repositories that moved to another account keep their listing ids, so saved lists, shared links, scans and plain lines still match
+const ID_OWNER = { 'obsidianmd/obsidian-skills': 'kepano' };
 const L = [];
 const seen = new Set();
 for (const l of d.listings) {
   const m = d.repos[l.repo] || Object.values(d.repos).find(x => x?.full === l.repo);
   if (!m || l.slug === 'template-skill') continue;
   const repo = m.full, owner = m.owner, repoName = repo.split('/')[1];
-  let id = l.kind === 'skill' ? `${owner}-${l.slug}` : l.kind === 'mcp' ? `mcp-${l.slug}` : (NAME[repo] || l.slug);
+  let id = l.kind === 'skill' ? `${ID_OWNER[repo] || owner}-${l.slug}` : l.kind === 'mcp' ? `mcp-${l.slug}` : (NAME[repo] || l.slug);
   id = id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   if (seen.has(id)) continue; seen.add(id);
   if (CUR.repos[repo] || CUR.ids[id]) continue;
@@ -216,6 +222,7 @@ for (const l of d.listings) {
       if (plug) inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add anthropics/skills', `/plugin install ${plug}@anthropic-agent-skills`], note: `Run inside Claude Code. Installs the ${plug} bundle, which includes this skill.` });
       inst.unshift({ to: 'Claude app', how: 'Example skill', text: 'Anthropic\'s example skills are in Claude\'s Plugins directory: open Plugins, search for this one and add it. If it isn\'t listed there, upload it with the steps below.', note: 'Needs "Create and edit files" turned on in Settings → Capabilities.' });
     }
+    if (repo === 'mattpocock/skills') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['claude plugin install mattpocock-skills@claude-plugins-official'], note: 'From the README. Run in your terminal. Installs the whole pack from the official Claude plugin directory, and it updates itself.' });
     if (owner === 'obra') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin install superpowers@claude-plugins-official'], note: 'Run inside Claude Code. Installs the whole Superpowers pack.' });
     if (owner === 'huggingface') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add huggingface/skills'], note: 'Run inside Claude Code, then choose plugins from /plugin.' });
     // Cooklang's skills need its Cook server, which only the plugin installs (README, read November 7, 2026)
@@ -367,7 +374,8 @@ for (const l of d.listings) {
     'trailofbits/skills:sharp-edges': 'Sharp Edges', 'google-labs-code/stitch-skills:stitch::generate-design': 'Stitch Design', 'Jakeschincariol/instagram-agent-skill:ig-reel': 'Instagram Agent',
     'kajisho5/ffmpeg-skill:ffmpeg-skill': 'FFmpeg Skill', 'typesafe-ai/skills:typesafe-ai': 'TypeSafe Jev Skill', 'mvanhorn/last30days-skill:last30days': 'last30days',
     'career-ops-hq/career-ops:career-ops': 'Career-Ops', 'MemPalace/mempalace:mempalace': 'MemPalace', 'GoogleChrome/modern-web-guidance:modern-web-guidance': 'Modern Web Guidance',
-    'alibaba/open-code-review:open-code-review': 'Open Code Review', 'vercel-labs/agent-browser:agent-browser': 'agent-browser', 'anthropics/knowledge-work-plugins:triage-nda': 'NDA Triage' };
+    'alibaba/open-code-review:open-code-review': 'Open Code Review', 'vercel-labs/agent-browser:agent-browser': 'agent-browser', 'anthropics/knowledge-work-plugins:triage-nda': 'NDA Triage',
+    'huggingface/skills:hf-cli': 'Hugging Face CLI', 'huggingface/skills:huggingface-datasets': 'Hugging Face Datasets', 'huggingface/skills:huggingface-gradio': 'Gradio Apps', 'huggingface/skills:huggingface-papers': 'Hugging Face Papers' };
   const name = CUR.keep[id]?.n || SKILL_NAME[`${repo}:${l.slug}`] || niceName(l.kind === 'skill' ? l.name : l.kind === 'mcp' && l.path ? (SUB[l.slug] || l.name) : (NAME[repo] || l.name));
   L.push({ id, k: l.kind, n: name, sl: l.slug, t: tagline(desc), d: desc, r: repo, u: l.url, p: l.path, nv: !!l.nvidia, tr: TRUSTED.has(owner), g: glyphFor(l.slug + ' ' + desc + ' ' + repo), c: colorFor(id),
     lines: l.lines || null, lic: l.license || null, inst, pl: CUR.keep[id]?.pl || PLAIN[id]?.[0] || null, jb: PLAIN[id]?.[1] || [], lv: PLAIN[id]?.[2] || null,
@@ -376,8 +384,18 @@ for (const l of d.listings) {
     ...(REDUNDANT[id] ? { rd: REDUNDANT[id].why } : {}),
     ...(SERVER.has(repo) ? { sv: 1 } : {}),
     ...(CUR.keep[id]?.pack ? { pk: 1 } : {}),
+    ad: ADDED[id] || d.generated.slice(0, 10),
     ...(HOOKS[l.id] ? { ih: HOOKS[l.id].map(h => ({ f: h.file, s: h.script, c: h.cmd, refs: h.refs })) } : {}) });
   if (!PLAIN[id]) console.error('NO PLAIN TEXT', id);
+}
+{
+  const miss = L.filter(l => !ADDED[l.id]);
+  if (miss.length) {
+    for (const l of miss) ADDED[l.id] = l.ad;
+    const { _about, ...rest } = ADDED;
+    fs.writeFileSync(ADDED_F, JSON.stringify({ _about, ...Object.fromEntries(Object.entries(rest).sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]))) }, null, 2) + '\n');
+    console.error(`ADDED to data/added.json with the date ${d.generated.slice(0, 10)}:`, miss.map(l => l.id).join(', '));
+  }
 }
 
 // Purpose-relative check (from purpose_analyze.mjs) and written reviews (reviews.json)
@@ -455,17 +473,9 @@ const TRF = new URL('../data/trending.json', import.meta.url);
 const TR = fs.existsSync(TRF) ? JSON.parse(fs.readFileSync(TRF, 'utf8')) : null;
 if (TR) for (const k of ['daily', 'weekly', 'monthly']) TR[k] = (TR[k] || []).filter(([repo]) => L.some(l => l.r === repo));
 
-// Digest issues (pipeline/digest.mjs), newest first
-const DGD = new URL('../data/digests/', import.meta.url);
-const DG = fs.existsSync(DGD) ? fs.readdirSync(DGD).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(new URL(f, DGD), 'utf8'))).sort((a, b) => b.to.localeCompare(a.to) || a.type.localeCompare(b.type)) : [];
-
-// Head-to-head tests (tests/<id>/results.json): the same task for several skills and plain Claude, judged blind. Newest first.
-const TD = new URL('../tests/', import.meta.url);
-const TESTS = fs.existsSync(TD) ? fs.readdirSync(TD).filter(d => fs.existsSync(new URL(`${d}/results.json`, TD))).map(d => JSON.parse(fs.readFileSync(new URL(`${d}/results.json`, TD), 'utf8')))
-  // Every contestant stays in its test, even one no longer on the shelves (its page then has no link to a listing)
-  .sort((a, b) => b.date.localeCompare(a.date)) : [];
+// The Digest and head-to-head Tested pages were removed on December 5, 2026 (no visits in a month); their data stays in data/digests and tests/
 const LG = Object.fromEntries(Object.entries(LOGOS).filter(([k, v]) => !k.startsWith('_') && v?.img && L.some(l => l.r === k)).map(([k, v]) => [k, v.img]));
-const DATA = { gen: d.generated.slice(0, 10), L, R, AV: d.avatars, LG, SC, MR, TR, DG, TESTS };
+const DATA = { gen: d.generated.slice(0, 10), L, R, AV: d.avatars, LG, SC, MR, TR };
 // Each skill's install name in the Skillshelf marketplace (plugin@skillshelf), filled in below, so listing pages can offer it
 const MK = {};
 
@@ -486,7 +496,8 @@ if (fs.existsSync(CONNECTOR_DIR)) {
   }) };
   // The Skillshelf plugin marketplace (.claude-plugin/marketplace.json): skills with no serious risk, pinned to the checked commit.
   // Each listing in it gets its install name (plugin@skillshelf), so the connector can offer the one-click route.
-  const { marketplace: mk, skipped } = buildMarketplace(cat, commitsFrom(SOURCES), branchesFrom(d));
+  const MK_FILE = new URL(`../${MARKETPLACE_FILE}`, import.meta.url);
+  const { marketplace: mk, skipped } = buildMarketplace(cat, commitsFrom(SOURCES), branchesFrom(d), fs.existsSync(MK_FILE) ? JSON.parse(fs.readFileSync(MK_FILE, 'utf8')) : null);
   cat.marketplace = { name: MARKETPLACE, repo: MARKETPLACE_REPO };
   for (const l of cat.listings) { const n = installName(mk, l.id); if (n) l.plugin = n; }
   for (const l of cat.listings) if (l.plugin) MK[l.id] = l.plugin;
@@ -524,7 +535,26 @@ function writePictures(dir, maps) {
 // The store page, written once the marketplace install names are known
 {
   const pics = writePictures(path.dirname(path.resolve(outPath)), [DATA.AV || {}, DATA.LG || {}]);
-  const json = redactSecrets(JSON.stringify({ ...DATA, MK })).replace(/</g, '\\u003c');
+  // The full scan findings and Purpose Check details are two thirds of the data, but they only show under Technical details
+  // on a listing's page. They go in checks.js beside the page, which a listing page loads when it opens. The page keeps what
+  // cards, labels and counts need, plus what each listing uses and why (u) and what was checked and found fine (ck).
+  // "serious" and "notices" aren't shown anywhere, so neither file carries them.
+  const DEEP = ['caps', 'tools', 'reviewNotes', 'purpose', 'findings', 'other', 'files', 'peers'], UNUSED = ['serious', 'notices'];
+  const pageMR = {}, pageSC = {}, deep = {};
+  for (const [id, m] of Object.entries(MR)) {
+    const keep = {}, far = {};
+    for (const [k, v] of Object.entries(m)) if (DEEP.includes(k)) far[k] = v; else if (!UNUSED.includes(k)) keep[k] = v;
+    const found = (m.caps || []).filter(c => c.found);
+    keep.u = found.filter(c => c.expected).map(c => [c.k, c.why]);
+    keep.ck = found.filter(c => !c.expected && c.reviewed).map(c => [c.k, c.reviewed]);
+    pageMR[id] = keep; (deep[id] ||= {}).mr = far;
+  }
+  for (const [id, s] of Object.entries(SC)) { const { top, ...rest } = s; pageSC[id] = rest; (deep[id] ||= {}).top = top; }
+  const checks = `window.SKILLSHELF_CHECKS=${redactSecrets(JSON.stringify(deep))};\n`;
+  fs.writeFileSync(path.join(path.dirname(path.resolve(outPath)), 'checks.js'), checks);
+  // The page asks for checks.js?v=<hash>, so a browser never pairs a new page with an old cached copy
+  const CV = crypto.createHash('sha1').update(checks).digest('hex').slice(0, 10);
+  const json = redactSecrets(JSON.stringify({ ...DATA, SC: pageSC, MR: pageMR, MK, CV })).replace(/</g, '\\u003c');
   let tpl = fs.readFileSync(tplPath, 'utf8');
   // A real document: without a doctype browsers draw the page in quirks mode, and without a charset a host that sends
   // none shows curly quotes as "â€œ". Claude artifacts add both when publishing; GitHub Pages and local copies don't.

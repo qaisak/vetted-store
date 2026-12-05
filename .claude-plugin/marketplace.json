@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "skillshelf",
-  "description": "The Skillshelf bar for Claude Code, and skills checked by Skillshelf (https://qaisak.github.io/getskillshelf/): each one's code was read, and none of these has a serious risk. Each skill is pinned to the exact commit that was checked. Catalog of 2026-10-31.",
+  "description": "The Skillshelf bar for Claude Code, and skills checked by Skillshelf (https://qaisak.github.io/getskillshelf/): each one's code was read, and none of these has a serious risk. Each skill is pinned to the exact commit that was checked. Catalog of 2026-12-05.",
   "owner": {
     "name": "Skillshelf"
   },
@@ -708,47 +708,6 @@
         "path": "skills/code-documenter",
         "ref": "main",
         "sha": "078a25cc5bfd8011459be7b91d004e900c1d02d3"
-      }
-    },
-    {
-      "name": "kepano-defuddle",
-      "description": "Turns a web page into clean Markdown text, without menus and ads, using the Defuddle tool. Skillshelf check: No issues found, at commit 3ccff53.",
-      "author": {
-        "name": "kepano"
-      },
-      "homepage": "https://qaisak.github.io/getskillshelf/#kepano-defuddle",
-      "repository": "https://github.com/kepano/obsidian-skills",
-      "keywords": [
-        "research",
-        "writing"
-      ],
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/kepano/obsidian-skills.git",
-        "path": "skills/defuddle",
-        "ref": "main",
-        "sha": "3ccff5338ea700537839b21900aa5358a0402c98"
-      }
-    },
-    {
-      "name": "kepano-obsidian-markdown",
-      "description": "Writes and edits notes in Obsidian's Markdown: links between notes, callouts, embeds and properties. Skillshelf check: No issues found, at commit 3ccff53.",
-      "author": {
-        "name": "kepano"
-      },
-      "homepage": "https://qaisak.github.io/getskillshelf/#kepano-obsidian-markdown",
-      "repository": "https://github.com/kepano/obsidian-skills",
-      "keywords": [
-        "writing",
-        "office",
-        "research"
-      ],
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/kepano/obsidian-skills.git",
-        "path": "skills/obsidian-markdown",
-        "ref": "main",
-        "sha": "3ccff5338ea700537839b21900aa5358a0402c98"
       }
     },
     {

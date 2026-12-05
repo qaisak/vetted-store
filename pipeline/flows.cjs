@@ -28,15 +28,15 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   ok(!(await p.evaluate(() => history.state?.modal)), 'Done removes the sheet history entry');
   await p.goBack(); await p.waitForTimeout(300);
   ok(await p.evaluate(() => location.hash) === '#today', 'back after Done goes to Today');
-  // GET from a row (New powers keeps rows with Get), then View full listing, then back
-  await p.goto(url + '#powers'); await p.waitForTimeout(400);
+  // GET from a row (a shared list keeps rows with Get), then View full listing, then back
+  await p.goto(url + '#list=jq,bat'); await p.waitForTimeout(400);
   await p.evaluate(() => document.querySelector('#main .row [data-get]').click()); await p.waitForTimeout(200);
   const gid = await p.evaluate(() => document.querySelector('#main .row [data-get]').dataset.get);
   await p.click('#sheet a.pill-link[data-closesheet]'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => location.hash) === '#' + gid, 'View full listing navigates to ' + gid);
   ok(!(await p.evaluate(() => document.getElementById('sheet').open)), 'sheet closed after navigating');
   await p.goBack(); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => location.hash) === '#powers', 'back from that listing goes to New powers');
+  ok(await p.evaluate(() => location.hash) === '#list=jq,bat', 'back from that listing goes to the shared list');
   await p.goto(url + '#today'); await p.waitForTimeout(400);
   // story + back
   await p.evaluate(() => document.querySelector('#main [data-story]').click()); await p.waitForTimeout(200);
@@ -68,17 +68,25 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   ok(await p.evaluate(() => /Is this open-source project safe to install\? https:\/\/github.com\/foo\/bar/.test(document.querySelector('#results [data-copymsg]')?.dataset.copy || '')), 'unlisted repo offers a Claude prompt for that repo');
   r = await S('ci/cd'); ok(!!r.top && !/isn't in Skillshelf yet/.test(r.text), 'ci/cd is a word, not a repo');
   ok(r.side === 'ci/cd', 'search boxes stay in sync');
-  // Digest: every issue opens, with a title and at least one pick, and a pick leads back to the issue
-  await p.goto(url + '#digest'); await p.waitForTimeout(300);
-  const issues = await p.evaluate(() => [...document.querySelectorAll('#main a.issue-card')].map(a => a.getAttribute('href')));
-  ok(issues.length >= 3, 'digest lists the latest weekly, monthly and yearly issues');
-  for (const h of issues) {
-    await p.goto(url + h); await p.waitForTimeout(250);
-    const r = await p.evaluate(() => ({ h1: document.querySelector('#main .issue-hero h1')?.textContent, picks: document.querySelectorAll('#main .pick').length }));
-    ok(r.h1 && r.picks > 0, `issue ${h}: "${r.h1}" with ${r.picks} picks`);
+  // Pages removed on December 5, 2026 (no visits) send old links Home with a message, and the listings added that day are there
+  for (const h of ['digest', 'tested', 'powers', 'trending', 'trusted', 'caught', 'kit-office']) {
+    await p.goto(url + '#' + h); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => S.tab === 'today' && /isn't in Skillshelf/.test(document.getElementById('toast').textContent)), `the removed page #${h} goes Home with a message`);
   }
-  await p.evaluate(() => document.querySelector('#main .pick a.pk-t').click()); await p.waitForTimeout(300);
-  ok(/Digest/.test(await p.evaluate(() => document.querySelector('a.back')?.textContent || '')), 'a pick links back to the Digest');
+  ok(await p.evaluate(() => ['orca', 't3-code', 'autoclip', 'omlx', 'mattpocock-grilling', 'kepano-obsidian-markdown'].every(id => BY[id]) && BY['kepano-obsidian-markdown'].r === 'obsidianmd/obsidian-skills'), 'the December 5 listings are in, and the Obsidian skills keep their ids at their new home');
+  // Home says when the data was refreshed, Browse can list the newest listings first, and a #bar link opens Home at the bar
+  await p.goto(url + '#today'); await p.waitForTimeout(250);
+  ok(await p.evaluate(() => (document.querySelector('.hero .fresh')?.textContent || '').includes('Updated ' + fmtDate(D.gen))), 'Home says when the data was last refreshed');
+  ok(await p.evaluate(() => { const was = S.sort; S.sort = 'added'; const first = browseList()[0]; S.sort = was; return first.ad === vis(L).map(x => x.ad).sort().pop(); }), 'Browse can list the newest listings first');
+  ok(await p.evaluate(() => L.every(l => /^\d{4}-\d{2}-\d{2}$/.test(l.ad || ''))), 'every listing has the date it was added');
+  await p.goto(url + '#bar'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => location.hash === '#today' && Math.abs(document.getElementById('in-claude').getBoundingClientRect().top) < 150), 'a #bar link opens Home at the Skillshelf bar');
+  // The full scan and Purpose Check details load from checks.js when a listing opens, and only Technical details waits for them
+  ok(await p.evaluate(() => Object.values(D.SC).every(s => !s.top) && Object.values(D.MR).every(m => !m.caps && !m.tools)), 'the page itself carries no scan findings or Purpose Check details');
+  await p.goto(url + '#mcp-context7'); await p.waitForTimeout(100);
+  await p.waitForFunction(() => CHECKS || checksState === 'failed', null, { timeout: 10000 }).catch(() => {});
+  const dp = await p.evaluate(() => ({ state: checksState, t: document.getElementById('deep')?.textContent || '', uses: document.querySelectorAll('#checks .uses li').length }));
+  ok(dp.state === 'done' && /Purpose Check/.test(dp.t) && /Security scan/.test(dp.t) && dp.uses > 0, `a listing's Technical details fill in from checks.js (${dp.state}, ${dp.uses} uses)`);
   // A saved focus from before still shows its bar and filters what's shown
   await p.evaluate(() => { FOCUS = { ...FOCUS0, kinds: ['skill'] }; saveFocus(); });
   await p.goto(url + '#browse'); await p.reload(); await p.waitForTimeout(300);
@@ -114,18 +122,8 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   await p.goto(url + '#setup?jobs=design&ai=cursor&os=Windows'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => location.hash === '#today' && FOCUS.jobs[0] === 'design' && FOCUS.ai[0] === 'cursor' && FOCUS.os === 'Windows' && S.agent === 'cursor'), 'a setup link applies Make it yours');
   await p.evaluate(() => { FOCUS = { ...FOCUS0 }; saveFocus(); LIST = []; saveList(); });
-  await p.goto(url + '#caught'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => document.querySelectorAll('#main .caught-item').length >= 10), 'What we caught lists the reviewed notes');
   await p.goto(url + '#zubair-trabzada-finance-debt'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => /Pay off my debt/i.test(document.querySelector('.try')?.textContent || '')), 'a skill shows what to ask, quoted from its description');
-  // Tested: the test page shows every contestant's page for each brief, and its screenshots load
-  await p.goto(url + '#test-design-2026-11'); await p.waitForTimeout(400);
-  await p.evaluate(() => document.querySelectorAll('.test-card img').forEach(i => i.loading = 'eager'));
-  await p.waitForFunction(() => [...document.querySelectorAll('.test-card img')].every(i => i.complete), null, { timeout: 15000 }).catch(() => {});
-  const tp = await p.evaluate(() => ({ cards: document.querySelectorAll('.test-card').length, broken: [...document.querySelectorAll('.test-card img')].filter(i => !i.naturalWidth).length, win: document.querySelector('.verdict-box .row-txt b')?.textContent }));
-  ok(tp.cards === 10 && tp.broken === 0 && tp.win === 'Impeccable', `test page: 10 pages, screenshots load, verdict leads with the winner (${tp.cards}, ${tp.broken} broken, ${tp.win})`);
-  await p.goto(url + '#pbakaus-impeccable'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => /Our pick/.test(document.querySelector('.tested-box')?.textContent || '') && document.querySelector('.tested-box').getAttribute('href') === '#test-design-2026-11'), 'a tested listing links to its test');
   await p.goto(url + '#today'); await p.waitForTimeout(300);
   const cb = await p.evaluate(() => { const box = document.querySelector('#in-claude'); const codes = [...(box?.querySelectorAll('.copybox code') || [])].map(c => c.textContent); return { codes, copies: [...(box?.querySelectorAll('[data-copy]') || [])].map(b => b.dataset.copy), bar: !!box?.querySelector('.bar-card .bar-drawing') }; });
   ok(cb.bar && cb.codes[0] === '/plugin install skillshelf --marketplace qaisak/vetted-store' && cb.codes.length === 3, 'the home page has the Skillshelf bar: a drawing of it and one line that installs it');

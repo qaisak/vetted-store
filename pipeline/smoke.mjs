@@ -24,11 +24,7 @@ for (const [label, viewport, scheme] of [['desktop', { width: 1280, height: 860 
   await page.goto(url);
   await page.waitForSelector('#main .page');
   const ids = await page.evaluate(() => L.map(l => l.id));
-  const tabs = await page.evaluate(() => [...TABS.map(t => t[0]), ...PAGES, ...TESTS.map(t => 'test-' + t.id), ...JOBS.map(j => 'for-' + j[0]), ...KITS.map(k => 'kit-' + k[0])]);
-  const missingKit = await page.evaluate(() => KITS.flatMap(k => k[5].map(([id]) => id).filter(id => !BY[id]).map(id => k[0] + ': ' + id)));
-  if (missingKit.length) fail(label, 'kit items not in the catalog: ' + missingKit.join(', '));
-  const missingPow = await page.evaluate(() => POWERS.flatMap(g => g[5].filter(id => !BY[id]).map(id => g[0] + ': ' + id)));
-  if (missingPow.length) fail(label, 'power picks not in the catalog: ' + missingPow.join(', '));
+  const tabs = await page.evaluate(() => [...TABS.map(t => t[0]), ...PAGES, ...JOBS.map(j => 'for-' + j[0])]);
   const overflow = async where => {
     const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (o > 1) fail(`${label} ${where}`, `horizontal overflow ${o}px`);
@@ -60,6 +56,11 @@ for (const [label, viewport, scheme] of [['desktop', { width: 1280, height: 860 
     if (!h1) fail(`${label} #${id}`, 'no title');
     const undef = await page.evaluate(() => /\bundefined\b|\bNaN\b|\[object Object\]/.test(document.getElementById('main').innerText));
     if (undef) fail(`${label} #${id}`, 'shows undefined/NaN/[object Object]');
+    // The full scan and Purpose Check details come from checks.js, loaded when the first listing opens
+    if (id === ids[0]) await page.waitForFunction(() => CHECKS || checksState === 'failed', null, { timeout: 10000 }).catch(() => {});
+    const deep = await page.evaluate(() => ({ failed: checksState === 'failed', t: document.getElementById('deep')?.textContent || '' }));
+    if (deep.failed) fail(`${label} #${id}`, 'checks.js did not load');
+    else if (/\bundefined\b|\bNaN\b|\[object Object\]|Loading the full security check/.test(deep.t)) fail(`${label} #${id}`, 'technical details show undefined/NaN or never finished loading');
     await overflow('#' + id);
     await page.click('#main .product-head [data-get]');
     const sheetOk = await page.evaluate(() => document.getElementById('sheet').open && document.querySelectorAll('#sheet .inst-card').length > 0);
@@ -87,7 +88,7 @@ for (const [label, viewport, scheme] of [['desktop', { width: 1280, height: 860 
     await page.click('[data-closestory]');
     await page.waitForFunction(() => !history.state?.modal);
   }
-  console.error(`${label}: ${tabs.length} tabs, job and kit pages, ${ids.length} listings, ${stories.length} stories checked`);
+  console.error(`${label}: ${tabs.length} tabs, job pages, ${ids.length} listings, ${stories.length} stories checked`);
   await ctx.close();
 }
 await browser.close();

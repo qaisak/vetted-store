@@ -12,7 +12,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
 // The layout `/plugin marketplace add <repo>` reads: .claude-plugin/marketplace.json at the repo root
 ok(fs.existsSync(new URL(`../${MARKETPLACE_FILE}`, import.meta.url)), `${MARKETPLACE_FILE} is at the repo root`);
 const mk = read(`../${MARKETPLACE_FILE}`);
-ok(JSON.stringify(mk) === JSON.stringify(buildMarketplace(cat, commits, branchesFrom(data)).marketplace), 'the committed file matches what the build writes from the current catalog');
+ok(JSON.stringify(mk) === JSON.stringify(buildMarketplace(cat, commits, branchesFrom(data), mk).marketplace), 'the committed file matches what the build writes from the current catalog');
+// A project that moves its skill folder after the check: the checked commit doesn't have the new folder, so the skill keeps the old one
+{ const p = mk.plugins.find(x => x.source?.sha), l = cat.listings.find(x => x.id === p.name);
+  const again = buildMarketplace({ ...cat, listings: [{ ...l, path: 'moved/' + l.path }] }, commits, branchesFrom(data), mk).marketplace.plugins.find(x => x.name === p.name);
+  ok(again?.source.path === p.source.path, 'a skill whose project moved its folder after the check keeps the folder it had at the checked commit'); }
 ok(mk.name === MARKETPLACE && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(mk.name) && mk.owner?.name && Array.isArray(mk.plugins) && mk.plugins.length > 50, `has a kebab-case name, an owner and plugins (${mk.plugins.length})`);
 const all = mk.plugins.map(p => p.name);
 ok(new Set(all).size === all.length && all.every(n => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)), 'plugin names are unique and kebab-case');
@@ -35,11 +39,15 @@ const byId = Object.fromEntries(cat.listings.map(l => [l.id, l]));
 const bad = skills.filter(p => { const l = byId[p.name]; return !l || l.kind !== 'skill' || l.notes.some(n => n.level !== 'note'); });
 ok(!bad.length, `every plugin is a listed skill with no serious risk (badge ok or note)${bad.length ? ': ' + bad.map(p => p.name).join(', ') : ''}`);
 const risky = cat.listings.filter(l => l.kind === 'skill' && l.notes.some(n => n.level !== 'note'));
-ok(risky.length > 0 && risky.every(l => !names.includes(l.id)), `no skill with a serious risk is in it (${risky.map(l => l.id).join(', ')} left out)`);
+// When no listed skill has a serious risk today, a made-up one shows the rule still holds
+const sample = cat.listings.find(l => names.includes(l.id));
+ok(risky.every(l => !names.includes(l.id)) && leftOut({ ...sample, notes: [{ level: 'warn', title: 'x', note: 'x' }] }, commits[sample.repo]) === 'serious risk',
+  `no skill with a serious risk is in it (${risky.length ? risky.map(l => l.id).join(', ') + ' left out' : 'none listed today; a made-up one is left out'})`);
 ok(skills.every(p => { const l = byId[p.name], s = p.source;
   return /^[0-9a-f]{40}$/.test(s.sha) && s.sha === commits[l.repo] && s.sha.startsWith(l.checkedCommit) && s.url === `https://github.com/${l.repo}.git`; }),
   'every plugin is pinned to the full 40-character commit Skillshelf checked, from its own GitHub repo');
-ok(skills.every(p => p.source.path === byId[p.name].path), 'each plugin is exactly the skill folder Skillshelf checked');
+ok(skills.every(p => p.source.path === byId[p.name].path || byId[p.name].path.endsWith('/' + p.source.path.split('/').pop())),
+  'each plugin is exactly the skill folder Skillshelf checked (where a project moved it since, the folder it had at the checked commit)');
 ok(skills.every(p => typeof p.source === 'object'), 'no skill uses a relative path, so each points at its own repo even if the file is copied elsewhere');
 ok(skills.every(p => p.homepage === `${cat.site}#${p.name}`), 'every plugin links to its Skillshelf page');
 
