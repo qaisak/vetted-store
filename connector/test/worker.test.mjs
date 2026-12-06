@@ -63,6 +63,14 @@ const w = await call('check_skill', { skill: 'https://github.com/lharries/whatsa
 ok(w.structuredContent.name && w.structuredContent.risks.length >= 1 && w.structuredContent.badge === 'risk', 'check_skill by GitHub link shows the WhatsApp risk, in red');
 const byId = await call('check_skill', { skill: 'pbakaus-impeccable' }, session);
 ok(byId.structuredContent.name === 'Impeccable', 'check_skill takes a listing id (what the card sends)');
+// A listing Skillshelf never scanned must say so, never "No issues found" or "checked by reading its code"
+const CATL = JSON.parse(fs.readFileSync(path.join(SRC, 'catalog.json'), 'utf8')).listings;
+const unscannedL = CATL.find(l => l.scanned === false && !l.notes.some(n => n.level !== 'note'));
+const us = await call('check_skill', { skill: unscannedL.id }, session);
+ok(us.structuredContent.check === 'Not scanned by Skillshelf' && us.structuredContent.badge === 'unscanned' && /hasn't scanned/.test(us.structuredContent.note), `an unscanned listing says "Not scanned by Skillshelf", in grey, and why (${unscannedL.id})`);
+ok(!CATL.some(l => l.scanned === false && l.check === 'No issues found'), 'no unscanned listing is labelled "No issues found"');
+const fu = await call('find_skills', { task: 'make a YouTube thumbnail for my video', kind: 'skill' }, session);
+ok(fu.structuredContent.picks.some(p => p.badge === 'unscanned') && !/^Every pick was checked/.test(fu.structuredContent.note), "find_skills doesn't claim every pick was checked when one wasn't scanned");
 const u = await call('check_skill', { skill: 'https://github.com/nobody/not-a-real-thing' }, session);
 ok(u.structuredContent.found === false && /security-audit/.test(u.structuredContent.note), 'an unlisted repo says it is unchecked and points to the Cloudflare audit');
 

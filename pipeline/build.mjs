@@ -231,7 +231,7 @@ for (const l of d.listings) {
       note: 'Run inside Claude Code. Adds all its skills and the Cook server that reads your recipe folder. Needs Node.js; there are no Windows builds yet, its README says.' });
     else if (repo === 'tonylofgren/aurora-smart-home') inst.push({ to: 'Claude Code', how: 'Plugin', cmds: ['/plugin marketplace add tonylofgren/aurora-smart-home', '/plugin install aurora@aurora-smart-home'],
       note: 'From the project\'s README. Run inside Claude Code. Installs the whole Aurora smart home pack, which includes this skill.' });
-    else if (!TRUSTED.has(owner) && owner !== 'obra' && l.readmeInstall?.plugin)
+    else if (!TRUSTED.has(owner) && owner !== 'obra' && l.readmeInstall?.plugin && !inst.some(o => o.to === 'Claude Code' && o.how === 'Plugin'))
       inst.push({ to: 'Claude Code', how: 'Plugin', cmds: [l.readmeInstall.plugin.replace(/\s+#.*$/, '')], note: 'From the project\'s README. Run inside Claude Code, then pick what to install from /plugin.' });
     if (owner === 'openai') inst.push({ to: 'Codex', how: 'Built-in installer', cmds: [/\.curated\//.test(l.path) ? `$skill-installer ${l.slug}` : `$skill-installer install https://github.com/${repo}/tree/${m.branch}/${l.path}`], note: 'Type this inside Codex.' });
     if (CUR.keep[id]?.pack) inst.push({ to: 'Any agent', how: 'skills CLI', agentCmd: `npx skills add ${repo}`, note: 'Uses the open skills CLI. It lists the pack\'s skills so you can pick which to install.' });
@@ -487,11 +487,13 @@ const MK = {};
 const CONNECTOR_DIR = new URL('../connector/src/', import.meta.url);
 if (fs.existsSync(CONNECTOR_DIR)) {
   const lab = l => { const nt = l.nt || [], w = nt.filter(x => x.lv === 'warn').length, n = nt.filter(x => x.lv === 'note').length;
-    return nt.some(x => x.lv === 'bad') ? 'Looks harmful' : MR[l.id]?.verdict === 'flag' ? 'Flagged' : MR[l.id]?.verdict === 'review' ? 'Does more than stated' : w ? `${w} risk${w > 1 ? 's' : ''} to know` : n ? `${n} thing${n > 1 ? 's' : ''} to know` : 'No issues found'; };
+    // Same order as the site's verdict: a listing with no scan says so, rather than "No issues found"
+    return nt.some(x => x.lv === 'bad') ? 'Looks harmful' : MR[l.id]?.verdict === 'flag' ? 'Flagged' : MR[l.id]?.verdict === 'review' ? 'Does more than stated' : w ? `${w} risk${w > 1 ? 's' : ''} to know`
+      : !SC[l.id] ? 'Not scanned by Skillshelf' : SC[l.id].rv?.open ? 'Not read by hand' : n ? `${n} thing${n > 1 ? 's' : ''} to know` : 'No issues found'; };
   const cat = { generated: DATA.gen, site: 'https://qaisak.github.io/getskillshelf/', listings: L.map(l => {
     const m = MR[l.id], r = R[l.r];
     return { id: l.id, name: l.n, kind: l.k, by: r.on, company: !!l.tr, repo: l.r, path: l.p || '', slug: l.sl, plain: l.pl || l.t, about: String(l.d || '').slice(0, 300),
-      jobs: l.jb || [], level: l.lv || null, check: lab(l), notes: (l.nt || []).map(x => ({ title: x.t, level: x.lv, note: x.n })),
+      jobs: l.jb || [], level: l.lv || null, check: lab(l), scanned: !!SC[l.id], notes: (l.nt || []).map(x => ({ title: x.t, level: x.lv, note: x.n })),
       uses: m && !m.codeFree ? m.caps.filter(c => c.found && c.expected).map(c => [c.k, c.why]) : m?.codeFree ? 'instructions only' : null,
       install: l.inst.filter(o => !o.scan).map(o => ({ to: o.to, how: o.how, ...(o.agentCmd ? { cmd: `${o.agentCmd} --agent claude-code` } : o.cmds?.length ? { cmd: o.cmds[0] } : {}), ...(o.link ? { link: o.link } : {}) })).slice(0, 4),
       stars: r.st, checkedCommit: r.cm || null };

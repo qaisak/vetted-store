@@ -37,7 +37,7 @@ const REASONS = {
   other: 'Something else',
 };
 
-const INSTRUCTIONS = `Skillshelf checks AI skills, connectors and apps by reading their code, and explains each in plain English.
+const INSTRUCTIONS = `Skillshelf checks AI skills, connectors and apps by reading their code, and explains each in plain English. Newer listings say "Not scanned by Skillshelf": their code hasn't been read yet, so say so and read it before recommending or installing one.
 Use find_skills when the user wants a skill, connector or app for a task. Use check_skill before recommending or installing one, or when the user asks if one is safe or any good.
 Use flag_slop when the user says a skill's output was bad, generic or wrong: ask which skill if it isn't clear, pick the closest reason, and confirm before sending.
 Use my_skills when the user wants to see, manage, switch on or off, or add skills: pass every skill available to you in this conversation. If the user switches skills off there, don't use them in this conversation unless they ask by name.
@@ -130,8 +130,13 @@ function matchSkill(name, description) {
   const [best, score] = cands.map(l => [l, overlap(d, plainWords(l.about))]).sort((a, b) => b[1] - a[1])[0];
   return score >= 0.2 || (cands.length === 1 && score >= 0.08) ? best : null;
 }
-// ok: nothing found; note: things worth knowing; risk: a serious issue (a 'warn' note)
-const badge = l => l.notes.some(n => n.level !== 'note') ? 'risk' : l.notes.length ? 'note' : 'ok';
+// ok: nothing found; note: things worth knowing; risk: a serious issue (a 'warn' note); unscanned: Skillshelf hasn't read its code (newer listings)
+const badge = l => l.notes.some(n => n.level !== 'note') ? 'risk' : l.scanned === false ? 'unscanned' : l.notes.length ? 'note' : 'ok';
+const UNSCANNED_NOTE = "Skillshelf hasn't scanned this one, so its code hasn't been read here. Read it before installing: the listing page has a prompt that asks Claude to do that first.";
+const picksNote = res => { const u = res.filter(l => l.scanned === false).length;
+  return !u ? 'Every pick was checked by reading its code. Open its page for the full check.'
+    : u === res.length ? "Skillshelf hasn't scanned these yet, so their code hasn't been read here. Read it before installing: each page has a prompt that asks Claude to do that first."
+    : 'Picks marked "Not scanned by Skillshelf" haven\'t had their code read here yet: read it before installing. The others were checked by reading their code; open a page for the full check.'; };
 // The Claude app (claude.ai, desktop, mobile) adds skills on its Plugins page; skills upload as a SKILL.md, .skill or .zip
 const CLAUDE_UPLOAD = 'https://claude.ai/plugins/new/upload', CLAUDE_SKILLS = 'https://claude.ai/plugins/yours?filter=skills-only';
 const githubOf = l => `https://github.com/${l.repo}${l.path ? '/tree/HEAD/' + l.path : ''}`;
@@ -179,7 +184,7 @@ const text = (obj, isError) => ({ content: [{ type: 'text', text: typeof obj ===
 async function callTool(name, a, env, session) {
   if (name === 'find_skills') {
     const res = search(a.task, a.kind);
-    return text(res.length ? { picks: res.map(brief), note: 'Every pick was checked by reading its code. Open its page for the full check.' } : { picks: [], note: `Nothing on Skillshelf matches that yet. Browse everything at ${SITE}` });
+    return text(res.length ? { picks: res.map(brief), note: picksNote(res) } : { picks: [], note: `Nothing on Skillshelf matches that yet. Browse everything at ${SITE}` });
   }
   if (name === 'check_skill') {
     const l = resolve(a.skill);
@@ -187,7 +192,8 @@ async function callTool(name, a, env, session) {
     if (l.many) return text({ found: 'several', candidates: l.many.slice(0, 5).map(x => ({ name: x.name, kind: KIND[x.kind], by: x.by, what_it_does: x.plain })), note: 'Ask the user which one they mean.' });
     const flags = await flagCounts(env, l.id).catch(() => null);
     return text({ ...brief(l), uses: l.uses === 'instructions only' ? 'Just instructions for the assistant; nothing runs on the computer.' : l.uses ? l.uses.map(([k, why]) => `${k}: ${why}`) : 'Not mapped', risks: l.notes.filter(n => n.level !== 'note').map(n => `${n.title}: ${n.note}`),
-      worth_knowing: l.notes.filter(n => n.level === 'note').map(n => n.title), slop_reports_last_30_days: flags || {}, checked_commit: l.checkedCommit, github: `https://github.com/${l.repo}${l.path ? '/tree/HEAD/' + l.path : ''}` });
+      worth_knowing: l.notes.filter(n => n.level === 'note').map(n => n.title), slop_reports_last_30_days: flags || {}, checked_commit: l.checkedCommit, github: `https://github.com/${l.repo}${l.path ? '/tree/HEAD/' + l.path : ''}`,
+      ...(l.scanned === false ? { note: UNSCANNED_NOTE } : {}) });
   }
   if (name === 'flag_slop') {
     const l = resolve(a.skill);
@@ -204,8 +210,8 @@ async function callTool(name, a, env, session) {
       const nm = String(s.name).slice(0, 80), desc = String(s.description || '').slice(0, 300), l = matchSkill(nm, desc);
       return { name: nm, description: desc, check: l ? { id: l.id, listing: l.name, by: l.by, label: l.check, badge: badge(l), page: link(l) } : null };
     });
-    const checked = skills.filter(s => s.check).length;
-    return text({ view: 'panel', app: a.app === 'claude-code' ? 'claude-code' : 'claude-app', skills, note: skills.length ? `${skills.length} skill${skills.length > 1 ? 's' : ''} in this chat, ${checked} checked by Skillshelf. The user can switch any of them off for this chat in the panel.` : 'No skills in this chat yet. The panel opens on Find more so the user can add some.' });
+    const checked = skills.filter(s => s.check && s.check.badge !== 'unscanned').length, listedOnly = skills.filter(s => s.check?.badge === 'unscanned').length;
+    return text({ view: 'panel', app: a.app === 'claude-code' ? 'claude-code' : 'claude-app', skills, note: skills.length ? `${skills.length} skill${skills.length > 1 ? 's' : ''} in this chat, ${checked} checked by Skillshelf${listedOnly ? `, ${listedOnly} listed but not scanned yet` : ''}. The user can switch any of them off for this chat in the panel.` : 'No skills in this chat yet. The panel opens on Find more so the user can add some.' });
   }
   if (name === 'check_slop') {
     const r = analyzeSlop(a.text);

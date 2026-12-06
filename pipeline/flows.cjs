@@ -75,6 +75,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
   }
   ok(await p.evaluate(() => ['orca', 't3-code', 'autoclip', 'omlx', 'mattpocock-grilling', 'kepano-obsidian-markdown'].every(id => BY[id]) && BY['kepano-obsidian-markdown'].r === 'obsidianmd/obsidian-skills'), 'the December 5 listings are in, and the Obsidian skills keep their ids at their new home');
   ok(await p.evaluate(() => BY['mengto-3d-sky-background']?.pk === 1 && BY['mengto-3d-sky-background'].n === 'Agent Skills by Meng To' && BY['higgsfield-ai-higgsfield-youtube-thumbnail']?.n === 'YouTube Thumbnails' && /Higgsfield account/.test(BY['higgsfield-ai-higgsfield-youtube-thumbnail'].pl)), "Meng To's pack and Higgsfield's thumbnail skill are in, and the thumbnail listing says it needs a Higgsfield account");
+  ok(await p.evaluate(() => Object.values(BY).every(l => (l.inst || []).filter(o => o.to === 'Claude Code' && o.how === 'Plugin').length <= 1)), 'no listing offers the same Claude Code plugin install twice');
   // Home says when the data was refreshed, Browse can list the newest listings first, and a #bar link opens Home at the bar
   await p.goto(url + '#today'); await p.waitForTimeout(250);
   ok(await p.evaluate(() => (document.querySelector('.hero .fresh')?.textContent || '').includes('Updated ' + fmtDate(D.gen))), 'Home says when the data was last refreshed');
