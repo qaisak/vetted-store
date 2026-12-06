@@ -64,7 +64,8 @@ h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .cmd { display: flex; gap: 6px; align-items: stretch; }
 .cmd code { flex: 1; min-width: 0; font: 12.5px/1.4 var(--mono); background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; overflow-x: auto; white-space: nowrap; }
 .cmd .btn { flex: none; }
-.mk { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+.cmds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.mk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
 .mk .lbl { margin-bottom: 0; }
 .mk .cmd code { background: var(--bg); }
 .row { padding: 8px 10px; border-radius: 8px; }
@@ -239,14 +240,16 @@ mark { background: var(--note-bg); color: inherit; border-bottom: 2px solid var(
 
   function showPicks(d) {
     if (!d.picks.length) { app.innerHTML = `<div class="card">${esc(d.note)}</div>`; return; }
-    app.innerHTML = `<div class="head"><span><b>${d.picks.length} checked pick${d.picks.length > 1 ? 's' : ''}</b>${input.task ? ` for “${esc(input.task)}”` : ''}</span><span>Skillshelf</span></div>
+    // "checked" only when every pick was scanned: a newer listing's badge says "Not scanned by Skillshelf"
+    const checked = d.picks.every(p => p.badge !== 'unscanned') ? 'checked ' : '';
+    app.innerHTML = `<div class="head"><span><b>${d.picks.length} ${checked}pick${d.picks.length > 1 ? 's' : ''}</b>${input.task ? ` for “${esc(input.task)}”` : ''}</span><span>Skillshelf</span></div>
       <div class="list">${d.picks.map(p => cardHTML(p, false)).join('')}</div>
-      <div class="foot">Every pick was checked by reading its code.</div>`;
+      <div class="foot">${esc(d.note || 'Every pick was checked by reading its code.')}</div>`;
     // These are suggestions the user doesn't have yet, so switching them off or reporting them makes no sense here
     app.querySelectorAll('.list [data-act="toggle"], .list [data-act="slop"]').forEach(b => b.remove());
     wire(d.picks);
   }
-  function showDetail(d) { app.innerHTML = `<div class="list">${cardHTML(d, true)}</div><div class="foot">Checked at commit ${esc(d.checked_commit || '')} by Skillshelf.</div>`; wire([d]); }
+  function showDetail(d) { app.innerHTML = `<div class="list">${cardHTML(d, true)}</div><div class="foot">${d.badge === 'unscanned' ? esc(d.note || 'Skillshelf hasn’t scanned this one yet.') : `Checked${d.checked_commit ? ` at commit ${esc(d.checked_commit)}` : ''} by Skillshelf.`}</div>`; wire([d]); }
 
   function detailHTML(d) {
     const parts = [];
@@ -277,8 +280,10 @@ mark { background: var(--note-bg); color: inherit; border-bottom: 2px solid var(
     return (mk ? marketplaceHTML(mk, p.name) : '') + appBlock + (p.install || []).map(line => {
       const i = line.indexOf(': '), to = line.slice(0, i), what = line.slice(i + 2);
       if (/^Download$/i.test(to)) return `<div><div class="lbl">Download</div><button class="btn" data-open="${esc(what)}">Open download page ↗</button></div>`;
-      const label = /^(Any agent|Claude Code)$/i.test(to) ? 'Claude Code (paste in a terminal)' : to;
-      return `<div><div class="lbl">${esc(label)}</div><div class="cmd"><code>${esc(what)}</code><button class="btn" data-copy="${esc(what)}">Copy</button></div></div>`;
+      // Several steps come as "a, then b": one Copy button each, in order. Slash commands are typed in Claude Code; the rest go in a terminal
+      const steps = what.split(', then ');
+      const label = /^(Any agent|Claude Code)$/i.test(to) ? (what.startsWith('/') ? 'In Claude Code' : 'Claude Code (paste in a terminal)') : to;
+      return `<div><div class="lbl">${esc(label)}</div><div class="cmds">${steps.map(s => `<div class="cmd"><code>${esc(s)}</code><button class="btn" data-copy="${esc(s)}">Copy</button></div>`).join('')}</div></div>`;
     }).join('') + `<div class="small">In Claude Code you can also just ask: “install ${esc(p.name)} for me”.</div>`;
   }
 
@@ -411,13 +416,13 @@ mark { background: var(--note-bg); color: inherit; border-bottom: 2px solid var(
       return `<div class="srow${off ? ' off' : ''}${open ? ' open' : ''}" data-name="${esc(s.name)}">
           <button class="smain" data-sopen aria-expanded="${open}"><div class="sname">${esc(s.name)} ${mini(s.check)}</div><div class="sdesc">${esc(s.description || (s.check ? '' : 'No description'))}</div></button>
           <button class="switch" role="switch" aria-checked="${!off}" aria-label="${esc(s.name)}: ${off ? 'off' : 'on'} in this chat" data-stoggle></button></div>
-        ${open ? `<div class="sopen">${s.check ? `<div class="small">${esc(s.check.listing)} by ${esc(s.check.by)}. Skillshelf read its code: ${esc(s.check.label.toLowerCase())}.</div>` : '<div class="small">Not on Skillshelf, so nobody has checked its code there.</div>'}
+        ${open ? `<div class="sopen">${s.check ? `<div class="small">${esc(s.check.listing)} by ${esc(s.check.by)}. ${s.check.badge === 'unscanned' ? 'It’s on Skillshelf, but its code hasn’t been scanned yet.' : `Skillshelf read its code: ${esc(s.check.label.toLowerCase())}.`}</div>` : '<div class="small">Not on Skillshelf, so nobody has checked its code there.</div>'}
           <div class="actions" style="margin:0">${P.app === 'claude-code' ? '<button class="btn" data-forgood>Turn off for good</button>' : ''}${s.check ? `<button class="btn link" data-page="${esc(s.check.page)}">Full check ↗</button><button class="btn" data-sslop>Report slop</button>` : ''}</div><div class="sslop"></div></div>` : ''}`;
     }).join('') : '<div class="pempty">No skills in this chat yet. Find some in the next tab.</div>';
     const find = `<div class="findbar"><input type="search" placeholder="What should Claude be better at?" value="${esc(P.query)}" aria-label="Find skills"><button class="btn primary" data-find>Find</button></div>
-      ${P.results === null ? '<div class="pempty" style="padding-top:0">Try “make my website look less AI-made” or “write better emails”. Every result was checked by reading its code.</div>'
+      ${P.results === null ? '<div class="pempty" style="padding-top:0">Try “make my website look less AI-made” or “write better emails”. Each result shows what Skillshelf found in its code, or that it hasn’t been scanned yet.</div>'
         : P.results === 'loading' ? '<div class="pempty" style="padding-top:0">Looking…</div>'
-        : P.results.length ? `<div class="presults">${P.results.map(p => cardHTML(p, false)).join('')}</div>` : '<div class="pempty" style="padding-top:0">Nothing checked matches that yet.</div>'}`;
+        : P.results.length ? `<div class="presults">${P.results.map(p => cardHTML(p, false)).join('')}</div>` : '<div class="pempty" style="padding-top:0">Nothing on Skillshelf matches that yet.</div>'}`;
     app.innerHTML = `<div class="panel">
       <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="mine" aria-selected="${P.tab === 'mine'}">My skills${sk.length ? ` · ${on} on` : ''}</button><button class="tab" role="tab" data-tab="find" aria-selected="${P.tab === 'find'}">Find more</button><span class="brand">Skillshelf</span>${view.stuck || view.trying ? '' : view.mode !== 'inline' ? '<button class="pin" data-place="inline">Back into chat</button>' : sideMode() ? `<button class="pin" data-place="${sideMode()}">Open beside chat</button>` : ''}</div>
       ${view.mode === 'fullscreen' ? '<div class="phint">Switches here work while you chat. If you can’t see the chat, click <b>Show chat</b> at the top right.</div>'
@@ -448,7 +453,10 @@ mark { background: var(--note-bg); color: inherit; border-bottom: 2px solid var(
     const t = e.target.closest('button'); if (!t || (t.closest('article.card') && !t.hasAttribute('data-addcc'))) return;
     if (t.hasAttribute('data-addcc')) {
       const p = P.results.find(x => String(x.id || x.name) === t.closest('article.card').dataset.id), cmd = ccInstall(p);
-      return askClaude(`Install the ${p.name} skill (Skillshelf checked its code: ${p.check}) by running: ${cmd}\nTell me when it's done.`, `Asked Claude Code to install ${p.name}. It loads in your next session.`);
+      // An unscanned skill: Claude reads the code first and asks, the same as the site's Copy for Claude
+      return askClaude(p.badge === 'unscanned'
+        ? `Install the ${p.name} skill. Skillshelf hasn't scanned its code, so read it first, tell me what it can reach, and ask me before installing. The command: ${cmd}`
+        : `Install the ${p.name} skill (Skillshelf checked its code: ${p.check}) by running: ${cmd}\nTell me when it's done.`, `Asked Claude Code to install ${p.name}. It loads in your next session.`);
     }
     const row = t.closest('[data-name]') || (t.closest('.sopen') && t.closest('.sopen').previousElementSibling);
     const s = row && P.skills.find(x => x.name === row.dataset.name);

@@ -161,7 +161,8 @@ function addMarketplace(l) {
 const brief = l => ({ id: l.id, name: l.name, kind: KIND[l.kind], by: l.by + (l.company ? ' (company)' : ''), what_it_does: l.plain, check: l.check, badge: badge(l), page: link(l),
   add_marketplace: addMarketplace(l),
   claude_app: claudeApp(l),
-  install: l.install.filter(i => i.cmd).slice(0, 2).map(i => `${i.to}: ${i.cmd}`).concat(l.install.some(i => !i.cmd && i.link) ? [`Download: ${l.install.find(i => i.link).link}`] : []) });
+  // Several steps read "Claude Code: /plugin marketplace add x, then /plugin install y@x"; the card shows each with its own Copy button
+  install: l.install.filter(i => i.cmds).slice(0, 2).map(i => `${i.to}: ${i.cmds.join(', then ')}`).concat(l.install.some(i => !i.cmds && i.link) ? [`Download: ${l.install.find(i => i.link).link}`] : []) });
 
 // ---------- flags ----------
 async function flagCounts(env, id) {

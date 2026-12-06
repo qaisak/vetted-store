@@ -71,6 +71,10 @@ ok(us.structuredContent.check === 'Not scanned by Skillshelf' && us.structuredCo
 ok(!CATL.some(l => l.scanned === false && l.check === 'No issues found'), 'no unscanned listing is labelled "No issues found"');
 const fu = await call('find_skills', { task: 'make a YouTube thumbnail for my video', kind: 'skill' }, session);
 ok(fu.structuredContent.picks.some(p => p.badge === 'unscanned') && !/^Every pick was checked/.test(fu.structuredContent.note), "find_skills doesn't claim every pick was checked when one wasn't scanned");
+// A two-step install (add a marketplace, then install from it) keeps both steps, in order
+const twoL = CATL.find(l => l.install.filter(i => i.cmds).slice(0, 2).some(i => i.cmds.length > 1)), twoI = twoL.install.filter(i => i.cmds).find(i => i.cmds.length > 1);
+const tw = await call('check_skill', { skill: twoL.id }, session);
+ok(tw.structuredContent.install.includes(`${twoI.to}: ${twoI.cmds.join(', then ')}`), `a two-step install keeps both steps, in order (${twoL.id}: ${twoI.cmds.join(' → ')})`);
 const u = await call('check_skill', { skill: 'https://github.com/nobody/not-a-real-thing' }, session);
 ok(u.structuredContent.found === false && /security-audit/.test(u.structuredContent.note), 'an unlisted repo says it is unchecked and points to the Cloudflare audit');
 

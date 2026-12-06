@@ -495,7 +495,8 @@ if (fs.existsSync(CONNECTOR_DIR)) {
     return { id: l.id, name: l.n, kind: l.k, by: r.on, company: !!l.tr, repo: l.r, path: l.p || '', slug: l.sl, plain: l.pl || l.t, about: String(l.d || '').slice(0, 300),
       jobs: l.jb || [], level: l.lv || null, check: lab(l), scanned: !!SC[l.id], notes: (l.nt || []).map(x => ({ title: x.t, level: x.lv, note: x.n })),
       uses: m && !m.codeFree ? m.caps.filter(c => c.found && c.expected).map(c => [c.k, c.why]) : m?.codeFree ? 'instructions only' : null,
-      install: l.inst.filter(o => !o.scan).map(o => ({ to: o.to, how: o.how, ...(o.agentCmd ? { cmd: `${o.agentCmd} --agent claude-code` } : o.cmds?.length ? { cmd: o.cmds[0] } : {}), ...(o.link ? { link: o.link } : {}) })).slice(0, 4),
+      // Every command, in order: a plugin install is two (add the marketplace, then install from it), and Claude needs both
+      install: l.inst.filter(o => !o.scan).map(o => ({ to: o.to, how: o.how, ...(o.agentCmd ? { cmds: [`${o.agentCmd} --agent claude-code`] } : o.cmds?.length ? { cmds: o.cmds } : {}), ...(o.link ? { link: o.link } : {}) })).slice(0, 4),
       stars: r.st, checkedCommit: r.cm || null };
   }) };
   // The Skillshelf plugin marketplace (.claude-plugin/marketplace.json): skills with no serious risk, pinned to the checked commit.
